@@ -87,7 +87,7 @@ function outfit(role: Role, v: number, pack: boolean): Record<Bone, Kit> {
 
 export interface Caver extends CaverSpec { root: THREE.Group; rig: Person; j: Record<Bone, THREE.Object3D>; geos: THREE.BufferGeometry[]; glow: number[][]; ph: number; t: number; lit: number; fresh: boolean; wait: number; best: number; ghost: number; tries: number; goal: [number, number] | null; path: number[][]; i: number; moving: boolean; walking: boolean; gone: boolean }
 
-const clampTurn = (a: number) => Math.max(-1.2, Math.min(1.2, a));
+const clampTurn = (a: number) => Math.max(-0.7, Math.min(0.7, a));
 
 export class Cavers {
   readonly list: Caver[] = [];
@@ -212,7 +212,7 @@ export class Cavers {
     }
   }
 
-  lookUp: { x: number; z: number } | null = null;
+  lookUp: { x: number; y: number; z: number } | null = null;
   private pose(c: Caver, time: number) {
     const p = c.ph + time, j = c.j, still = c.role === "dead";
     const sit = !c.moving && (c.act === "sit" || c.act === "dangle" || still);
@@ -223,9 +223,12 @@ export class Cavers {
     });
     const up = this.lookUp;
     if (up && !still && Math.hypot(up.x - c.x, up.z - c.z) < 90) {
-      const turn = Math.atan2(up.x - c.x, up.z - c.z) - c.yaw;
-      j.head.rotation.x = -0.75; j.head.rotation.y = clampTurn(Math.atan2(Math.sin(turn), Math.cos(turn)));
-      if (!sit && !c.moving && c.ph % 1 > 0.5) { j.sh1.rotation.x = -2.3; j.el1.rotation.x = -0.2; return; }
+      const to = Math.atan2(up.x - c.x, up.z - c.z), stand = !sit && !c.moving;
+      if (stand) c.yaw = to;
+      const turn = Math.atan2(Math.sin(to - c.yaw), Math.cos(to - c.yaw));
+      const rise = Math.max(0, Math.atan2(up.y - c.y - 1.5, Math.hypot(up.x - c.x, up.z - c.z)));
+      if (Math.abs(turn) < 1.6) { j.head.rotation.x = -Math.min(0.5, rise * 0.7); j.head.rotation.y = clampTurn(turn); }
+      if (stand && c.ph % 1 > 0.5) { j.sh1.rotation.x = -(Math.PI / 2 + rise); j.sh1.rotation.z = 0; j.el1.rotation.x = 0; return; }
     }
     if (c.moving) return;
     const arm = (i: 0 | 1, sh: number, el: number) => { j[`sh${i}`].rotation.x = sh; j[`el${i}`].rotation.x = el; };

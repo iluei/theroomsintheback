@@ -52,7 +52,7 @@ export default function Level0({ seedText, run, menu, onTravel, onLoaded }: Leve
           <div className="pointer-events-none absolute inset-0 bg-[#e9e6b8]" style={{ opacity: hud.fadeWhite }} />
           {hud.locked && <div className="pointer-events-none absolute left-1/2 top-1/2 h-[3px] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/40" />}
           {dev && hud.locked && (
-            <DevPanel keys={"1 Blackout zone · 2 Red room · 3 Exit"} sector={hud.zone} />
+            <DevPanel keys={"1 Blackout zone · 2 Red room · 3 Exit · M Manila Room"} sector={hud.zone} />
           )}
           {hud.locked ? <Hud level="l0" msg={hud.message} stamina={hud.stamina} torch={hud.torch} /> : <LevelMenu level="l0" onEnter={() => eng.current?.lock()} {...menu} />}
         </>

@@ -1,3 +1,4 @@
+import { MANILA, buildManila } from "./manila";
 import { torchClick } from "../../../shared/player/torch-click";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";
 import { tune, isLow } from "../../../shared/system/quality";
@@ -69,6 +70,8 @@ export class Engine {
   container: HTMLElement;
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
+  private manila = buildManila();
+  private back = { x: 0, z: 0, yaw: 0 };
   camera: THREE.PerspectiveCamera;
   shared: SharedUniforms;
   world: World;
@@ -192,6 +195,14 @@ export class Engine {
     return false;
   }
 
+  toManila() {
+    if (this.manila.visible) return;
+    this.scene.add(this.manila);
+    this.back = { x: this.px, z: this.pz, yaw: this.yaw };
+    this.manila.visible = true;
+    this.teleport(MANILA.x, MANILA.z + 2.8, 0);
+  }
+
   placeAt(x: number, z: number, pickYaw: boolean) {
     const col = this.world.collide(x, z, RADIUS);
     this.px = col.x; this.pz = col.z;
@@ -228,6 +239,7 @@ export class Engine {
     this.keys.add(e.code);
     if (e.code === "KeyV") this.coverEars = true;
     if (e.code === "Backquote" && !e.repeat) this.devMode = !this.devMode;
+    if (e.code === "KeyM" && !e.repeat && this.devMode) this.toManila();
     if (e.code === "KeyF" && !e.repeat && (this.torch > 0 || this.shared.uTorch.value)) { this.shared.uTorch.value = this.shared.uTorch.value ? 0 : 1; torchClick(!!this.shared.uTorch.value); }
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
   };
@@ -459,6 +471,10 @@ export class Engine {
     if (!this.falling && !frozen && w.holeAtPos(this.px, this.pz)) {
       this.falling = true; this.vy = 0;
       this.audio?.step(true, 1.4);
+    }
+    if (this.manila.visible) {
+      const dx = Math.abs(this.px - MANILA.x), dz = Math.abs(this.pz - MANILA.z);
+      if (Math.max(dx, dz) > 3.55 && Math.min(dx, dz) < 0.45) { this.manila.visible = false; this.teleport(this.back.x, this.back.z, this.back.yaw); }
     }
     const floorY = w.floorY(this.px, this.pz);
     if (this.falling) {

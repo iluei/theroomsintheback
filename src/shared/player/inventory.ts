@@ -26,6 +26,8 @@ export function bag(): Bag {
 
 export const hudItems = (b: Bag) => Object.keys(KEYS).filter((id) => b[id] > 0).map((id) => ({ id, name: `${KEYS[id]} ${ITEM_NAMES[id]}`, n: b[id] }));
 
+export const full = (b: Bag) => Object.values(b).reduce((a, n) => a + (n || 0), 0) >= 6;
+
 export function takenFrom(world: number): Set<string> {
   const keep = campaign, key = "taken:" + world, old = keep ? loadUsed(key) : null;
   const set = new Set<string>(Array.isArray(old) ? old : []);

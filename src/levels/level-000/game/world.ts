@@ -1,3 +1,4 @@
+import { MANILA, insideManila } from "./manila";
 import {
   C, N, CH, T, E, Z, BLACKOUT_DEPTH, Chunk, RNG, hash32, hash01, keyOf, floorDiv, EdgeRef,
 } from "./core";
@@ -107,6 +108,7 @@ export class World {
     return -BLACKOUT_DEPTH * (s / 16);
   }
   floorY(x: number, z: number): number {
+    if (x > MANILA.x - 20 && z > MANILA.z - 20) return MANILA.y;
     const gx = x / C, gz = z / C;
     const i = Math.floor(gx), j = Math.floor(gz);
     const fx = gx - i, fz = gz - j;
@@ -124,6 +126,7 @@ export class World {
   }
 
   collide(px: number, pz: number, rad: number): { x: number; z: number; exit: boolean } {
+    if (px > MANILA.x - 20 && pz > MANILA.z - 20) return insideManila(px, pz, rad);
     let x = px, z = pz, exit = false;
     const boxes: number[] = [];
     const ci = Math.floor(x / C), cj = Math.floor(z / C);

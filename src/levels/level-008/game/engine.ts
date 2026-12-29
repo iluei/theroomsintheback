@@ -22,7 +22,7 @@ import { NoRepeat } from "../../../shared/system/no-repeat";
 import { applyZoom } from "../../../shared/player/zoom";
 import { torchClick } from "../../../shared/player/torch-click";
 import { Jump, stepStamina, stepEye, CROUCH_EYE, CROUCH_SPEED } from "../../../shared/player/move";
-import { bag, hudItems, keepCharge, loadCharge, takenFrom } from "../../../shared/player/inventory";
+import { bag, full, hudItems, keepCharge, loadCharge, takenFrom } from "../../../shared/player/inventory";
 import { step as noclipStep } from "../../../shared/player/noclip";
 import { discover } from "../../../shared/outposts/outposts";
 import { talkReady } from "../../../shared/people/talk";
@@ -448,7 +448,7 @@ export class Engine {
   private buildLife() {
     const w = this.world, N = w.N;
     for (const l of w.lakes) {
-      const water = makeWater(w, l, this.shared, isLow() ? 0 : 640);
+      const water = makeWater(w, l, this.shared, 640);
       this.waters.push(water);
       this.scene.add(water.flat);
       if (water.mirror) this.scene.add(water.mirror);
@@ -738,7 +738,7 @@ export class Engine {
       if (it.kind === "suit") { this.suit = true; this.say("You pull on the orange caving suit. Fleece inside; the cold backs off."); }
       else if (it.kind === "heater") { this.heater = true; this.say("A battery heater. It hums warm against your ribs."); }
       else {
-        if ((this.inv[it.kind] ?? 0) >= 6) { this.say("You cannot carry any more of those."); return ""; }
+        if (full(this.inv)) { this.say("You can't carry any more."); return ""; }
         this.inv[it.kind] = (this.inv[it.kind] ?? 0) + 1;
         this.say(`Taken: ${names[it.kind]}.`, 2.5);
       }
@@ -1114,9 +1114,20 @@ export class Engine {
       this.scene.add(m); this.bursts.push({ m, v, t: 0, life: isDust ? 3 + Math.random() * 2 : 2.5 + Math.random(), dust: isDust });
     }
   }
+  private passing = 0; private gritT = 0;
   private debris(dt: number) {
-    for (const worm of [this.male, this.female, this.distant]) {
+    this.passing = 0; this.gritT -= dt;
+    for (const worm of [this.male, this.female, this.distant, this.flyer]) {
       if (!worm.active) { this.inRock.delete(worm); continue; }
+      const near = 1 - worm.headPosition.distanceTo(this.camera.position) / 70;
+      if (near > 0) {
+        this.passing = Math.max(this.passing, near); this.rumbleShake = Math.max(this.rumbleShake, near * 0.35);
+        if (this.gritT <= 0) {
+          const at = worm.headPosition.clone();
+          for (let i = 0; i < 30 && this.world.field(at.x, at.y, at.z) > 0; i++) at.y += 1;
+          this.burst(at, worm.radius * 0.7, 6, 3);
+        }
+      }
       const h = worm.headPosition, rock = this.world.field(h.x, h.y, h.z) <= 0, was = this.inRock.get(worm);
       this.inRock.set(worm, rock);
       if (was === undefined || was === rock) continue;
@@ -1125,6 +1136,7 @@ export class Engine {
       this.sound?.rock([h.x, h.y, h.z], 4);
       if (h.distanceTo(this.camera.position) < 50) this.rumbleShake = Math.max(this.rumbleShake, 1);
     }
+    if (this.gritT <= 0) this.gritT = 0.35;
     for (let i = this.breaches.length - 1; i >= 0; i--) {
       const b = this.breaches[i];
       b.t -= dt; b.next -= dt;
@@ -1167,7 +1179,7 @@ export class Engine {
         if (this.male.distanceTo(cam) < 0.6) this.hurt(1, "The wrangler takes you. The last thing you see is that smile.");
       } else if (out) this.note("It cannot follow you into the narrows. The grinding moves on.");
     }
-    this.sound?.set("rumble", rumble * 0.9);
+    this.sound?.set("rumble", Math.max(rumble, this.passing * 0.8) * 0.9);
     this.sound?.set("grind", Math.min(1, grind) * 0.8, this.male.active ? [this.male.headPosition.x, this.male.headPosition.y, this.male.headPosition.z] : this.wormPath[1] ? [this.wormPath[1].x, this.wormPath[1].y, this.wormPath[1].z] : undefined);
     if (!wm.seen && t > 35 && this.node === "ent") {
       wm.seen = true;
