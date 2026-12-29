@@ -88,5 +88,15 @@ export const SECTIONS: { heading: string; canon: string[]; design?: string[] }[]
       "Being dragged into a tar pool leads to Level 41 or Level 91. A rare, tight, silvery passage leads to Level 75.",
     ],
   },
+  {
+    heading: "Entities \u00B7 Do\u2019s and Don\u2019ts",
+    canon: [
+      "Wranglers. DO run for a narrow passage when the rock rumbles or grit falls. DO look away if its movement starts to draw you in. DON\u2019T stare, and don\u2019t stay in a large chamber.",
+      "Camo crawlers. DO crouch and keep still when one hears you. DON\u2019T run, or walk upright near one.",
+      "Arachnids. DO report nest glyphs and keep your distance. DON\u2019T enter a marked nest or count on water stopping every one of them.",
+      "Hands of Tar. DO back away as soon as hands rise. DON\u2019T linger at the edge of a pool.",
+      "Deathmoths. DO give them space. DON\u2019T disturb what a female is guarding.",
+    ],
+  },
   { heading: "Exits \u00B7 Noclipping", canon: ["No-clipping through certain cave walls leads to Level 93; through the ceiling, Level 205; falling through the floor, Level 69."], design: ["The thin wall near the first junction is marked with faint blue cracks. Levels 205 and 69 have no way through here."] },
 ];

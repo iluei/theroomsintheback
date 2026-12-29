@@ -410,6 +410,36 @@ function grow(c: Ctx, cx: number, cy: number, cz: number, col: ((i: number, k: n
   }
 }
 
+function detached(w: World, x: number, y: number, z: number) {
+  const S = 0.45, R = 8, seen = new Set<number>(), q = [[0, 0, 0]];
+  while (q.length) {
+    const [i, j, k] = q.pop()!, key = i + 20 + 41 * (j + 20 + 41 * (k + 20));
+    if (seen.has(key) || w.field(x + i * S, y + j * S, z + k * S) > 0) continue;
+    if (Math.max(Math.abs(i), Math.abs(j), Math.abs(k)) >= R) return false;
+    seen.add(key);
+    q.push([i + 1, j, k], [i - 1, j, k], [i, j + 1, k], [i, j - 1, k], [i, j, k + 1], [i, j, k - 1]);
+  }
+  return true;
+}
+function dropLoose(w: World, buf: Buf) {
+  const root = Array.from({ length: buf.pos.length / 3 }, (_, i) => i);
+  const find = (i: number): number => (root[i] === i ? i : (root[i] = find(root[i])));
+  for (let t = 0; t < buf.idx.length; t += 3) for (const o of [1, 2]) root[find(buf.idx[t])] = find(buf.idx[t + o]);
+  const boxes = new Map<number, number[]>();
+  for (let v = 0; v < root.length; v++) {
+    const r = find(v), b = boxes.get(r) ?? [1e9, 1e9, 1e9, -1e9, -1e9, -1e9, v];
+    for (let a = 0; a < 3; a++) { b[a] = Math.min(b[a], buf.pos[v * 3 + a]); b[a + 3] = Math.max(b[a + 3], buf.pos[v * 3 + a]); }
+    boxes.set(r, b);
+  }
+  const loose = new Set<number>();
+  for (const [r, b] of boxes) {
+    if (Math.max(b[3] - b[0], b[4] - b[1], b[5] - b[2]) > 3) continue;
+    const v = b[6] * 3;
+    if (detached(w, buf.pos[v] - buf.nrm[v] * 0.3, buf.pos[v + 1] - buf.nrm[v + 1] * 0.3, buf.pos[v + 2] - buf.nrm[v + 2] * 0.3)) loose.add(r);
+  }
+  if (loose.size) buf.idx = buf.idx.filter((_, i) => !loose.has(find(buf.idx[i - (i % 3)])));
+}
+
 export function meshChunk(w: World, shade: Shader, cx: number, cy: number, cz: number, lod: number, bare = false): MeshData | null {
   const n = CELLS[lod], cell = CHUNK / n, x0 = cx * CHUNK, y0 = cy * CHUNK, z0 = cz * CHUNK;
   const Q = 4, qs = CHUNK / Q, coarse = new Float32Array((Q + 3) ** 3), C = Q + 3;
@@ -478,6 +508,7 @@ export function meshChunk(w: World, shade: Shader, cx: number, cy: number, cz: n
       else buf.idx.push(q[0], q[2], q[1], q[0], q[3], q[2]);
     }
   }
+  if (!bare) dropLoose(w, buf);
   const rockVerts = buf.pos.length / 3, rockTris = buf.idx.length / 3;
   const edges = new Map<number, number>();
   for (let t = 0; t < buf.idx.length; t += 3) for (let e = 0; e < 3; e++) {
