@@ -1,0 +1,70 @@
+.touch-layer{position:fixed;inset:0;z-index:15;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--f-game)}
+.tb{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.22);color:rgba(255,255,255,.7);font:700 9px var(--f-game);letter-spacing:.08em;touch-action:none}
+.tb:active{background:rgba(255,255,255,.25)}
+.jump{width:68px;height:68px;right:calc(22px + env(safe-area-inset-right));bottom:44px}
+.use{right:calc(104px + env(safe-area-inset-right));bottom:70px}
+.crouch{right:calc(92px + env(safe-area-inset-right));bottom:14px}
+.hands{display:none;right:calc(104px + env(safe-area-inset-right));bottom:70px}
+.touch-hands .use{display:none}
+.touch-hands .hands{display:block}
+.torch{right:calc(34px + env(safe-area-inset-right));bottom:126px}
+.pause,.focus{width:40px;height:40px;top:10px;right:calc(12px + env(safe-area-inset-right))}
+.focus{right:calc(60px + env(safe-area-inset-right));font-size:7px}
+.stick{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);pointer-events:none}
+.stick i{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.3)}
+.touch .hot{left:50%;bottom:auto;top:8px;transform:translateX(-50%);flex-direction:row;z-index:16;pointer-events:auto;font-size:10px;white-space:nowrap}
+.touch .hot kbd,.touch .hot-note{display:none}
+.touch .hot>div{padding:7px 8px;opacity:.75}
+.touch .narr{left:16%!important;right:28%!important;bottom:34px!important;font-size:11px!important}
+.rotate{display:none}
+@media (orientation:portrait){.rotate{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;background:#000;color:#bbb;font-size:13px}}
+.photo{width:44px;height:44px;right:calc(90px + env(safe-area-inset-right));bottom:130px}
+.touch .lm-controls,.touch .kbd-only{display:none}
+
+.touch .title-col{padding:14px 24px 10px 6vw}
+.touch .title h1{font-size:22px}
+.touch .title-sub{margin-top:4px;font-size:10px}
+.touch .title nav{margin:8px 0;display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:12px}
+.touch .title nav button{width:auto;min-width:170px;font-size:13px;padding:8px 0 8px 12px}
+.touch .title-warn{margin-top:8px;font-size:9px;line-height:13px}
+.touch .files{padding:10px 12px}
+.touch .files .logo{width:52px;margin-bottom:4px}
+.touch .files h2{margin:0;font-size:15px}
+.touch .files>p{margin:4px 0 8px;font-size:11px}
+.touch .tabs{margin-top:6px}
+.touch .tabs button{padding:6px 2px;font-size:11px}
+.touch .folder{margin:6px auto;padding:7px 10px;font-size:12px;border-left-width:6px}
+.touch .files .folder .thumb{width:48px;height:27px;margin-right:8px}
+.touch .shade{padding:8px}
+.touch .paper{padding:30px 20px;font-size:12px;line-height:1.5}
+.touch .paper h3{font-size:15px;margin-top:10px}
+.touch .paper h4{margin-top:14px}
+.touch .paper .ink-logo{width:60px}
+.touch .paper .shot{max-height:120px}
+.touch .warn{font-size:10px;padding:5px}
+.touch .stamp{font-size:13px}
+.touch .meg{top:8px;width:230px;gap:8px;padding:6px 10px 8px 8px;border-left-width:6px}
+.touch .meg img{width:32px}
+.touch .meg b{font-size:10px;margin-bottom:2px;padding-bottom:2px}
+.touch .meg span{font-size:10px}
+.touch .lm{padding-top:8px;padding-bottom:8px}
+.touch .lm-title{margin:2px 0 0;font-size:24px}
+.touch .lm-eyebrow{font-size:10px}
+.touch .lm-name{margin-top:4px;font-size:12px}
+.touch .lm-enter{margin-top:14px;font-size:14px}
+.touch .lm-actions{margin-top:14px;gap:8px}
+.touch .lm-btn{font-size:11px;padding:6px 10px}
+.touch .lm-tip,.touch .lm-unsure{margin-top:6px;font-size:10px}
+.touch .lm-footer{margin-top:8px;font-size:8px}
+.touch .lm-panel{max-height:92vh;padding:10px}
+.install{position:fixed;inset:0;z-index:40;display:flex;overflow:auto;padding:10px;background:rgba(0,0,0,.85);font-family:var(--f-game);font-size:11px;line-height:1.6;color:#bbb;text-align:left}
+.install>div{margin:auto;max-width:420px;border:1px solid #555;background:#0c0c0c;padding:12px 18px}
+.install h2{margin:0 0 4px;font-size:14px;letter-spacing:.2em;color:#e8e6dc}
+.install p{margin:4px 0}
+.install ol{margin:6px 0;padding-left:20px;list-style:decimal;color:#e8e6dc}
+.install button{margin-top:6px;border:1px solid #999;background:none;padding:5px 20px;font:inherit;letter-spacing:.2em;color:#e8e6dc}
+
+.touch .tb,.touch .title-col,.touch .files>*:not(.shade),.touch .paper,.touch .lm-body,.touch .lm-footer,.touch .lm-panel,.touch .meg,.touch .install>div{zoom:var(--ui,1)}
+.touch .title-col{min-height:calc(100% / var(--ui,1))}
+
+.touch .tap-prompt{position:relative;z-index:16;display:inline-block;pointer-events:auto;padding:12px 18px;border:1px solid rgba(255,255,255,.35);border-radius:6px}

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "./ui/fonts.css";
+
+.shutter-flash { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: #fff; opacity: 0; animation: shutter-flash 0.35s ease-out; }
+@keyframes shutter-flash { 0% { opacity: 0.75; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .shutter-flash { display: none; } }

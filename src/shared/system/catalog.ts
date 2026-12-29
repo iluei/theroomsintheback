@@ -1,0 +1,105 @@
+// Entity and item files. A file is recovered once any level in `levels` has a campaign record.
+// Lines starting "In this game:" are not wiki canon. Add a level number when a level gains the thing.
+import type { LevelId } from "../../levels/types";
+
+export interface Entry { id: string; title: string; levels: number[]; tags: [string, string][]; sections: [string, string[]][]; credit?: string }
+
+const entity = (id: string, title: string, levels: number[], behaviour: string, danger: string, looks: string, dangers: string, weak: string, game: string): Entry => ({
+  id, title, levels, tags: [["Behaviour", behaviour], ["Danger", danger]],
+  sections: [["Appearance", [looks]], ["Dangers", [dangers]], ["Weaknesses and survival", [weak]], ["Field notes", ["In this game: " + game]]],
+});
+const item = (id: string, title: string, levels: number[], abundance: string, looks: string, info: string, use: string): Entry => ({
+  id, title, levels, tags: [["Abundance", abundance]],
+  sections: [["Appearance", [looks]], ["Information", [info]], ["Usefulness", [use]]],
+});
+
+export const ENTITIES: Entry[] = [
+  entity("hound", "Hound", [1, 2, 3, 4], "Aggressive", "High",
+    "A naked, human-shaped thing that moves on all fours, with long black hair and a wide mouth of sharp teeth.",
+    "Hunts wanderers. Running or turning away invites a chase.",
+    "Can be intimidated. Face it, hold eye contact and stand your ground.",
+    "holding your gaze drives it back in the halls. In Level 3 packs hide, bark and herd, and hesitate under torchlight. In Level 4 it warns before charging; three bites are fatal."),
+  entity("smiler", "Smiler", [1, 2, 3], "Aggressive", "High",
+    "Glowing eyes and a wide, toothy grin in the dark. No body has been clearly seen.",
+    "Lives in unlit places and is drawn to people who stray into them.",
+    "Stay in lit areas. Sources disagree about whether to keep a torch on, so judge by the level.",
+    "a torch draws its attention in Level 1. In Level 3 flashing light repels it and it creeps closer while unseen."),
+  entity("clump", "Clump", [2, 3], "Aggressive", "High",
+    "A knot of human limbs of different lengths, reaching out in every direction.",
+    "A fast ambush hunter that waits in tight spaces and junctions.",
+    "Keep your distance and back away. It is large, so narrow gaps can shake it off.",
+    "it lies in wait at Level 2 junctions and lunges up close. In Level 3 it cannot fit through slots."),
+  entity("deathmoth", "Deathmoth", [2, 3], "Varies", "Low to high",
+    "A giant moth. Size and temper differ from level to level.",
+    "The larger ones can spit acid. They are deadliest near their hive.",
+    "Keep away from nests and do not provoke them. They are attracted to light.",
+    "the small ones in Level 2 are harmless. Level 3 swarms go for light, so dim yours."),
+  entity("duller", "Duller", [4], "Skittish thief", "Low here",
+    "A tall, dark grey figure with long arms and no face, ears or nose.",
+    "Can pass through solid surfaces and may reach through a wall to grab someone on the other side.",
+    "Usually flees when approached. It dislikes Almond Water.",
+    "it is never lethal. After a clear warning it takes one carried item."),
+  entity("window", "Window", [4], "Deceptive", "High",
+    "Looks like an ordinary window. A shadowy figure or hand may wait behind the glass.",
+    "Lures or drags people through.",
+    "Never trust a window with a figure behind it, and do not follow when invited.",
+    "keep back from the glass. Once the hand pulls you through, the run is over."),
+  { id: "light-guides", title: "Light Guides", levels: [16], tags: [["Behaviour", "Docile"], ["Danger", "None"]], sections: [
+    ["Appearance", ["Orbs of pure light, 5 to 15 cm across, shifting colour as they drift."]],
+    ["Dangers", ["None. They pass through solid ground and keep clear of you."]],
+    ["Weaknesses and survival", ["Follow them when they gather and move with purpose. Do not attack them."]],
+    ["Field notes", ["In this game: they gather before a shift in Level 16, and lead toward Almond Water or the sand clearing in the arctic state."]] ] },
+  entity("sand-spirit", "Sand Spirit", [46], "Aggressive", "High",
+    "In this game: a human-sized swirl of sand with a head, shoulders, trailing arms and a skirt of spiralling grains.",
+    "Active during sandstorms in Level 46. Attacks on sight.",
+    "Liquid is its only weakness. With no water, take cover.",
+    "throw Almond Water while facing it. Its claws drain stamina and sanity, and in storms spirits also rise around Desert Rose."),
+  { id: "worker", title: "Unidentified figures", levels: [1], tags: [["Behaviour", "Passive"], ["Danger", "Unknown"]], sections: [
+    ["Appearance", ["Shadowy creatures in overalls, seen in the Ouroboros sector.", "In this game: human-shaped figures, turned away from you."]],
+    ["Behaviour", ["They repair the structure and ignore people. Their purpose is unknown."]],
+    ["Field notes", ["In this game: their tapping stops when you come close."]] ] },
+];
+
+const wiki = (title: string, by: string, page: number) => `${title} ${by}. The Backrooms Wiki (backrooms-wiki.wikidot.com/entity-${page}), CC BY-SA 3.0.`;
+const BY: Record<string, string> = {
+  hound: wiki("Entity 8 \u201CHound\u201D", "by Palico22, rewritten by 1000dumplings", 8),
+  smiler: wiki("Entity 3 \u201CSmilers\u201D", "by Palico22, rewritten by Stretchsterz", 3),
+  clump: wiki("Entity 5 \u201CClump\u201D", "by Kekcroc, rewritten by TrailmixNCocoa", 5),
+  deathmoth: wiki("Entity 4 \u201CDeathmoths\u201D", "by Kekcroc, rewritten by DrAkimoto", 4),
+  duller: wiki("Entity 6 \u201CDullers\u201D", "rewritten by Stretchsterz", 6),
+  window: wiki("Entity 2 \u201CThe Windows\u201D", "rewritten by DrAkimoto", 2),
+  "light-guides": wiki("Entity 35 \u201CLight Guides\u201D", "by DrBobtail", 35),
+  "sand-spirit": "Level 46 \u201CArabian Desert\u201D by Stretchsterz, rewritten by VivamusLudio. The Backrooms Wiki (backrooms-wiki.wikidot.com/level-46), CC BY-SA 3.0.",
+  worker: "Level 1 by Praetor3005 and DivineAtlas. The Backrooms Wiki (backrooms-wiki.wikidot.com/level-1), CC BY-SA 3.0.",
+};
+for (const e of ENTITIES) e.credit = BY[e.id];
+
+export const ITEMS: Entry[] = [
+  item("almond", "Almond Water", [1, 2, 3, 4, 16, 588], "Common",
+    "A bottle or cup of clear water with a faint almond smell and sweet taste.",
+    "The best known drink of the Backrooms. Found in crates, barrels, coolers and vending machines.",
+    "Restores you and steadies the mind. Dullers dislike it."),
+  item("ration", "Royal Ration", [1, 2, 3, 4, 588], "Uncommon",
+    "A sealed ration tin.", "Packed food found in crates, structs and vending machines.",
+    "Restores energy and calms you."),
+  item("battery", "Battery Pack", [2, 3, 4, 588], "Uncommon",
+    "A small pack of cells.", "Old packs still hold a charge.",
+    "Recharges the torch. Nothing needs it in Level 588."),
+  item("bandage", "Bandages", [3, 588], "Uncommon",
+    "A roll of clean cloth dressing.", "Basic medical supply.",
+    "Dresses burns and bites."),
+  item("flash", "Flash Device", [3], "Rare",
+    "A handheld unit that throws a hard burst of light.", "One of the M.E.G.'s rarer finds in Level 3.",
+    "Makes nearby entities flinch, giving you time to leave."),
+  item("lockpick", "Lockpick", [3], "Rare",
+    "A thin metal pick.", "Found where the risk is.",
+    "Opens old locks. Working one makes noise."),
+  item("bottle", "Empty Bottle", [4], "Uncommon",
+    "A plain, empty drinking bottle.", "Can be filled at a water cooler.",
+    "Lets you carry Almond Water away with you."),
+];
+
+export const unlocked = (e: Entry, found: string[]) => e.levels.some((n) => found.includes(`l${n}` as LevelId));
+
+const WHERE: Record<string, string> = {"hound": "Common in dim corridors and office floors, for example Level 1 and Level 4.", "smiler": "Waits in unlit patches, for example during a Level 1 flickering.", "clump": "Uncommon. Tight junctions, for example in Level 2.", "deathmoth": "Common near nests, for example in the Level 3 tunnels.", "duller": "Uncommon. Quiet offices, for example in Level 4.", "window": "Scattered along office walls, for example in Level 4.", "sand-spirit": "Level 46, during sandstorms.", "worker": "Rare. Around Ouroboros in Level 1.", "almond": "Plentiful. Crates, barrels, water coolers and vending machines.", "ration": "Now and then in crates, structs and vending machines.", "battery": "Now and then in crates and on shelves.", "bandage": "Now and then in supply crates and shelves.", "flash": "Scarce. M.E.G. stores, for example in Level 3.", "lockpick": "Scarce. Riskier rooms, for example in Level 3.", "bottle": "Now and then around offices, for example near Level 4 water coolers."};
+for (const e of [...ENTITIES, ...ITEMS]) e.sections.push(["Where to find", [WHERE[e.id]]]);

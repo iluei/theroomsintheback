@@ -1,0 +1,13 @@
+// Archive entry and wiki credit for Level 4.
+export const CREDIT = "Level 4 \u201CAbandoned Office\u201D by u/M654zy; Entity 2 \u201CThe Windows\u201D rewritten by DrAkimoto; Entity 6 \u201CDullers\u201D rewritten by Stretchsterz. The Backrooms Wiki (backrooms-wiki.wikidot.com/level-4), CC BY-SA 3.0.";
+export const LEVEL4: Record<string, string> = {
+    Information: "An empty office building, almost completely without furniture. Some rooms have windows; most are blacked out, and any window that has not been is a trap. The level where Almond Water is found most often (water coolers, vending machines, fountains). Mostly free of entities: only Hounds and Dullers have been observed. Many wanderers live here, but this version of the level is quiet.",
+    Architecture: "(Game design, not canon.) White drywall 12 cm thick with real door reveals, grey, blue or brown seamless carpet by wing, a suspended ceiling at 2.7 m on a T-bar grid with recessed fluorescent panels, skirting, outlets and switches, doors 0.9 x 2.1 m that lead straight from room to room. Rooms: open offices with a column grid, private offices, meeting rooms, cubicle floors with carpet dents, copy rooms, break rooms, restrooms, water cooler alcoves, vending nooks, elevator lobbies and stairwells. Blocks are 24 m; carpet, ceiling condition and lamp colour change from wing to wing, and wing numbers are posted by the doors. The level is endless in X and Z on one floor.",
+    Phenomena: "Blackout windows: painted, filmed or boarded. A window that shows a blurred, familiar landscape in daylight colours is Entity 2. Exits may vanish once you lose sight of them for a minute.",
+    Entities: "Entity 2, The Windows (immobile; Newborn, Occupied and Dying variants; counter: leave while affirming that you are here and accept it). Hounds (very rare, far from Base Omega). Dullers (Entity 6: tall, grey, faceless, run from you and from Almond Water, one nearby can reach through a wall). No Smiler has been confirmed here.",
+    Items: "Almond Water (coolers fill a carried bottle, fountains restore on use, vending machines hold 0-3), Royal Rations (vending machines and base shelves), Battery Pack (rare, on desks). Carry limit 6.",
+    Entrances: "No-clipping a wall in The Hub; Level 3 elevators (you arrive in the elevator lobby); an unlocked door on Level 2 (the blue door marked 4); falling through The Pit on Level 283 (you arrive through the ceiling).",
+    Exits: "Office stairways going down lead to Level 5 (most common) or, by the colder landing, to Level 6. Elevators may return to Level 3. Rarely, basement stairs lead to Level 71. Unused exits may be gone after a minute out of sight.",
+    "Exits · Noclipping": "Impossible on this level.",
+  
+};

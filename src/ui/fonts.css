@@ -1,0 +1,23 @@
+/* Every face in the game, one per job. They are loaded from Google Fonts in index.html; canvas signs name them directly. */
+:root{
+  --f-game:'Oxygen Mono',monospace;
+  --f-sign:'Pathway Gothic One',sans-serif;
+  --f-menu:'Voces',sans-serif;
+  --f-file:'Cutive',serif;
+  --f-stamp:'Stardos Stencil',serif;
+  --f-panel:'Electrolize',sans-serif;
+  --f-photo:'Gochi Hand',cursive;
+  --f-death:'Stint Ultra Expanded',serif;
+  --f-ending:'Sorts Mill Goudy',serif;
+  --f-signal:'Nova Mono',monospace;
+}
+.lm{font-family:var(--f-menu)}
+.lm-eyebrow,.lm-title,.lm-name,.lm-enter,.lm-btn,.lm-panel-head{font-family:var(--f-sign)}
+.lm .lm-btn,.albums .lm-btn{font-size:16px}
+.lm-eyebrow{font-size:18px}.lm-name,.lm-enter{font-size:21px}
+.files,.meg{font-family:var(--f-file)}
+.files h2,.tabs button,.paper .warn,.paper .stamp,.paper h4,.meg b{font-family:var(--f-stamp)}
+.controls-screen{font-family:var(--f-panel)}
+.albums{font-family:var(--f-photo);font-size:17px}
+.screen-msg{font-family:var(--f-death)}
+.loading{font-family:var(--f-signal)}
