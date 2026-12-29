@@ -64,7 +64,7 @@ export class Engine {
     this.gen = new Gen(seed, hall);
     this.renderer = new THREE.WebGLRenderer({ antialias: !low, powerPreference: "high-performance" });
     this.untune = tune(this.renderer);
-    this.renderer.setPixelRatio(low ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(w, h); this.renderer.setClearColor(0x0b1716);
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     this.renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
@@ -494,7 +494,7 @@ export class Engine {
   };
   private onResize = () => {
     const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
-    this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.renderer.setSize(w, h); this.makeTargets();
+    this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.renderer.setSize(w, h); this.water.quality(!isLow()); this.makeTargets();
   };
   private bind() {
     window.addEventListener("keydown", this.onKeyDown); window.addEventListener("keydown", this.onDragEsc); window.addEventListener("keyup", this.onKeyUp); window.addEventListener("resize", this.onResize);

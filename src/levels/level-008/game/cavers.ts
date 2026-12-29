@@ -98,6 +98,7 @@ export class Cavers {
     const n = this.list.length, role: Role = s.role ?? "caver", v = s.lost ? [0, 2, 5][n % 3] : n % 24, pack = !!s.pack || (role === "caver" && n % 3 === 0);
     const rig = person({ seed: v + 1, female: v % 3 === 1 }), root = rig.root;
     const hips = root.children[0], [torso, , th0, th1] = hips.children, [, , , head, sh0, sh1] = torso.children;
+    head.rotation.order = "YXZ";
     const j: Record<Bone, THREE.Object3D> = { hips, torso, head, sh0, sh1, el0: sh0.children[1], el1: sh1.children[1], th0, th1, kn0: th0.children[1], kn1: th1.children[1] };
     const bones = new Set(Object.values(j));
     const loose: THREE.Mesh[][] = BONES.map((b) => {
@@ -198,6 +199,7 @@ export class Cavers {
     const near = this.list.map((c) => ({ c, d: Math.hypot(c.x - player.x, c.z - player.z) })).filter((e) => !e.c.gone && !e.c.manual && e.d < 70).sort((a, b) => a.d - b.d).slice(0, 26);
     for (const c of this.list) if (!c.manual) c.root.visible = false;
     let budget = 3;
+    this.step = dt;
     this.bodies = near.map((e) => e.c as Body);
     this.bodies.push(player);
     for (const { c, d } of near) {
@@ -213,6 +215,7 @@ export class Cavers {
   }
 
   lookUp: { x: number; y: number; z: number } | null = null;
+  private step = 0;
   private pose(c: Caver, time: number) {
     const p = c.ph + time, j = c.j, still = c.role === "dead";
     const sit = !c.moving && (c.act === "sit" || c.act === "dangle" || still);
@@ -221,26 +224,44 @@ export class Cavers {
       headYaw: still ? 0.5 : c.moving ? 0 : Math.sin(p * 0.6) * (c.act === "idle" || c.act === "dangle" ? 0.9 : 0.3),
       headPitch: still ? 0.55 : c.act === "work" ? 0.3 : c.act === "idle" ? Math.sin(p * 0.31) * 0.25 - 0.05 : 0.05, talk: c.act === "chat" || (sit && c.act === "sit") ? 1 : 0,
     });
-    const up = this.lookUp;
-    if (up && !still && Math.hypot(up.x - c.x, up.z - c.z) < 90) {
-      const to = Math.atan2(up.x - c.x, up.z - c.z), stand = !sit && !c.moving;
-      if (stand) c.yaw = to;
-      const turn = Math.atan2(Math.sin(to - c.yaw), Math.cos(to - c.yaw));
-      const rise = Math.max(0, Math.atan2(up.y - c.y - 1.5, Math.hypot(up.x - c.x, up.z - c.z)));
-      if (Math.abs(turn) < 1.6) { j.head.rotation.x = -Math.min(0.5, rise * 0.7); j.head.rotation.y = clampTurn(turn); }
-      if (stand && c.ph % 1 > 0.5) { j.sh1.rotation.x = -(Math.PI / 2 + rise); j.sh1.rotation.z = 0; j.el1.rotation.x = 0; return; }
+    if (!c.moving) {
+      const arm = (i: 0 | 1, sh: number, el: number) => { j[`sh${i}`].rotation.x = sh; j[`el${i}`].rotation.x = el; };
+      if (c.act === "dangle" || still) {
+        for (const i of [0, 1] as const) {
+          const swing = still ? 0 : Math.sin(p * 2.3 + i * Math.PI) * 0.45;
+          j[`th${i}`].rotation.x = -1.52; j[`kn${i}`].rotation.x = still ? 0.08 : 1.35 + swing;
+          arm(i, still ? -0.25 : 0.25, still ? -0.3 : -0.1);
+        }
+      } else if (c.act === "work") { j.torso.rotation.x = 0.26; j.head.rotation.x = 0.1; arm(0, -0.75 - Math.sin(p * 3) * 0.15, -0.8); arm(1, -0.75 - Math.cos(p * 2.3) * 0.2, -0.85); }
+      else if (c.act === "chat" && !sit) arm(1, -0.35 - Math.max(0, Math.sin(p * 1.7)) * 0.5, -0.9 + Math.sin(p * 4) * 0.3);
+      else if (c.act === "idle" && Math.sin(p * 0.23) > 0.7) arm(1, -0.9, -2.0);
     }
-    if (c.moving) return;
-    const arm = (i: 0 | 1, sh: number, el: number) => { j[`sh${i}`].rotation.x = sh; j[`el${i}`].rotation.x = el; };
-    if (c.act === "dangle" || still) {
-      for (const i of [0, 1] as const) {
-        const swing = still ? 0 : Math.sin(p * 2.3 + i * Math.PI) * 0.45;
-        j[`th${i}`].rotation.x = -1.52; j[`kn${i}`].rotation.x = still ? 0.08 : 1.35 + swing;
-        arm(i, still ? -0.25 : 0.25, still ? -0.3 : -0.1);
-      }
-    } else if (c.act === "work") { j.torso.rotation.x = 0.26; j.head.rotation.x = 0.1; arm(0, -0.75 - Math.sin(p * 3) * 0.15, -0.8); arm(1, -0.75 - Math.cos(p * 2.3) * 0.2, -0.85); }
-    else if (c.act === "chat" && !sit) arm(1, -0.35 - Math.max(0, Math.sin(p * 1.7)) * 0.5, -0.9 + Math.sin(p * 4) * 0.3);
-    else if (c.act === "idle" && Math.sin(p * 0.23) > 0.7) arm(1, -0.9, -2.0);
+    this.watch(c, sit, still);
+  }
+
+  private watch(c: Caver, sit: boolean, still: boolean) {
+    const u = c.root.userData, dt = this.step, up = this.lookUp;
+    const near = !!up && !still && Math.hypot(up.x - c.x, up.z - c.z) < 90;
+    u.aim = Math.max(0, Math.min(1, (u.aim ?? 0) + (near ? dt : -dt) * 1.6));
+    if (near && up) u.at = [up.x, up.y, up.z];
+    if (!u.aim || !u.at) return;
+    const [x, y, z] = u.at as number[], w = u.aim * u.aim * (3 - 2 * u.aim), stand = !sit && !c.moving;
+    const to = Math.atan2(x - c.x, z - c.z);
+    if (stand) c.yaw += Math.atan2(Math.sin(to - c.yaw), Math.cos(to - c.yaw)) * Math.min(1, dt * 5);
+    const turn = Math.atan2(Math.sin(to - c.yaw), Math.cos(to - c.yaw)), flat = Math.hypot(x - c.x, z - c.z);
+    const rise = Math.max(0, Math.atan2(y - c.y - 1.5, flat)), head = c.j.head;
+    if (Math.abs(turn) < 1.6) {
+      head.rotation.y += (clampTurn(turn) - head.rotation.y) * w;
+      head.rotation.x += (-Math.min(0.55, rise * 0.75) - head.rotation.x) * w;
+      head.rotation.z = 0;
+    }
+    if (!stand || Math.abs(turn) > 0.6) return;
+    const side = 0.215, arm = c.j.sh1, lift = Math.PI / 2 + Math.atan2(y - c.y - 1.45, flat);
+    arm.rotation.order = "YXZ";
+    arm.rotation.x += (-lift - arm.rotation.x) * w;
+    arm.rotation.y = (turn - Math.asin(Math.min(0.5, side / Math.max(flat, 0.5)))) * w;
+    arm.rotation.z *= 1 - w;
+    c.j.el1.rotation.x *= 1 - w;
   }
 
   talkNear(x: number, z: number, yaw: number) {

@@ -127,3 +127,20 @@ export const unlocked = (e: Entry, found: string[]) => e.levels.some((n) => foun
 
 const WHERE: Record<string, string> = {"hound": "Common in dim corridors and office floors, for example Level 1 and Level 4.", "smiler": "Waits in unlit patches, for example during a Level 1 flickering.", "clump": "Uncommon. Tight junctions, for example in Level 2.", "deathmoth": "Common near nests, for example in the Level 3 tunnels.", "duller": "Uncommon. Quiet offices, for example in Level 4.", "window": "Scattered along office walls, for example in Level 4.", "sand-spirit": "Level 46, during sandstorms.", "worker": "Rare. Around Ouroboros in Level 1.", "almond": "Plentiful. Crates, barrels, water coolers and vending machines.", "ration": "Now and then in crates, structs and vending machines.", "battery": "Now and then in crates and on shelves.", "bandage": "Now and then in supply crates and shelves.", "flash": "Scarce. M.E.G. stores, for example in Level 3.", "lockpick": "Scarce. Riskier rooms, for example in Level 3.", "bottle": "Now and then around offices, for example near Level 4 water coolers."};
 for (const e of [...ENTITIES, ...ITEMS]) e.sections.push(["Where to find", [WHERE[e.id]]]);
+
+const RULES: Record<string, [string, string]> = {
+  hound: ["Face it, hold its gaze and stand your ground. Keep your torch on it in the dark tunnels.", "Don\u2019t turn your back or run while it is watching you. Don\u2019t ignore its warning."],
+  smiler: ["Get into the light. In the unlit tunnels, point your torch straight at it, or look away and keep your distance in Level 3.", "Don\u2019t stand in the dark and let it close in."],
+  clump: ["Back away early and use gaps it cannot fit through.", "Don\u2019t walk close to junctions or tight corners without looking."],
+  deathmoth: ["Dim your torch near swarms and give nests a wide berth.", "Don\u2019t provoke them or disturb a female\u2019s ground."],
+  duller: ["Walk toward it to send it off, and keep hold of what matters.", "Don\u2019t linger by walls when it has warned you."],
+  window: ["Keep well back from the glass.", "Don\u2019t approach a figure or accept its invitation."],
+  wrangler: ["Leave the chamber for a narrow passage as soon as the rock rumbles. Look away.", "Don\u2019t stare at it or wait in the open."],
+  arachnid: ["Note glowing glyphs, report them and go round.", "Don\u2019t enter a marked nest."],
+  "camo-crawler": ["Crouch and keep still.", "Don\u2019t run or make noise near one."],
+  "hands-of-tar": ["Stay clear of the black pools and back off at once if hands rise.", "Don\u2019t stand at the edge."],
+  "light-guides": ["Follow them when they move with purpose.", "Don\u2019t attack them."],
+  "sand-spirit": ["Face it and throw Almond Water. With none, take cover.", "Don\u2019t stay out in a sandstorm without liquid."],
+  worker: ["Watch from a distance and leave them to their work.", "Don\u2019t interfere with them."],
+};
+for (const e of ENTITIES) e.sections.push(["Do\u2019s and Don\u2019ts", [`DO: ${RULES[e.id][0]}`, `DON\u2019T: ${RULES[e.id][1]}`]]);

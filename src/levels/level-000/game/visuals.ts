@@ -442,3 +442,56 @@ export function makeChunkMaterial(shared: SharedUniforms, lm: THREE.Texture, org
   return m;
 }
 export { SURF };
+
+const PROP_VERT = `
+attribute vec3 color;
+varying vec3 vW;
+varying vec3 vN;
+varying vec3 vC;
+void main(){
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vW = wp.xyz;
+  vN = normalize(mat3(modelMatrix) * normal);
+  vC = color;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+
+const PROP_FRAG = `
+varying vec3 vW;
+varying vec3 vN;
+varying vec3 vC;
+uniform sampler2D uLm;
+uniform vec2 uLmOrg;
+uniform float uTime, uBlack, uSurge, uFogD, uRedWorld, uTorch;
+uniform vec3 uPlayer;
+const float CHUNK = ${CH.toFixed(3)};
+const float LMSIZE = ${((LM_W * C) / LM).toFixed(3)};
+float h21(vec2 p){ return fract(sin(dot(floor(p), vec2(127.1, 311.7))) * 43758.5453); }
+float flick(float g, float ph, float t){
+  float tt = t * (g < 1.5 ? 1.0 : 0.71) + ph * 131.0;
+  float a = sin(tt*0.9) * sin(tt*1.7 + 1.3) * sin(tt*0.37 + ph*6.0);
+  return mix(1.0, 0.2 + 0.8 * step(0.0, sin(tt*47.0) * sin(tt*13.0 + ph)), smoothstep(0.26, 0.30, a));
+}
+void main(){
+  vec3 N = normalize(vN);
+  vec4 lm = texture2D(uLm, (vW.xz - uLmOrg) / LMSIZE);
+  float ph = h21(floor(vW.xz / CHUNK));
+  float L = (lm.r + lm.g * flick(1.0, ph, uTime) + lm.b * flick(2.0, ph + 0.37, uTime)) * 1.7 * (1.0 + 0.1 * uSurge);
+  float shade = 0.62 + 0.38 * max(N.y, 0.0) + 0.16 * abs(N.z) + 0.06 * abs(N.x);
+  float ao = 0.55 + 0.45 * smoothstep(0.0, 0.45, vW.y);
+  float glow = uBlack * exp(-dot(vW - uPlayer, vW - uPlayer) / 10.58) * 0.4;
+  vec3 col = vC * (vec3(1.0, 0.98, 0.84) * L * shade + vec3(0.11) + glow) * ao;
+  vec3 V = normalize(cameraPosition - vW);
+  col += vec3(1.0, 0.92, 0.7) * pow(max(dot(reflect(-vec3(0.0, 1.0, 0.0), N), V), 0.0), 18.0) * L * 0.07;
+  vec3 tq = (viewMatrix * vec4(vW, 1.0)).xyz;
+  col += (vC * 1.6 + 0.01) * uTorch * smoothstep(0.86, 0.98, -normalize(tq).z) / (1.0 + 0.03 * dot(tq, tq));
+  float fd = length(cameraPosition - vW);
+  vec3 fogCol = mix(mix(vec3(0.115, 0.105, 0.05), vec3(0.0), uBlack), vec3(0.1, 0.02, 0.015), uRedWorld);
+  col = mix(col, fogCol, 1.0 - exp(-pow(uFogD * fd, 2.0)));
+  gl_FragColor = vec4(1.0 - exp(-col * 0.95), 1.0);
+  #include <colorspace_fragment>
+}`;
+
+export function makePropMaterial(shared: SharedUniforms, lm: THREE.Texture, org: THREE.Vector2) {
+  return new THREE.ShaderMaterial({ uniforms: { ...shared, uLm: { value: lm }, uLmOrg: { value: org } }, vertexShader: PROP_VERT, fragmentShader: PROP_FRAG });
+}

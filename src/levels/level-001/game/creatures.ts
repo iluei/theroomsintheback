@@ -76,33 +76,3 @@ export function buildWorker(): Creature {
   }
   return { group, limbs, head, dispose() { geos.forEach((g) => g.dispose()); mat.dispose(); } };
 }
-
-export function makeSmilerTexture(seed: number): THREE.CanvasTexture {
-  const w = 512, h = 320;
-  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-  const c = cv.getContext("2d")!;
-  let s = seed >>> 0 || 7;
-  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-  c.clearRect(0, 0, w, h);
-  c.filter = "blur(1.4px)";
-  const eye = (x: number, y: number, rx: number, ry: number, a: number) => {
-    const g = c.createRadialGradient(x, y, 0, x, y, rx * 2.2);
-    g.addColorStop(0, `rgba(235,240,230,${a})`); g.addColorStop(0.35, `rgba(190,205,200,${a * 0.5})`); g.addColorStop(1, "rgba(120,140,140,0)");
-    c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx * 2.2, ry * 2.2, 0.15, 0, Math.PI * 2); c.fill();
-    c.fillStyle = `rgba(250,252,245,${a})`; c.beginPath(); c.ellipse(x, y, rx, ry, 0.15, 0, Math.PI * 2); c.fill();
-  };
-  eye(160, 90, 17, 12, 0.8); eye(352, 74, 12, 15, 0.65);
-  c.lineCap = "round";
-  const n = 34;
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), a = Math.PI * (0.08 + 0.84 * t) + (rnd() - 0.5) * 0.03;
-    const cx = 256 + Math.cos(a + Math.PI) * -215 * 1, cy = 150 + Math.sin(a) * 100 + (rnd() - 0.5) * 5;
-    const len = 14 + rnd() * 34 * Math.sin(a * 0.9 + 0.2), wid = 1.2 + rnd() * 1.6;
-    c.strokeStyle = `rgba(${220 + rnd() * 30},${215 + rnd() * 30},${190 + rnd() * 25},${0.3 + rnd() * 0.5})`;
-    c.lineWidth = wid; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + (rnd() - 0.5) * 3, cy + len); c.stroke();
-    if (rnd() < 0.5) { c.beginPath(); c.moveTo(cx + 4, cy - 2); c.lineTo(cx + 4 + (rnd() - 0.5) * 2, cy - 2 - len * 0.6); c.stroke(); }
-  }
-  const t = new THREE.CanvasTexture(cv);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}

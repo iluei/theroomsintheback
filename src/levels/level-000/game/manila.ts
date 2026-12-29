@@ -89,3 +89,39 @@ export function buildManila(): THREE.Group {
   g.visible = false;
   return g;
 }
+
+type Hit = (x: number, z: number) => boolean;
+
+const flat = (x: number, z: number, face: number, hit: Hit) => [-0.6, 0, 0.6].every((u) => {
+  const nx = Math.sin(face), nz = Math.cos(face), px = x + nz * u, pz = z - nx * u;
+  return hit(px + nx * 0.15, pz + nz * 0.15) && !hit(px + nx * 0.55, pz + nz * 0.55);
+});
+
+export const wallHolds = (door: THREE.Object3D, hit: Hit) => flat(door.position.x, door.position.z, door.rotation.y, hit);
+
+export function findDoorWall(px: number, pz: number, yaw: number, hit: Hit) {
+  const ahead = Math.round(yaw / (Math.PI / 2)) * (Math.PI / 2);
+  for (const turn of [0, Math.PI / 2, -Math.PI / 2]) {
+    const a = ahead + turn, dx = -Math.sin(a), dz = -Math.cos(a);
+    for (let d = 0.5; d < 16; d += 0.05) {
+      if (!hit(px + dx * d, pz + dz * d)) continue;
+      const x = px + dx * (d + 0.27), z = pz + dz * (d + 0.27);
+      if (d > 4 && flat(x, z, a, hit)) return { x, z, face: a };
+      break;
+    }
+  }
+  return null;
+}
+
+export function buildManilaDoor(): THREE.Group {
+  const g = new THREE.Group();
+  const basic = (color: number) => new THREE.MeshBasicMaterial({ color });
+  const trim = basic(0x3b2210), wood = basic(0x6a3d1f), panel = basic(0x55301a), brass = basic(0xc9a04a);
+  const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); };
+  box(1.16, 2.24, 0.05, trim, 0, 1.12, 0.01);
+  box(0.98, 2.14, 0.05, wood, 0, 1.07, 0.035);
+  for (const x of [-0.22, 0.22]) for (const [y, h] of [[0.5, 0.6], [1.22, 0.62], [1.82, 0.36]]) box(0.3, h, 0.02, panel, x, y, 0.065);
+  box(0.06, 0.06, 0.06, brass, 0.38, 1.02, 0.09);
+  g.visible = false;
+  return g;
+}

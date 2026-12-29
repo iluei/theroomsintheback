@@ -1,5 +1,6 @@
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
+import { smileTexture } from "../../../shared/entities/smiler";
 import { discover } from "../../../shared/outposts/outposts";
 import { trackCamera } from "../../../shared/system/dev-camera";
 import { bag, hudItems, takenFrom, loadCharge, keepCharge } from "../../../shared/player/inventory";
@@ -26,7 +27,7 @@ import type { Shared } from "./visuals";
 import { Sound } from "./audio";
 import { HOUND_BITE, HOUND_BITE_HOLD } from "../../../shared/entities/creature-models";
 import { makeNav } from "./nav";
-import { buildHound, buildWorker, makeSmilerTexture } from "./creatures";
+import { buildHound, buildWorker } from "./creatures";
 import type { Creature } from "./creatures";
 
 export interface Item { id: string; name: string; n: number }
@@ -908,9 +909,9 @@ export class Engine {
           const ang = this.yaw + (Math.random() - 0.5) * 1.2, d = 9 + Math.random() * 8;
           const x = this.px - Math.sin(ang) * d, z = this.pz - Math.cos(ang) * d;
           if (!this.world.los(this.px, this.pz, x, z)) continue;
-          this.smilerTex ??= makeSmilerTexture(this.seed);
+          this.smilerTex ??= smileTexture();
           const mat = new THREE.MeshBasicMaterial({ map: this.smilerTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0, fog: false });
-          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.25), mat);
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), mat);
           mesh.position.set(x, 1.95, z);
           this.entGroup.add(mesh);
           this.smiler = { mesh, t: 0, dur: 3 + Math.random() * 2 };
@@ -924,7 +925,7 @@ export class Engine {
       s.mesh.lookAt(this.px, 1.95, this.pz);
       const fl = Math.sin(s.t * 23) * Math.sin(s.t * 7.3 + 1) > 0.25 ? 0.15 : 1;
       const env = Math.min(1, s.t * 1.2) * Math.min(1, (s.dur - s.t) * 1.5);
-      (s.mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, env) * fl * 0.55;
+      (s.mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, env) * fl * 0.8;
       if (s.t > s.dur || f.state !== "dark") {
         this.entGroup.remove(s.mesh); s.mesh.geometry.dispose(); (s.mesh.material as THREE.Material).dispose(); this.smiler = null;
         this.dirNext = Math.max(this.dirNext, this.t + 360);

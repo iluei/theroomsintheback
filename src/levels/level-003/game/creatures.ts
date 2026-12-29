@@ -1,6 +1,7 @@
 // Entities. Hounds hide, bark and herd; Clumps are large and quick and cannot fit slots; Smilers drift closer when unseen and are
 // repelled by flashing light; Deathmoth swarms go for light. All keep out of Sanctums. No gore: the screen simply goes out.
 import * as THREE from "three";
+import { smileTexture } from "../../../shared/entities/smiler";
 import { HOUND_BITE, HOUND_BITE_HOLD, makeHound, makeClump, makeMoth, lamp } from "../../../shared/entities/creature-models";
 import { CELL, CHN, CHM, DX, DZ, clamp, hash32, RNG, type V3 } from "./core";
 import type { World } from "./world";
@@ -23,26 +24,18 @@ export class Creatures {
   group = new THREE.Group();
   list: Cr[] = [];
   private nextId = 1; private spawnT = 40; private houndRest = 0; private scares = new Map<number, number>(); private bites = 0; private biteCool = 0;
-  private ptsMat: THREE.ShaderMaterial;
+  private smileTex: THREE.Texture;
+  private fade: { value: unknown };
   private geos: THREE.BufferGeometry[] = [];
-  private smileGeo: THREE.BufferGeometry;
   constructor(shared: Shared) {
-    this.ptsMat = new THREE.ShaderMaterial({
-      uniforms: { uFade: shared.uFade, uFar: shared.uFar, uSize: { value: 40 }, uCol: { value: new THREE.Vector3(0.9, 0.85, 0.7) }, uA: { value: 1 } } as unknown as Record<string, THREE.IUniform>,
-      vertexShader: `uniform float uSize; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = uSize / max(0.5, -mv.z); }`,
-      fragmentShader: `precision highp float; uniform float uFade, uA; uniform vec3 uCol; void main(){ vec2 q = gl_PointCoord - 0.5; float a = max(0.0, 1.0 - length(q) * 2.0); gl_FragColor = vec4(uCol * a * a * uA * uFade, 1.0); }`,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    });
-    const p: number[] = [];
-    for (let k = 0; k < 26; k++) { const a = -1.05 + (2.1 * k) / 25; p.push(Math.sin(a) * 0.38, 1.55 - Math.cos(a) * 0.22 + 0.2, 0); }
-    for (let k = 0; k < 5; k++) { p.push(-0.2 - 0.0 + k * 0.012 - 0.06, 1.95, 0); p.push(0.2 + k * 0.012 - 0.0, 1.95, 0); }
-    this.smileGeo = new THREE.BufferGeometry(); this.smileGeo.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
-    this.geos.push(this.smileGeo);
+    this.fade = shared.uFade;
+    this.smileTex = smileTexture();
   }
-  dispose() { for (const c of [...this.list]) this.remove(c); for (const g of this.geos) g.dispose(); this.ptsMat.dispose(); }
+  dispose() { for (const c of [...this.list]) this.remove(c); for (const g of this.geos) g.dispose(); this.smileTex.dispose(); }
   private remove(c: Cr) {
     this.group.remove(c.obj);
-    if (c.kind !== "smiler") c.obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
+    if (c.kind === "smiler") (c.obj.children[0] as THREE.Sprite).material.dispose();
+    else c.obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } });
     this.list.splice(this.list.indexOf(c), 1);
   }
   private spawn(kind: Kind, x: number, z: number, pack = 0): Cr {
@@ -51,7 +44,7 @@ export class Creatures {
     const u = kind === "smiler" ? undefined : lamp();
     if (kind === "hound") { const h = makeHound(u!); obj = h.g; parts.push(...h.legs); }
     else if (kind === "clump") { const m = makeClump(u!); obj = m.g; obj.scale.setScalar(1.5); parts.push(...m.arms); }
-    else if (kind === "smiler") { obj = new THREE.Points(this.smileGeo, this.ptsMat); (obj as THREE.Points).frustumCulled = false; }
+    else if (kind === "smiler") { const face = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smileTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); face.position.y = 1.65; face.scale.setScalar(0.85); obj = new THREE.Group().add(face); }
     else {
       const swarm = new THREE.Group(), n = 3 + Math.floor(Math.random() * 3);
       for (let i = 0; i < n; i++) { const m = makeMoth(u!); m.g.scale.setScalar(2); swarm.add(m.g); parts.push(m.g); }
@@ -181,14 +174,14 @@ export class Creatures {
         c.obj.position.set(c.x, climb * 1.2, c.z); c.obj.rotation.y = c.yaw; c.parts.forEach((a, i) => { a.rotation.y = Math.sin(c.phase + i * 1.7) * 0.25; a.rotation.z = Math.sin(c.phase * 0.8 + i) * 0.15; });
       } else if (c.kind === "smiler") {
         c.obj.visible = !k.inSanct;
-        const o = c.obj as THREE.Points; o.position.set(c.x, 0, c.z); o.lookAt(px, 1.6, pz);
+        const face = (c.obj.children[0] as THREE.Sprite).material; c.obj.position.set(c.x, 0, c.z);
         const seeing = los && facing;
-        this.ptsMat.uniforms.uA.value = clamp(1 - lit * 2.5, 0.0, 1) * (c.vis);
+        face.opacity = clamp(1 - lit * 2.5, 0.0, 1) * c.vis * (this.fade.value as number);
         if (k.flashed || k.toggles >= 3) { c.state = "flee"; c.st = 0; k.say("It recoils from the light."); }
         if (c.state === "watch") {
           if (!seeing && dist > 2.2) { const s = 1.1 * (dist < 8 ? 1.3 : 1); this.steer(c, w, px, pz, s, dt, k.gates, 1); }
           if (dist < 14 && Math.random() < dt * 0.5) k.sound.smiler(P, clamp(1 - dist / 14, 0.2, 1));
-          if (dist < 2.2) { c.st += dt; this.ptsMat.uniforms.uA.value = 1; if (c.st > 2.5 && this.biteCool <= 0) { this.biteCool = 3; this.bites += 1; k.hit("smiler", 0.5); k.say("It is grinning. Look away from the dark."); if (this.bites >= 3) k.hit("die", 1); } } else c.st = Math.max(0, c.st - dt);
+          if (dist < 2.2) { c.st += dt; face.opacity = this.fade.value as number; if (c.st > 2.5 && this.biteCool <= 0) { this.biteCool = 3; this.bites += 1; k.hit("smiler", 0.5); k.say("It is grinning. Look away from the dark."); if (this.bites >= 3) k.hit("die", 1); } } else c.st = Math.max(0, c.st - dt);
           if (lit > 0.4) c.vis = Math.max(0.0, c.vis - dt * 0.8); else c.vis = Math.min(1, c.vis + dt * 0.5);
         } else {
           this.steer(c, w, c.x + dx * 2, c.z + dz * 2, 3.4, dt, k.gates, 1); c.vis = Math.max(0, c.vis - dt * 0.9); c.st += dt;

@@ -129,6 +129,7 @@ export class Water {
   rips: THREE.Vector4[] = Array.from({ length: RIPPLES }, () => new THREE.Vector4(0, 0, 0, 0));
   private next = 0;
   high = true;
+  private mats = new Set<THREE.ShaderMaterial>();
   uniforms: { [k: string]: THREE.IUniform };
   reflRT = new THREE.WebGLRenderTarget(4, 4);
   private virtual = new THREE.PerspectiveCamera();
@@ -147,10 +148,17 @@ export class Water {
     const mesh = new THREE.Mesh(g, m); mesh.layers.set(1); return mesh;
   }
   material(tint: [number, number, number]) {
-    return new THREE.ShaderMaterial({
+    const mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, transparent: !this.high, depthWrite: this.high,
       uniforms: { ...this.common, ...this.uniforms, ...foamUniforms, uTint: { value: new THREE.Vector3(...tint) } },
     });
+    this.mats.add(mat); mat.addEventListener("dispose", () => this.mats.delete(mat));
+    return mat;
+  }
+  quality(high: boolean) {
+    if (high === this.high) return;
+    this.high = high; this.uniforms.uHigh.value = high ? 1 : 0; this.uniforms.uReflOn.value = 0;
+    for (const m of this.mats) { m.transparent = !high; m.depthWrite = high; m.needsUpdate = true; }
   }
   geometry(w: WaterBody, floorAt: (x: number, z: number) => number) {
     const faces = THREE.ShapeUtils.triangulateShape(w.poly.map((p) => new THREE.Vector2(...p)), w.holes.map((h) => h.map((p) => new THREE.Vector2(...p))));

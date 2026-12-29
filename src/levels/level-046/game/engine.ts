@@ -160,7 +160,7 @@ export class Engine {
   private onBlur = () => { this.keys.clear(); this.vx = this.vz = 0; };
   private onResize = () => {
     const w = Math.max(1, this.container.clientWidth), h = Math.max(1, this.container.clientHeight);
-    this.renderer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.rt.setSize(w * this.renderer.getPixelRatio(), h * this.renderer.getPixelRatio());
+    this.renderer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.rt.samples = isLow() ? 0 : 4; this.rt.dispose(); this.rt.setSize(w * this.renderer.getPixelRatio(), h * this.renderer.getPixelRatio());
   };
   // "free" = playing without pointer lock (sandboxed frames, or the browser's short re-lock cooldown): drag to look
   private free = false;

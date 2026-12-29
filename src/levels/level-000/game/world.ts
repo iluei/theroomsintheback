@@ -1,4 +1,5 @@
 import { MANILA, insideManila } from "./manila";
+import { furnishing } from "./furniture";
 import {
   C, N, CH, T, E, Z, BLACKOUT_DEPTH, Chunk, RNG, hash32, hash01, keyOf, floorDiv, EdgeRef,
 } from "./core";
@@ -153,6 +154,7 @@ export class World {
     const c0z = floorDiv(Math.floor((z - 2) / C), N), c1z = floorDiv(Math.floor((z + 2) / C), N);
     for (let cz = c0z; cz <= c1z; cz++) for (let cx = c0x; cx <= c1x; cx++) {
       for (const p of this.chunk(cx, cz).pillars) boxes.push(p.x - p.w / 2, p.z - p.d / 2, p.x + p.w / 2, p.z + p.d / 2);
+      boxes.push(...furnishing(this, this.chunk(cx, cz)).boxes);
     }
     for (let it = 0; it < 3; it++) {
       for (let b = 0; b < boxes.length; b += 4) {
