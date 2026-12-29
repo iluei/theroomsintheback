@@ -750,14 +750,14 @@ export class Engine {
     const cv = this.cavers.talkNear(this.pos.x, this.pos.z, this.yaw);
     if (cv?.lines) {
       if (dry) return "E — talk";
-      if (talkReady()) { this.say(`“${cv.lines[Math.floor(this.time / 6) % cv.lines.length]}”`, 6); this.sound?.talk([cv.x, cv.y + 1.5, cv.z], 3, 9); }
+      if (talkReady()) { const line = cv.lines[Math.floor(this.time / 6) % cv.lines.length]; this.say(`“${line}”`, 6); this.sound?.talk([cv.x, cv.y + 1.5, cv.z], 3, line); }
       return "";
     }
     for (const p of w.props) {
       if (Math.abs(p.y - y) > 3 && p.sup !== "ceil") continue;
       if (p.text && p.t === "guard" && ahead(p.x, p.z, 2.4)) {
         if (dry) return "E — talk";
-        if (talkReady()) { const i = hash32(Math.round(p.x), Math.floor(this.time / 6)) % p.text.length; this.say(`“${p.text[i]}”`, 6); this.sound?.talk([p.x, p.y + 1.5, p.z], p.s ?? 1, 9); }
+        if (talkReady()) { const i = hash32(Math.round(p.x), Math.floor(this.time / 6)) % p.text.length; this.say(`“${p.text[i]}”`, 6); this.sound?.talk([p.x, p.y + 1.5, p.z], p.s ?? 1, p.text[i]); }
         return "";
       }
       if (p.t === "kazoo" && ahead(p.x, p.z, 2.0)) { if (dry) return "E — look at the stone kazoo"; this.say("A little stone kazoo, set carefully where the fire keeps it warm. Nobody moves it.", 6); return ""; }
@@ -1023,7 +1023,7 @@ export class Engine {
     const w = this.world, p = this.pos, N = w.N;
     const ce = N.cerb, turret = Math.hypot(p.x - (ce.x - 5), p.z - ce.z);
     if (turret < 17) {
-      if (!this.cerbT) this.sound?.talk([ce.x - 5, ce.y + 1.3, ce.z], 6, 12);
+      if (!this.cerbT) this.sound?.talk([ce.x - 5, ce.y + 1.3, ce.z], 6);
       this.cerbT += dt;
       this.alert("“U.E.C. CERBERUS. NO VISITORS. TURN BACK.”", 1);
       if (this.cerbT > 5 && turret < 13 && (this.cerbShot -= dt) <= 0) { this.cerbShot = 1.3; this.sound?.shot9([ce.x - 5, ce.y + 1.3, ce.z]); this.hurt(0.34, "A crack from the turret. You are hit. Get away from the fence."); }

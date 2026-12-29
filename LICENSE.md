@@ -14,6 +14,6 @@ The wiki material has been adapted into an interactive game. Authors are not lis
 - Levels: at the bottom of each level's pause menu.
 - Entities: at the bottom of each entity's file in the MEG Database.
 - Outposts: adapted from the Backrooms Wiki pages below, by their authors. https://backrooms-wiki.wikidot.com/level-98
-  https://backrooms-wiki.wikidot.com/base-alpha , /the-m-e-g , /level-4 , /level-5 , /level-46
+  https://backrooms-wiki.wikidot.com/base-alpha , /the-m-e-g , /level-4 , /level-5 , /level-46 , /level-8
 
 Third-party libraries (see package.json) remain under their own licenses.

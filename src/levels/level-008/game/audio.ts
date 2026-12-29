@@ -1,6 +1,7 @@
 // All synthesised. Huge stone reverb from generated impulses (long in caverns, close in crawlways), irregular drips and water,
 // footsteps, breath, rock ticks, chittering, far-off screams, talk near people, and the grinding of a wrangler.
 import { SfxPool, limiter } from "../../../shared/system/sfx";
+import { chipTalk, CHIP_SECS } from "../../../shared/people/chipmunk-voice";
 import { mothFlutter } from "../../../shared/entities/clump-moth/creature-voice";
 
 type V = [number, number, number];
@@ -158,24 +159,9 @@ export class Sound {
     this.paWait = window.setTimeout(() => { if (this.ctx.state === "running") speechSynthesis.speak(u); }, 900);
   }
   private paWait = 0;
-  talk(at: V, who: number, syllables = 6) {
-    this.shot(at, syllables * 0.26 + 0.3, "near", (d, t) => {
-      const c = this.ctx, o = c.createOscillator(), g = c.createGain(), f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(), mix = c.createGain();
-      o.type = "sawtooth"; const base = who === 3 ? 270 : 100 + (who * 37) % 110;
-      f1.type = f2.type = "bandpass"; f1.Q.value = 6; f2.Q.value = 9; g.gain.setValueAtTime(0, t);
-      let u = t;
-      for (let i = 0; i < syllables; i++) {
-        const len = 0.1 + Math.random() * 0.16;
-        o.frequency.setValueAtTime(base * (0.85 + Math.random() * 0.3), u);
-        f1.frequency.setValueAtTime([730, 530, 390, 570, 440][Math.floor(Math.random() * 5)], u);
-        f2.frequency.setValueAtTime([1090, 1840, 1990, 840, 1020][Math.floor(Math.random() * 5)], u);
-        g.gain.linearRampToValueAtTime(0.14, u + 0.03); g.gain.linearRampToValueAtTime(0.0, u + len);
-        u += len + 0.03 + Math.random() * 0.08;
-        g.gain.setValueAtTime(0, u);
-      }
-      o.connect(f1); o.connect(f2); f1.connect(mix); f2.connect(mix); mix.connect(g); g.connect(d); o.start(t); o.stop(u + 0.05);
-      return [o];
-    }, 0.5);
+  private voices: object[] = [];
+  talk(at: V, who: number, text?: string) {
+    this.shot(at, CHIP_SECS, "near", (d) => { chipTalk(this.ctx, d, (this.voices[who] ??= {}), text); return []; });
   }
 
   tickAmbient(dt: number, p: V, o: { people: V[]; fire: V | null; drips: boolean; spiders: V | null; cold: number; tired: boolean; far: boolean }) {
@@ -184,7 +170,7 @@ export class Sound {
     if ((this.dripT -= dt) <= 0) { this.dripT = o.drips ? 0.08 + Math.random() * Math.random() * 1.4 : 1 + Math.random() * 3; this.drip(around(Math.random() < 0.3 ? 3 : 18), 0.3 + Math.random()); }
     if ((this.tickT -= dt) <= 0) { this.tickT = 7 + Math.random() * 22; this.rock(around(30), 0.2 + Math.random() * 0.35); }
     if ((this.screamT -= dt) <= 0) { this.screamT = 110 + Math.random() * 240; if (o.far) this.scream(around(45)); }
-    if ((this.talkT -= dt) <= 0) { this.talkT = 0.7 + Math.random() * 2.2; if (o.people.length) { const i = Math.floor(Math.random() * o.people.length); this.talk(o.people[i], i + 1, 2 + Math.floor(Math.random() * 7)); } }
+    if ((this.talkT -= dt) <= 0) { this.talkT = 0.7 + Math.random() * 2.2; if (o.people.length) { const i = Math.floor(Math.random() * o.people.length); this.talk(o.people[i], i + 1); } }
     if ((this.crackT -= dt) <= 0) { this.crackT = 0.05 + Math.random() * 0.35; if (o.fire) { const f = o.fire; this.shot(f, 0.1, "ambient", (d, t) => [this.burst(d, t, 900 + Math.random() * 3000, 3, 0.12 * Math.random(), 0.02)], 0.2); } }
     if ((this.chitT -= dt) <= 0) { this.chitT = 1 + Math.random() * 5; if (o.spiders) this.chitter(o.spiders); }
     if ((this.breathT -= dt) <= 0) { this.breathT = o.tired ? 1.7 : 3.6 + Math.random(); this.breath((o.tired ? 1 : 0) + o.cold * 0.6); }
