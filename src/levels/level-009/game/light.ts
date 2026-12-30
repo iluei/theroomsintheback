@@ -38,7 +38,7 @@ const OUTPUT =  `
 vec4 finish(vec3 c){
   c = c / (1.0 + c*0.55);
   c = pow(max(c, 0.0), vec3(1.0/2.2));
-  c += (h21(gl_FragCoord.xy + fract(uTime)*37.0) - 0.5) / 255.0; // dither: black gradients must not band
+  c += (h21(gl_FragCoord.xy + fract(uTime)*37.0) - 0.5) / 255.0;
   return vec4(c, 1.0);
 }`;
 
@@ -95,7 +95,7 @@ void main(){
   #ifdef ARRAY
     int layer = int(vLayer + 0.5);
     vec4 tex = texture(maps, vec3(vUv, float(layer)));
-    vec4 props = uLayer[layer]; // gloss, wet, ground, relief depth in metres
+    vec4 props = uLayer[layer]; 
   #else
     vec4 tex = texture2D(map, vUv);
     #ifdef WET
@@ -121,7 +121,7 @@ void main(){
   #endif
   float gloss = props.x;
   #ifdef ARRAY
-    // bump from the height in alpha; screen derivatives of position and uv give the surface's own axes
+   
     {
       vec3 px = dFdx(vW), py = dFdy(vW); vec2 ux = dFdx(vUv), uy = dFdy(vUv);
       float fade = props.w * (1.0 - smoothstep(14.0, 38.0, dist));
@@ -134,10 +134,10 @@ void main(){
         if (abs(det) > 1e-12) N = normalize(abs(det)*N - grad);
       }
       if (props.w > 0.0) {
-        alb *= mix(0.72, 1.08, tex.a); // crevices hold shadow and dirt
+        alb *= mix(0.72, 1.08, tex.a); 
         vec3 f = normalize(vN);
-        alb *= 0.84 + 0.32 * vn(vec2(vW.x + vW.z, vW.y*1.4) * 0.55); // breaks up the repeat
-        if (abs(f.y) < 0.4 && vIn < 0.5) { // rain splash and grime up from the ground
+        alb *= 0.84 + 0.32 * vn(vec2(vW.x + vW.z, vW.y*1.4) * 0.55); 
+        if (abs(f.y) < 0.4 && vIn < 0.5) {
           float edge = vn(vec2(vW.x + vW.z, vW.y) * 3.0);
           alb *= mix(vec3(0.55, 0.56, 0.5), vec3(1.0), smoothstep(0.05, 0.55 + edge*0.6, vW.y));
         }
@@ -151,7 +151,7 @@ void main(){
     N = normalize(N + vec3(g.x, 0.0, g.y) * 0.16 * (1.0 - smoothstep(8.0, 40.0, dist)));
   }
   #ifdef WATER
-    // rings from drips: a few cells, each struck at its own moment
+   
     vec2 cell = floor(vW.xz*2.2);
     for (int i=-1;i<=1;i++) for (int j=-1;j<=1;j++){
       vec2 c = cell + vec2(i,j); float ph = fract(uTime*0.45 + h21(c)*7.0);
@@ -171,7 +171,7 @@ void main(){
     diff = uAmb * (0.5 + 0.5*N.y) + uAmb*0.25 + uAmb * 0.9 * dot(N - normalize(vN), vec3(0.35, 0.85, 0.4)) + uSide * max(dot(N, vec3(0.8, 0.0, -0.6)), 0.0);
     for (int i=0;i<${LAMPS};i++){
       vec3 L = uLampPos[i] - vW; float d2 = dot(L,L);
-      if (d2 > 1600.0) continue;
+      if (d2 > 1600.0 || dot(uLampCol[i], vec3(1.0)) <= 0.0) continue;
       float d = sqrt(d2); L /= d;
       float fade = 1.0 - d2/1600.0; float att = fade*fade / (1.0 + d2*0.022);
       float down = mix(0.22, 1.0, smoothstep(-0.15, 0.75, L.y));
@@ -181,10 +181,10 @@ void main(){
         float ndl = max(dot(N,L), 0.0);
       #endif
       float sh = 1.0;
-      if (props.z > 0.5) sh = canopyShade(vW, uLampPos[i]);
+      if (props.z > 0.5 && (ndl > 0.0 || gloss > 0.0)) sh = canopyShade(vW, uLampPos[i]);
       diff += uLampCol[i] * att * ndl * down * sh;
       if (gloss > 0.0) {
-        // the long smear a lamp leaves on a wet surface: tight across, loose along the line of sight
+       
         vec2 a = normalize(R.xz + 1e-4), b = normalize(L.xz + 1e-4);
         float across = length(a - b) * max(length(L.xz), 0.15), along = R.y - L.y;
         float s = exp(-across*across*230.0 - along*along*16.0) * 0.5 + exp(-across*across*30.0 - along*along*9.0) * 0.06;
@@ -223,10 +223,10 @@ void main(){
   vec3 col = alb * diff + spec;
   col += vC * tex.rgb * uGlow;
   #ifdef WATER
-    // the thin patches carry a faint pale shimmer that no lamp accounts for
-    col += (uSky*3.0 + uFogCol*2.4 + vec3(0.006, 0.008, 0.01)) * fres * (0.8 + 0.5*max(R.y, 0.0)) + 0.0015; // still water gives back the sky
+   
+    col += (uSky*3.0 + uFogCol*2.4 + vec3(0.006, 0.008, 0.01)) * fres * (0.8 + 0.5*max(R.y, 0.0)) + 0.0015; 
     if (vC.b > 0.04) col += vec3(0.006, 0.009, 0.013) * smoothstep(0.45, 0.8, vn(vW.xz*5.0 + uTime*0.7) * vn(vW.xz*3.0 - uTime*0.4)*2.0);
-    // uv runs -1..1 across the puddle; noise breaks the outline into a natural pooled edge
+   
     float rim = length(vUv) + (vn(vW.xz*2.1) - 0.5)*0.55 + (vn(vW.xz*7.0) - 0.5)*0.2;
     float body = 1.0 - smoothstep(0.82, 0.96, rim);
     float damp = 1.0 - smoothstep(0.9, 1.2, rim);

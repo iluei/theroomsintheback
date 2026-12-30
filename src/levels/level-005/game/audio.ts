@@ -94,9 +94,35 @@ export class Sound {
   whisper() { const c = this.ctx, out = this.shot(1.9, "ambient"); if (!c || !out) return; const s = c.createBufferSource(); s.buffer = this.noise.buf; const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2200; bp.Q.value = 3; const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(0.05, c.currentTime + 0.5); g.gain.linearRampToValueAtTime(0, c.currentTime + 1.6); s.connect(bp); bp.connect(g); g.connect(out); s.start(); s.stop(c.currentTime + 1.8); }
   step(surface: "carpet" | "grate" | "stone", run: boolean) {
     const c = this.ctx, out = this.shot(0.25, "always"); if (!c || !out) return; const t = c.currentTime;
-    if (surface === "grate") { this.tone(180 + Math.random() * 40, t, 0.12, "square", 0.04, out); this.tone(1100, t, 0.05, "sine", 0.03, out); return; }
+    if (surface === "grate") { this.plate(out, t, run); return; }
     const s = c.createBufferSource(); s.buffer = this.noise.buf; const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = surface === "stone" ? 900 : 380; const g = c.createGain();
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(run ? 0.3 : 0.18, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14); s.connect(lp); lp.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + 0.2);
+  }
+  /** One filtered slice of noise with a fast attack and natural tail. */
+  private hit(out: AudioNode, t: number, dur: number, type: BiquadFilterType, freq: number, q: number, vol: number) {
+    const c = this.ctx!, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise.buf; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+  }
+  /** A boot on steel grating: sole first, then the loose plate answering. No two alike. */
+  private plate(out: AudioNode, t: number, run: boolean) {
+    const r = () => 0.85 + Math.random() * 0.3, k = (run ? 1 : 0.65) * r();
+    this.hit(out, t, 0.09, "lowpass", 260 * r(), 0.7, 0.5 * k);
+    this.hit(out, t, 0.035, "bandpass", 1700 * r(), 0.8, 0.09 * k);
+    for (const [f, q, v] of [[410, 18, 0.32], [1130, 24, 0.17], [2350, 28, 0.08]]) this.hit(out, t + 0.006, 0.16 * r(), "bandpass", f * r(), q, v * k * r());
+    if (Math.random() < 0.3) this.hit(out, t + 0.05 + Math.random() * 0.04, 0.06, "bandpass", 1500 * r(), 16, 0.09 * k);
+  }
+  /** The boiler room door: latch, rusty hinge sticking and slipping, then the heavy slam. */
+  ironDoor() {
+    const c = this.ctx, out = this.shot(2, "always"); if (!c || !out) return; const t = c.currentTime;
+    this.hit(out, t, 0.05, "bandpass", 2100, 3, 0.25); this.hit(out, t + 0.07, 0.16, "bandpass", 620, 9, 0.6);
+    for (let at = 0.2; at < 0.95; at += 0.012 + Math.random() * 0.03) {
+      const u = (at - 0.2) / 0.75;
+      this.hit(out, t + at, 0.05, "bandpass", 480 + u * 260 + Math.random() * 60, 22, 0.35 * Math.sin(Math.PI * u) + 0.05);
+    }
+    this.hit(out, t + 1.05, 0.7, "lowpass", 140, 0.8, 0.9); this.hit(out, t + 1.05, 0.08, "bandpass", 900, 1, 0.3);
+    for (const [f, v] of [[190, 0.5], [530, 0.25], [1270, 0.1]]) this.hit(out, t + 1.06, 0.8, "bandpass", f, 30, v);
   }
   thud() { const c = this.ctx, out = this.shot(0.5, "always"); if (c && out) this.tone(70, c.currentTime, 0.4, "sine", 0.25, out); }
   flutter() { const c = this.ctx, out = this.shot(1.3, "always", 0.3); if (c && out) mothFlutter(c, out, this.noise.buf); }

@@ -9,7 +9,6 @@ import { loadCharge, keepCharge } from "../../../shared/player/inventory";
 import { batteryPackGeometry } from "../../../shared/objects/battery-pack";
 import { applyZoom } from "../../../shared/player/zoom";
 import { almondBottleGeometry } from "../../../shared/objects/almond-bottle";
-// Level 5 engine: rendering, streaming of hub/arm units, baked vertex light, player, exits, creatures, audio, teardown.
 import * as THREE from "three";
 import { Builder, Baker, LightIndex, Occ, Part, createShared, haloGeometry, makeHaloMaterial, makeMaterial, type Shared } from "./gfx";
 import { World, type Unit } from "./world";
@@ -26,7 +25,7 @@ import { CROUCH_EYE, CROUCH_SPEED, Jump, stepEye, stepStamina } from "../../../s
 import { breathe, warmUp } from "../../../shared/system/load-step";
 import info from "../info";
 
-// Level 5's own speeds and size; stamina, jump and crouch rules are shared
+
 const MOVE = { walk: 2.3, run: 4.2, radius: 0.27, eye: 1.62 };
 interface Entry { key: string; unit: Unit; parts: Part[]; bakers: Baker[]; stage: 0 | 1 | 2; group?: THREE.Group; geos: THREE.BufferGeometry[]; halo?: THREE.Points; center: [number, number]; radius: number }
 interface Local { rects: Rect[]; ramps: Ramp[] }
@@ -352,7 +351,7 @@ export class Engine {
     }
     if (x) {
       const door = x.kind === "room" || (x.kind === "hotel" && this.world.zone === "room");
-      if (door) this.sound?.door(); else this.sound?.chime();
+      if (door) this.sound?.door(); else if (x.kind === "boiler" || (x.kind === "hotel" && this.world.zone === "boiler")) this.sound?.ironDoor(); else this.sound?.chime();
       this.ending = true; this.fade.to = 0; this.fade.speed = door ? 3.2 : 0.9;
       this.fade.then = () => {
         if (x.kind === "level") { this.say("..."); this.cb.onTravel(x.to); return; }

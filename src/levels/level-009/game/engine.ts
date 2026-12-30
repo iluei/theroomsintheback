@@ -42,7 +42,7 @@ const ARM = 3.6, RING = 1.6;
 const LASH = 0.5, MISS = 0.4, HOLD = 0.9, LUNGE = 4.2, STARE = 4.5;
 interface Opening { x: number; z: number; cy: number; y: number; nx: number; nz: number; w: number; sx: number; sz: number }
 interface Hunter { gait?: number; patrol?: number; lane?: number; slam?: THREE.Vector3; kind: "strider"; m: Strider; x: number; y: number; z: number; yaw: number; state: "roam" | "alert" | "chase" | "search" | "leave" | "reach"; t: number; see: number; lx: number; lz: number; speed: number; said: boolean; bang: number; win?: Opening; got: number; cool: number; climb: number; stoop: number; miss?: boolean }
-interface Wet { m: Swimmer; x: number; y: number; z: number; yaw: number; state: "stir" | "crawl" | "latch"; t: number; indoorsT: number; site: string }
+interface Wet { m: Swimmer; x: number; y: number; z: number; yaw: number; state: "stir" | "crawl" | "latch" | "flee"; path?: THREE.Vector3[]; t: number; indoorsT: number; site: string }
 
 export class Engine {
   devMode = false;
@@ -60,7 +60,7 @@ export class Engine {
   private disposed = false; private raf = 0; private last = 0; private acc = 0;
   px = 0.85; py = 0; pz = 0; yaw = Math.PI; pitch = 0.02;
   private vx = 0; private vz = 0; private eye = EYE; private jump = new Jump(); private stamina = 1; private tired = false; private crouch = false;
-  private sanity = 1; private torch = loadCharge(); private torchOn = false; private items = bag(); private bob = 0; private stepAt = 0; private camY = 0;
+  private sanity = 1; private torch = loadCharge(); private torchOn = false; private items = bag(); private bob = 0; private stride = 0; private camY = 0;
   private keys = new Set<string>(); private paused = true; private ignoreMouse = 4;
   private hidden: House["wardrobes"][number] | null = null;
   private house: House | null = null; private deep = false;
@@ -78,7 +78,15 @@ export class Engine {
   private skin!: Skin;
   private mirror: Mirror | null = null;
   private reflect() {
-    const near = [...this.chunks.values()].some((c) => c.group && this.world.chunk(c.cx, c.cz).puddles.some((p) => Math.hypot(p.x - this.px, p.z - this.pz) < 35));
+    // only pay for the second render when a puddle is actually on screen
+    this.camera.updateMatrixWorld();
+    const view = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse));
+    const ball = new THREE.Sphere();
+    const near = [...this.chunks.values()].some((c) => c.group && this.world.chunk(c.cx, c.cz).puddles.some((p) => {
+      if (Math.hypot(p.x - this.px, p.z - this.pz) >= 35) return false;
+      ball.center.set(p.x, this.world.height(p.x, p.z), p.z); ball.radius = Math.max(p.rx, p.rz) + 0.5;
+      return view.intersectsSphere(ball);
+    }));
     U.uReflOn.value = 0;
     if (this.mirror && !isLow() && near && !this.house) { this.mirror.render(this.renderer, this.scene, this.camera); U.uReflOn.value = 1; }
   }
@@ -508,7 +516,8 @@ export class Engine {
       this.jump.step(k.has("Space") && !this.crouch && !latched, dt, this.house ? 0.75 : Infinity);
       const travelled = Math.hypot(this.vx, this.vz);
       this.bob += travelled * dt * 3.5;
-      if (travelled > 0.4 && this.jump.y === 0 && this.bob - this.stepAt > Math.PI) { this.stepAt = this.bob; this.sound?.step(this.surface(fl.wood), this.crouch ? 0.4 : st.run ? 1 : 0.7); }
+      this.stride += travelled * dt;
+      if (travelled > 0.4 && this.jump.y === 0 && this.stride > (st.run ? 1.85 : this.crouch ? 0.9 : 1.1)) { this.stride = 0; this.sound?.step(this.surface(fl.wood), this.crouch ? 0.4 : st.run ? 1 : 0.7); }
     }
     this.eye = stepEye(this.eye, this.crouch ? CROUCH_EYE : EYE, dt);
     this.stepDoors(dt);
@@ -1174,20 +1183,38 @@ export class Engine {
       if (w.state === "stir") {
         if (Math.random() < dt * 1.2) this.sound?.play("plop", [w.x, w.y, w.z]);
         if (w.t <= 0) { w.state = "crawl"; w.t = 40; this.sound?.play("splash", [w.x, w.y, w.z]); }
+      } else if (w.state === "flee") {
+        const to = w.path![0], ex = to.x - w.x, ez = to.z - w.z, e = Math.hypot(ex, ez), step = 2.8 * dt;
+        if (e > 0.01) w.yaw = Math.atan2(ex, ez);
+        if (e <= step) { w.x = to.x; w.z = to.z; w.y = to.y; w.path!.shift(); }
+        else { w.x += (ex / e) * step; w.z += (ez / e) * step; w.y += clamp(to.y - w.y, -dt * 3, dt * 3); }
+        moving = true;
+        for (const st of this.doors.values()) if (Math.abs(st.d.y - w.y) < 1 && Math.hypot(st.d.hx + st.d.ax * st.d.w / 2 - w.x, st.d.hz + st.d.az * st.d.w / 2 - w.z) < 1.3) st.want = 1;
+        if (!w.path!.length) {
+          if (!this.hunters.length) { this.spawnStrider(34); const h = this.hunters[0]; if (h) { h.lx = this.px; h.lz = this.pz; h.state = "search"; h.t = 18; } }
+          this.removeWet(i); continue;
+        }
       } else if (w.state === "crawl") {
         const sees = !this.hidden && d < 16 && this.grid.sight(w.x, w.y + 0.35, w.z, this.px, this.py + 0.8, this.pz);
-        if (sees) {
+        const home = this.houseOf(w.x, w.z);
+        if (home) {
+          // indoors it never attacks: it spots you, then runs out to fetch a Strider
+          if (sees && this.house === home) {
+            w.yaw = Math.atan2(dx, dz); w.indoorsT += dt;
+            if (w.indoorsT > 0.6) {
+              const path = this.wayOut(home, w.x, w.y, w.z);
+              if (path) { w.state = "flee"; w.path = path; this.sound?.play("splash", [w.x, w.y, w.z]); this.say("The small one turns and scuttles for the door. It is going to fetch something. Move!", 5); }
+              else w.indoorsT = 0;
+            }
+          }
+        } else if (sees) {
           const nx = w.x + (dx / (d || 1)) * 1.05 * dt, nz = w.z + (dz / (d || 1)) * 1.05 * dt;
           const fl = this.grid.floor(nx, nz, w.y, this.world.height(nx, nz)).y;
           if (!this.grid.blocked(nx, fl - 0.3, nz, 0.9, 0.2)) { w.x = nx; w.z = nz; w.y = fl; moving = true; }
           w.yaw = Math.atan2(dx, dz);
-          if (this.house) {
-            w.indoorsT += dt;
-            if (w.indoorsT > 2.5) { w.t = 0; this.say("The small one turns and scuttles for the door. It is going to fetch something. Move!", 5); if (!this.hunters.length) { this.spawnStrider(34); this.hunters[0].lx = this.px; this.hunters[0].lz = this.pz; this.hunters[0].state = "search"; this.hunters[0].t = 18; } }
-          }
           if (d < 0.6 && Math.abs(w.y - this.py) < 1 && !this.wets.some((q) => q.state === "latch")) { w.state = "latch"; w.t = 5; this.shaken = 0; this.sound?.play("splash"); this.say("It has your leg and it is dragging you down! Jump (Space) to shake it off!", 5); }
         }
-        if (w.t <= 0 || d > 28) { this.scene.remove(w.m.group); w.m.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); this.wets.splice(i, 1); continue; }
+        if (w.state === "crawl" && (w.t <= 0 || d > 28)) { this.removeWet(i); continue; }
       } else {
         this.watched = true; w.x = this.px - Math.sin(this.yaw) * 0.45; w.z = this.pz - Math.cos(this.yaw) * 0.45; w.y = this.py; moving = true;
         if (this.shaken >= 3) { w.state = "crawl"; w.t = 2; this.hurt = true; w.x -= Math.sin(this.yaw) * 1.6; w.z -= Math.cos(this.yaw) * 1.6; this.say("You kick it loose. Your leg is welted; a bandage would help.", 4); }
@@ -1195,8 +1222,58 @@ export class Engine {
       }
       const rise = w.state === "stir" ? -0.45 + Math.max(0, 1 - w.t / 2.6) * 0.3 : 0;
       w.m.group.position.set(w.x, w.y + rise, w.z); w.m.group.rotation.y = w.yaw;
-      w.m.update(U.uTime.value, moving);
+      w.m.update(U.uTime.value * (w.state === "flee" ? 2.2 : 1), moving);
     }
+  }
+
+  private removeWet(i: number) {
+    const g = this.wets[i].m.group; this.scene.remove(g); g.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); this.wets.splice(i, 1);
+  }
+
+  private houseOf(x: number, z: number): House | null {
+    for (const c of this.chunks.values()) for (const l of c.lots) {
+      const h = l.lot.house;
+      if (!h) continue;
+      const f = h.frame, u = (x - f.ox) * f.xx + (z - f.oz) * f.xz, v = (x - f.ox) * f.zx + (z - f.oz) * f.zz;
+      if (u > 0 && u < h.plan.W && v > 0 && v < h.plan.D) return h;
+    }
+    return null;
+  }
+
+  /** Walkable route from inside a house, down any stairs, out the front door to the street. Doors count as passable. */
+  private wayOut(h: House, x: number, y: number, z: number): THREE.Vector3[] | null {
+    const f = h.frame, G = 0.2, R = 0.16, out = -(h.setback + 2);
+    const doors = [...this.doors.values()];
+    for (const st of doors) this.grid.remove("door:" + st.d.id);
+    const V = (px: number, pz: number) => (px - f.ox) * f.zx + (pz - f.oz) * f.zz;
+    const floor = (px: number, pz: number, py: number) => this.grid.floor(px, pz, py, this.world.height(px, pz)).y;
+    const free = (px: number, pz: number, py: number) => !this.grid.blocked(px, py - 0.25, pz, 0.85, R);
+    const key = (p: THREE.Vector3) => Math.round(p.x / G) + "," + Math.round(p.z / G) + "," + Math.round(p.y / 0.6);
+    const queue: THREE.Vector3[] = [], from: number[] = [], seen = new Set<string>();
+    const add = (p: THREE.Vector3, parent: number) => { const k = key(p); if (!seen.has(k)) { seen.add(k); queue.push(p); from.push(parent); } };
+    // climb out of the tub onto the nearest open floor that is not behind a wall
+    for (let r = 0.3; r <= 1.4 && !queue.length; r += 0.2) for (let a = 0; a < 16; a++) {
+      const px = x + Math.cos(a * Math.PI / 8) * r, pz = z + Math.sin(a * Math.PI / 8) * r, py = floor(px, pz, y - 0.4);
+      if (free(px, pz, py) && this.grid.sight(x, py + 1.4, z, px, py + 1.4, pz)) add(new THREE.Vector3(px, py, pz), -1);
+    }
+    let end = -1;
+    for (let q = 0; q < queue.length && q < 24000; q++) {
+      const p = queue[q];
+      if (V(p.x, p.z) < out) { end = q; break; }
+      for (const [ax, az] of [[G, 0], [-G, 0], [0, G], [0, -G]]) {
+        const px = p.x + ax, pz = p.z + az;
+        const u = (px - f.ox) * f.xx + (pz - f.oz) * f.xz, v = V(px, pz);
+        if (u < -5 || u > h.plan.W + 5 || v < out - 1 || v > h.plan.D + 1) continue;
+        const py = floor(px, pz, p.y);
+        if (p.y - py > 0.5 || !free(px, pz, py)) continue;
+        add(new THREE.Vector3(px, py, pz), q);
+      }
+    }
+    for (const st of doors) this.doorSolid(st);
+    if (end < 0) return null;
+    const path: THREE.Vector3[] = [];
+    for (let q = end; q >= 0; q = from[q]) path.push(queue[q]);
+    return path.reverse();
   }
 
   private startMangled() {

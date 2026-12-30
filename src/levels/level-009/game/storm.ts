@@ -29,7 +29,6 @@ varying vec2 uvs;
 float N(vec3 p){ return texture(noise, p).r; }
 float air(vec3 p, out float tone){
   vec3 c = p - core; float r = length(c.xz);
-  // everything turns about the body, hardest close in
   float turn = 3.2*exp(-r/55.0) + time*(0.035 + 0.16*exp(-r/45.0)) - c.y*0.012;
   float cs = cos(turn), sn = sin(turn);
   vec3 q = vec3(cs*c.x - sn*c.z, c.y, sn*c.x + cs*c.z) + vec3(core.x, 0.0, core.z);
@@ -45,7 +44,6 @@ float air(vec3 p, out float tone){
   float over = smoothstep(0.43, 0.68, d + near*0.07 + (arms - 0.5)*near*0.16) * top * (1.0 - smoothstep(90.0, 300.0, r));
   float rags = smoothstep(0.5, 0.72, d + (arms - 0.5)*0.3) * near * smoothstep(4.0, 30.0, p.y) * (1.0 - smoothstep(48.0, 70.0, p.y));
   float low = exp(-max(p.y, 0.0)/(4.5 + near*9.0*arms)) * smoothstep(0.34, 0.66, d + near*(arms - 0.5)*0.35);
-  // the body shoulders the cloud aside, so it shows through in part
   float hole = smoothstep(0.45, 1.35, length((c - vec3(0.0, 57.0, 0.0))/vec3(19.0, 17.0, 19.0)));
   over *= mix(0.22, 1.0, hole); rags *= mix(0.3, 1.0, hole);
   tone = clamp((p.y - 34.0)/62.0 + (d - 0.52)*2.4 + (fine - 0.5)*0.8, 0.0, 1.0);
