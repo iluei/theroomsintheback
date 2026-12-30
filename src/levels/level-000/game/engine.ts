@@ -13,8 +13,7 @@ import * as THREE from "three";
 import { C, N, CH, E, Z, LM_PAD, keyOf, floorDiv, RNG, hash32, Chunk } from "./core";
 import { World } from "./world";
 import { buildChunkGeometry, bakeLightmap, ChunkGeo } from "./mesher";
-import { createShared, disposeShared, makeChunkMaterial, makePropMaterial, makeLightTexture, SharedUniforms } from "./visuals";
-import { furniture, furnishing } from "./furniture";
+import { createShared, disposeShared, makeChunkMaterial, makeLightTexture, SharedUniforms } from "./visuals";
 import { AudioEngine, NearFixture, h21 } from "./audio";
 
 export interface HudInfo {
@@ -59,7 +58,6 @@ interface Entry {
   pendGeo: ChunkGeo | null;
   pendLm: Uint8Array | null;
   tris: number;
-  props: THREE.Group | null;
 }
 
 const R_MESH = 2;
@@ -74,7 +72,6 @@ export class Engine {
   scene = new THREE.Scene();
   private manila = buildManila();
   private back = { x: 0, z: 0, yaw: 0 };
-  private seen = 0;
   private door = buildManilaDoor();
   private walked = 0;
   private doorAt = 0;
@@ -269,7 +266,6 @@ export class Engine {
     if (e.code === "KeyV") this.coverEars = true;
     if (e.code === "Backquote" && !e.repeat) this.devMode = !this.devMode;
     if (e.code === "KeyM" && !e.repeat && this.devMode) this.toManila();
-    if (e.code === "KeyN" && !e.repeat && this.devMode) this.toFurniture();
     if (e.code === "KeyF" && !e.repeat && (this.torch > 0 || this.shared.uTorch.value)) { this.shared.uTorch.value = this.shared.uTorch.value ? 0 : 1; torchClick(!!this.shared.uTorch.value); }
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
   };
@@ -338,7 +334,7 @@ export class Engine {
     const k = keyOf(cx, cz);
     let e = this.entries.get(k);
     if (!e) {
-      e = { cx, cz, geoV: -1, lmV: -1, group: null, main: null, water: null, mats: [], tex: null, props: null, pendGeo: null, pendLm: null, tris: 0 };
+      e = { cx, cz, geoV: -1, lmV: -1, group: null, main: null, water: null, mats: [], tex: null, pendGeo: null, pendLm: null, tris: 0 };
       this.entries.set(k, e);
     }
     return e;
@@ -384,11 +380,6 @@ export class Engine {
         e.water.renderOrder = 2;
         e.group.add(e.water);
       }
-      const pm = makePropMaterial(this.shared, e.tex, org);
-      e.mats.push(pm);
-      e.props = new THREE.Group();
-      e.group.add(e.props);
-      this.dress(e, ch, pm);
       e.group.updateMatrixWorld(true);
       this.scene.add(e.group);
       e.tris = e.pendGeo.tris;
@@ -402,37 +393,12 @@ export class Engine {
       if (e.pendGeo.water) { if (e.water) e.water.geometry = e.pendGeo.water; }
       e.tris = e.pendGeo.tris;
       e.pendGeo = null;
-      this.dress(e, ch, e.mats[e.mats.length - 1] as THREE.ShaderMaterial);
     }
     if (e.pendLm && e.tex) {
       (e.tex.image.data as Uint8Array).set(e.pendLm);
       e.tex.needsUpdate = true;
       e.pendLm = null;
     }
-  }
-  private dress(e: Entry, ch: Chunk, mat: THREE.ShaderMaterial) {
-    const g = e.props!;
-    g.clear();
-    for (const it of furnishing(this.world, ch).items) {
-      const o = new THREE.Mesh(furniture(it.kind), mat);
-      o.position.set(it.x - ch.cx * CH, it.y, it.z - ch.cz * CH);
-      o.rotation.set(it.rx, it.ry, it.rz, "YXZ");
-      g.add(o);
-    }
-    g.updateMatrixWorld(true);
-  }
-  private toFurniture() {
-    const [pcx, pcz] = this.pcc();
-    for (let n = this.seen + 1; n < this.seen + 700; n++) {
-      const ring = Math.floor((Math.sqrt(n) + 1) / 2), side = ring * 2 + 1;
-      const dx = (n % side) - ring, dz = Math.floor(n / side) % side - ring;
-      const it = furnishing(this.world, this.world.chunk(pcx + dx, pcz + dz)).items[0];
-      if (!it || Math.hypot(it.x - this.px, it.z - this.pz) < 6) continue;
-      this.seen = n % 600;
-      this.teleport(it.x, it.z + 1.9, 0);
-      return;
-    }
-    this.seen = 0;
   }
   private unload(k: string) {
     const e = this.entries.get(k);
