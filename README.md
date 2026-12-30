@@ -80,7 +80,7 @@ authors are credited inside the game, check [LICENSE.md](LICENSE.md) for the ful
 
 ---
 
-## about the AI thing
+## "AI" 🫩
 
 now before one runs their flappers talking about some "vibecoded" or whatever
 
