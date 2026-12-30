@@ -57,10 +57,14 @@ export function isRedChunk(seed: number, cx: number, cz: number): boolean {
   return hash01(seed, 0x4ed, cx, cz) < 0.007;
 }
 export function isExitChunk(seed: number, cx: number, cz: number): boolean {
-  if (Math.max(Math.abs(cx), Math.abs(cz)) < 2) return false;
-  if (isBlackoutChunk(seed, cx, cz) || isRedChunk(seed, cx, cz)) return false;
-  return hash01(seed, 0xe41, cx, cz) < 0.035;
+  const open = (x: number, z: number) => Math.max(Math.abs(x), Math.abs(z)) >= 2 && !isBlackoutChunk(seed, x, z) && !isRedChunk(seed, x, z);
+  if (!open(cx, cz)) return false;
+  const bx = Math.floor(cx / EXIT_BLOCK), bz = Math.floor(cz / EXIT_BLOCK), spots: number[] = [];
+  for (let n = 0; n < EXIT_BLOCK * EXIT_BLOCK; n++) if (open(bx * EXIT_BLOCK + (n % EXIT_BLOCK), bz * EXIT_BLOCK + Math.floor(n / EXIT_BLOCK))) spots.push(n);
+  const mine = (cz - bz * EXIT_BLOCK) * EXIT_BLOCK + (cx - bx * EXIT_BLOCK);
+  return spots[Math.floor(hash01(seed, 0xe41, bx, bz) * spots.length)] === mine;
 }
+const EXIT_BLOCK = 4;
 
 type Rect = { x: number; z: number; w: number; h: number };
 
@@ -727,7 +731,8 @@ export function generateChunk(seed: number, cx: number, cz: number): Chunk {
   if (isExitChunk(seed, cx, cz)) {
     const cands = leaves.filter((l) => !l.solid && !l.special && !l.corridor && l.degree === 1 && l.module === "rect" && l.w >= 4 && l.h >= 4 && l.zone === Z.NORMAL);
     r.shuffle(cands);
-    for (const lf of cands) {
+    const spare = leaves.filter((l) => !cands.includes(l) && !l.solid && !l.special && l.w >= 3 && l.h >= 1 && l.zone !== Z.BLACKOUT && l.zone !== Z.RED);
+    for (const lf of [...cands, ...spare]) {
       const wallRuns: EP[] = [];
       for (let q = 0; q < lf.w; q++) {
         const i = lf.x + q;

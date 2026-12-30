@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { C, N, CH, T, E, Z, SURF, FLOOR_MIN, DOOR_H, LM, LM_PAD, LM_W, WATER_Y, HOLE_DEPTH, Chunk, hash01 } from "./core";
 import { World, ARCH_PIER } from "./world";
+import { furnishing } from "./furniture";
 
 type V3 = [number, number, number];
 
@@ -55,6 +56,47 @@ class GB {
 const WALLISH = (t: number) => t === E.WALL || t === E.EXIT || t === E.ARCH;
 const ARCH_SPRING = 1.7;
 const ARCH_SEG = 10;
+
+function arcade(gb: GB, world: World, ch: Chunk, x: number, z: number, alongX: boolean, bays: number) {
+  const P = (u: number, y: number, v: number): V3 => (alongX ? [x + u, y, z + v] : [x - v, y, z + u]);
+  const Nm = (u: number, y: number, v: number): V3 => (alongX ? [u, y, v] : [-v, y, u]);
+  const gi = Math.floor((x + (alongX ? 0.1 : 0)) / C), gj = Math.floor((z + (alongX ? 0 : 0.1)) / C);
+  const zone = world.zoneAt(gi, gj), red = world.redAt(gi, gj), top = ch.ceil[(gj - ch.cz * N) * N + (gi - ch.cx * N)];
+  const face = (a: V3, b: V3, c: V3, d: V3, n: V3, surf: number, uvs?: number[]) => gb.q1(a, b, c, d, n, surf, zone, red, 0, uvs);
+  const box = (u0: number, u1: number, y0: number, y1: number, h: number, surf: number) => {
+    for (const s of [-1, 1]) {
+      face(P(u0, y0, s * h), P(u1, y0, s * h), P(u1, y1, s * h), P(u0, y1, s * h), Nm(0, 0, s), surf);
+      const u = s < 0 ? u0 : u1;
+      face(P(u, y0, -h), P(u, y0, h), P(u, y1, h), P(u, y1, -h), Nm(s, 0, 0), surf);
+    }
+    face(P(u0, y1, -h), P(u1, y1, -h), P(u1, y1, h), P(u0, y1, h), [0, 1, 0], surf);
+  };
+  const post = 0.11, half = 0.085, rail = 1.08, spring = 1.82, head = 2.38, rad = 0.43, seg = 24;
+  for (let i = 0; i <= bays; i++) {
+    box(i * C - post, i * C + post, FLOOR_MIN, top, post, SURF.ARCADE_POST);
+    box(i * C - post - 0.015, i * C + post + 0.015, FLOOR_MIN, 0.1, post + 0.015, SURF.ARCADE_POST);
+  }
+  for (let i = 0; i < bays; i++) {
+    const u0 = i * C + post, u1 = (i + 1) * C - post, uc = (i + 0.5) * C;
+    for (const s of [-1, 1]) {
+      face(P(u0, FLOOR_MIN, s * 0.06), P(u1, FLOOR_MIN, s * 0.06), P(u1, rail, s * 0.06), P(u0, rail, s * 0.06), Nm(0, 0, s), SURF.ARCADE_WALL);
+      face(P(u0, spring, s * half), P(uc - rad, spring, s * half), P(uc - rad, head, s * half), P(u0, head, s * half), Nm(0, 0, s), SURF.ARCADE_WALL);
+      face(P(uc + rad, spring, s * half), P(u1, spring, s * half), P(u1, head, s * half), P(uc + rad, head, s * half), Nm(0, 0, s), SURF.ARCADE_WALL);
+    }
+    box(u0, u1, rail, rail + 0.045, 0.085, SURF.ARCADE_POST);
+    face(P(u0, spring, -half), P(uc - rad, spring, -half), P(uc - rad, spring, half), P(u0, spring, half), [0, -1, 0], SURF.ARCADE_POST);
+    face(P(uc + rad, spring, -half), P(u1, spring, -half), P(u1, spring, half), P(uc + rad, spring, half), [0, -1, 0], SURF.ARCADE_POST);
+    face(P(u0, head, -half), P(u1, head, -half), P(u1, head, half), P(u0, head, half), [0, 1, 0], SURF.ARCADE_POST);
+    for (let k = 0; k < seg; k++) {
+      const a = Math.PI * (1 - k / seg), b = Math.PI * (1 - (k + 1) / seg);
+      const ua = uc + rad * Math.cos(a), ya = spring + rad * Math.sin(a), ub = uc + rad * Math.cos(b), yb = spring + rad * Math.sin(b);
+      for (const s of [-1, 1]) face(P(ua, ya, s * half), P(ub, yb, s * half), P(ub, head, s * half), P(ua, head, s * half), Nm(0, 0, s), SURF.ARCADE_WALL);
+      const mid = (a + b) / 2;
+      face(P(ua, ya, -half), P(ub, yb, -half), P(ub, yb, half), P(ua, ya, half), Nm(-Math.cos(mid), -Math.sin(mid), 0), SURF.ARCADE_POST);
+    }
+    if (i % 3 === 1) for (const s of [-1, 1]) face(P(uc - 0.036, 0.25, s * 0.064), P(uc + 0.036, 0.25, s * 0.064), P(uc + 0.036, 0.365, s * 0.064), P(uc - 0.036, 0.365, s * 0.064), Nm(0, 0, s), SURF.OUTLET, [0, 0, 1, 0, 1, 1, 0, 1]);
+  }
+}
 
 export interface ChunkGeo {
   main: THREE.BufferGeometry | null;
@@ -266,6 +308,7 @@ export function buildChunkGeometry(world: World, ch: Chunk, seed: number): Chunk
     gb.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], [0, -1, 0], [...inf, ...inf, ...inf, ...inf], [0, 0, 1, 0, 1, 1, 0, 1]);
   }
 
+  for (const it of furnishing(world, ch).items) if (it.kind.startsWith("arcade")) arcade(gb, world, ch, it.x, it.z, it.ry === 0, Number(it.kind.slice(6)));
   const main = gb.geometry(), water = wb.geometry();
   return { main, water, tris: (gb.idx.length + wb.idx.length) / 3 };
 }

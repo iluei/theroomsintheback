@@ -322,6 +322,13 @@ void main(){
     } else if (surf > 8.5 && surf < 9.5) {
       float lum = dot(pat, vec3(0.33));
       albedo = mix(pat, vec3(lum) * vec3(1.06, 1.03, 0.82), 0.7) * 0.97;
+    } else if (surf > 10.5 && surf < 11.5) {
+      albedo = pat * vec3(0.8, 0.78, 0.74);
+    } else if (surf > 11.5) {
+      float plaster = vnoise(uvw * 38.0) * 0.5 + vnoise(uvw * 7.0) * 0.5;
+      albedo = vec3(0.4, 0.29, 0.17) * (0.9 + 0.2 * plaster) * (0.92 + 0.16 * big);
+      albedo *= 1.0 - 0.12 * smoothstep(0.66, 0.92, streak) * smoothstep(0.4, 2.6, y);
+      if (blackout) albedo *= 0.55;
     } else if (surf > 9.5) {
       albedo = vec3(0.62, 0.62, 0.57) * (0.9 + 0.1 * vnoise(wp.xz * 40.0));
       sheen = 0.2 * pow(1.0 - abs(dot(N, V)), 2.0);
@@ -348,7 +355,7 @@ void main(){
       L = max(L, 0.6) * (0.85 + 0.3 * sin(uTime * 17.0 + uvw.y * 2.0));
     }
 
-    if (surf < 0.5 && vertical) {
+    if ((surf < 0.5 || (surf > 10.5 && surf < 11.5)) && vertical) {
       float bb = 0.095;
       if (y < bb && !blackout) {
         albedo = vec3(0.8, 0.74, 0.55) * (0.9 + 0.1 * vnoise(uvw * 30.0));

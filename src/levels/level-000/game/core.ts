@@ -31,6 +31,8 @@ export const SURF = {
   WATER: 8,
   SOFFIT: 9,
   FIXTURE_FRAME: 10,
+  ARCADE_WALL: 11,
+  ARCADE_POST: 12,
 } as const;
 
 export function hash32(...vals: number[]): number {

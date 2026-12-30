@@ -122,7 +122,7 @@ function stretch(g: THREE.BufferGeometry, from: number, to: number, by: number) 
   return out;
 }
 
-export type Piece = "chair" | "ladder" | "table" | "armchair" | "dresser" | "tallBack" | "longLegs" | "tallTable";
+export type Piece = "chair" | "ladder" | "table" | "armchair" | "dresser" | "tallBack" | "longLegs" | "tallTable" | "arcade6" | "arcade7" | "arcade8";
 
 const made = new Map<Piece, THREE.BufferGeometry>();
 export function furniture(kind: Piece): THREE.BufferGeometry {
@@ -142,21 +142,54 @@ const SETS = ["chair", "ladder", "table", "tipped", "armchair", "dresser", "tall
 const WALLED = new Set<string>(["armchair", "dresser", "inWall"]);
 const cache = new WeakMap<Chunk, { version: number; scene: Scene }>();
 
+function screen(w: World, ch: Chunk, scene: Scene) {
+  const r = new RNG(hash32(w.seed, 0xa7c4, ch.cx, ch.cz));
+  let arched = false;
+  for (let a = 0; a < N && !arched; a += 3) for (let b = 0; b < N && !arched; b += 3) arched = w.zoneAt(ch.cx * N + a, ch.cz * N + b) === Z.ARCH;
+  if (!r.chance(arched ? 0.16 : 0.03)) return;
+  const free = (i: number, j: number) => !w.isSolid(i, j) && !w.holeAt(i, j) && (w.zoneAt(i, j) === Z.NORMAL || w.zoneAt(i, j) === Z.ARCH);
+  for (let n = 0; n < 240; n++) {
+    const bays = 8 - Math.floor(n / 80), along = r.chance(0.5);
+    const u = r.int(1, N - bays - 2), v = r.int(1, N - 2);
+    const i = ch.cx * N + (along ? u : v), j = ch.cz * N + (along ? v : u);
+    const at = (s: number): [number, number] => (along ? [i + s, j] : [i, j + s]);
+    let clear = true;
+    for (let s = -1; s <= bays && clear; s++) {
+      const [a, b] = at(s);
+      clear = free(a, b) && !w.edge(1, a, b) && !w.edge(1, a, b + 1) && !w.edge(0, a, b) && !w.edge(0, a + 1, b);
+    }
+    const x = (i + (along ? 0 : 0.5)) * C, z = (j + (along ? 0.5 : 0)) * C, len = bays * C;
+    const x1 = along ? x + len : x, z1 = along ? z : z + len;
+    if (!clear || ch.pillars.some((p) => p.x > x - 1.2 && p.x < x1 + 1.2 && p.z > z - 1.2 && p.z < z1 + 1.2)) continue;
+    scene.items.push({ kind: `arcade${bays}` as Piece, x, y: 0, z, rx: 0, ry: along ? 0 : -Math.PI / 2, rz: 0 });
+    scene.boxes.push(x - 0.11, z - 0.11, x1 + 0.11, z1 + 0.11);
+    return;
+  }
+}
+
 function compose(w: World, ch: Chunk): Scene {
   const scene: Scene = { items: [], boxes: [] };
-  const r = new RNG(hash32(w.seed, 0xc4a1, ch.cx, ch.cz));
-  if (!r.chance(0.3)) return scene;
+  screen(w, ch, scene);
+  for (let q = 0; q < 4; q++) cluster(w, ch, scene, q);
+  return scene;
+}
+
+function cluster(w: World, ch: Chunk, scene: Scene, q: number) {
+  const r = new RNG(hash32(w.seed, 0xc4a1 + q, ch.cx, ch.cz));
+  if (!r.chance(0.3)) return;
   const set = r.pick(SETS), walled = WALLED.has(set);
   const open = (i: number, j: number) => !w.isSolid(i, j) && !w.holeAt(i, j) && (w.zoneAt(i, j) === Z.NORMAL || w.zoneAt(i, j) === Z.ARCH);
   const bare = (i: number, j: number) => !w.edge(1, i, j) && !w.edge(1, i, j + 1) && !w.edge(0, i, j) && !w.edge(0, i + 1, j);
   for (let n = 0; n < 60; n++) {
-    const i = ch.cx * N + r.int(1, N - 2), j = ch.cz * N + r.int(1, N - 2);
+    const half = N / 2, i = ch.cx * N + (q % 2) * half + r.int(1, half - 2), j = ch.cz * N + Math.floor(q / 2) * half + r.int(1, half - 2);
     const x = (i + 0.5) * C, z = (j + 0.5) * C;
     if (ch.pillars.some((p) => Math.abs(p.x - x) < p.w / 2 + C && Math.abs(p.z - z) < p.d / 2 + C)) continue;
     let clear = true;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (!open(i + a, j + b) || (!walled && !bare(i + a, j + b))) clear = false;
     if (walled) clear = open(i, j) && open(i, j + 1) && open(i - 1, j) && open(i + 1, j) && w.edge(1, i, j) === 1 && !w.edge(1, i, j + 1) && !w.edge(0, i, j) && !w.edge(0, i + 1, j);
     if (!clear) continue;
+    const b = scene.boxes;
+    if (b.some((_, k) => k % 4 === 0 && x > b[k] - 1.5 && z > b[k + 1] - 1.5 && x < b[k + 2] + 1.5 && z < b[k + 3] + 1.5)) continue;
     const yaw = r.range(0, Math.PI * 2), wall = j * C + T / 2;
     const put = (kind: Piece, px: number, pz: number, ry: number, half: number, y = 0, rx = 0, rz = 0) => {
       scene.items.push({ kind, x: px, y, z: pz, rx, ry, rz });
@@ -175,7 +208,6 @@ function compose(w: World, ch: Chunk): Scene {
     else put(set, x, z, yaw, set === "tallTable" ? 0.36 : 0.23);
     break;
   }
-  return scene;
 }
 
 export function furnishing(w: World, ch: Chunk): Scene {
