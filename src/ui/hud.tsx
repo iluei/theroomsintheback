@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./menu.css";
-import { tapSlot } from "./TouchControls";
+import { setGrab, tapSlot } from "./TouchControls";
 import { levelInfo } from "../levels/registry";
 import type { LevelId } from "../levels/types";
 
@@ -19,14 +19,29 @@ function useNarration(level: LevelId, msg: string) {
   return msg || gut;
 }
 
+const E_KEY = /^E(?:\s*\/\s*click)?(?:\s*[—:]\s*|\s+|$)/;
+const PICKUP = /^(?:take|pick up)\s+/i;
+function forTouch(text: string) {
+  if (!E_KEY.test(text)) return { text, grab: false };
+  const rest = text.replace(E_KEY, ""), grab = PICKUP.test(rest), out = rest.replace(PICKUP, "");
+  return { text: out.charAt(0).toUpperCase() + out.slice(1), grab };
+}
+
 export function Hud(p: { level: LevelId; msg: string; prompt?: string; stamina?: number; sanity?: number; torch?: number; items?: { id: string; name: string; n: number }[]; water?: { depth: string; zone: string; breath: number; timer: string; warn: string; banner: string } }) {
   const line = useNarration(p.level, p.msg);
+  const touch = document.documentElement.classList.contains("touch");
+  const said = touch ? forTouch(line) : { text: line, grab: false };
+  const ask = touch ? forTouch(p.prompt ?? "") : { text: p.prompt ?? "", grab: false };
+  const grab = said.grab || ask.grab;
+  useEffect(() => { setGrab(grab); return () => setGrab(false); }, [grab]);
+  const [tapped, setTapped] = useState("");
+  useEffect(() => { if (!tapped) return; const off = setTimeout(() => setTapped(""), 260); return () => clearTimeout(off); }, [tapped]);
   const bar = (v: number, c: string) => <div style={{ height: 2, marginTop: 4, background: "rgba(255,255,255,0.08)" }}><div style={{ height: 2, width: `${v * 100}%`, background: c }} /></div>;
   return (
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute left-1/2 top-1/2 h-[3px] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/60" />
-      <div className="narr absolute text-center" style={{ left: 230, right: 230, bottom: 64, ...t(14, "#f4efe6", 0.2) }}>{line && <span style={shade}>{line}</span>}</div>
-      {p.prompt && <div className="absolute inset-x-0 text-center" style={{ top: "56%", ...t(12, "#f4efe6", 0.2) }}><span className={p.level === "l6" && p.prompt.startsWith("E ") ? "tap-prompt" : undefined} style={shade} onPointerDown={p.level === "l6" ? () => tapSlot("E") : undefined}>{p.prompt}</span></div>}
+      <div className="narr absolute text-center" style={{ left: 230, right: 230, bottom: 64, ...t(14, "#f4efe6", 0.2) }}>{said.text && <span style={shade}>{said.text}</span>}</div>
+      {ask.text && <div className="absolute inset-x-0 text-center" style={{ top: "56%", ...t(12, "#f4efe6", 0.2) }}><span className={p.level === "l6" && p.prompt?.startsWith("E ") ? "tap-prompt" : undefined} style={shade} onPointerDown={p.level === "l6" ? () => tapSlot("E") : undefined}>{ask.text}</span></div>}
       <div className="absolute bottom-6 left-1/2 w-[150px] -translate-x-1/2">
         {p.water && p.water.breath < 0.999 && bar(p.water.breath, "rgba(150,200,230,0.75)")}
         {p.stamina !== undefined && bar(p.stamina, "rgba(200,200,200,0.55)")}
@@ -37,7 +52,7 @@ export function Hud(p: { level: LevelId; msg: string; prompt?: string; stamina?:
       <div className="hot">
         {p.items?.map((i, n) => {
           const m = /^(\d+|E)\s+(.*)$/.exec(i.name);
-          return <div key={i.id} onPointerDown={(e) => { e.stopPropagation(); tapSlot(m ? m[1] : String(n + 1)); }}><kbd>{m ? m[1] : n + 1}</kbd>{m ? m[2] : i.name}{i.n > 1 ? ` x${i.n}` : ""}</div>;
+          return <div key={i.id} className={tapped === i.id ? "tapped" : undefined} onPointerDown={(e) => { e.stopPropagation(); setTapped(i.id); tapSlot(m ? m[1] : String(n + 1)); }}><kbd>{m ? m[1] : n + 1}</kbd>{m ? m[2] : i.name}{i.n > 1 ? ` x${i.n}` : ""}</div>;
         })}
         {!!p.items?.length && <div className="hot-note">Carried {p.items.reduce((a, i) => a + i.n, 0)}/6</div>}
         {p.torch !== undefined && <div><kbd>F</kbd>Torch {Math.round(p.torch * 100)}%</div>}

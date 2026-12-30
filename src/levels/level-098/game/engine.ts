@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
 import { trackCamera } from "../../../shared/system/dev-camera";
@@ -41,6 +42,7 @@ interface Res { p: Person; x: number; z: number; yaw: number; sit: boolean; sitY
 interface Fam { p: Person; spot: number; a: number; t: number; say: number }
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false;
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
   private seg!: Segment; private shared!: Shared; private sound: Sound | null = null;
@@ -229,9 +231,9 @@ export class Engine {
     this.tReal = tsec;
     if (!this.paused && !this.ending) this.update(dt); else if (this.ending) this.updateWorld(dt);
     else this.updateWorld(dt * 0.2);
-    const bob = Math.sin(this.bob) * (this.crouch ? 0.006 : 0.02) * Math.min(1, this.speedNow / 2);
-    this.camera.position.set(this.px, this.py + this.eye + bob + this.jump.y, this.pz);
+    this.camera.position.set(this.px, this.py + this.eye + this.jump.y, this.pz);
     this.camera.rotation.y = this.yaw; this.camera.rotation.x = this.pitch; this.camera.rotation.z = 0; this.camera.updateMatrixWorld();
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.shared.sky.position.copy(this.camera.position);
     const snap = 76 / 2048, sx = Math.round(this.px / snap) * snap, sz = Math.round(this.pz / snap) * snap;
     this.moon.target.position.set(sx, 0, sz); this.moon.position.set(sx + MOON_DIR.x * 100, MOON_DIR.y * 100, sz + MOON_DIR.z * 100); this.moon.target.updateMatrixWorld();

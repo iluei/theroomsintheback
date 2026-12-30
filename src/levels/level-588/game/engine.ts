@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
 import { bag, hudItems, takenFrom, loadCharge, keepCharge } from "../../../shared/player/inventory";
@@ -45,6 +46,7 @@ const PER_TYPE = 4, TOTAL = 6;
 const DIVE_SECONDS = 3;
 
 export class Engine {
+  private head = new HeadMotion();
   private lamp = new THREE.SpotLight(0xfff2d8, 0, 24, 0.46, 0.85, 1.1);
   devMode = false;
   private world: World;
@@ -565,6 +567,8 @@ export class Engine {
     if (Math.abs(targetY - this.camY) < 0.002) this.camY = targetY;
     cam.position.set(this.px, this.camY, this.pz);
     cam.rotation.order = "YXZ"; cam.rotation.set(this.pitch, this.yaw, 0);
+    cam.updateMatrixWorld();
+    this.head.scale = this.swim ? 0 : 1; this.head.apply(cam, this.air, this.py);
     this.sky.position.copy(cam.position);
     const d = this.dim;
     const base = new THREE.Color(0xf2a9cf).lerp(new THREE.Color(0x70548f), d * 0.75);

@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { tune } from "../../../shared/system/quality";
 import { bakeSpots } from "./spots";
 import * as THREE from "three";
@@ -31,6 +32,7 @@ const R = 2, DROPS = 3600;
 const EYE_SWIM = 1.45;
 
 export class Engine {
+  private head = new HeadMotion();
   private untune: () => void = () => {};
   devMode = false; private crouched = false;
   gen: Gen;
@@ -267,7 +269,7 @@ export class Engine {
     this.bob += sp * dt * 3.6;
 
     this.eyeH = this.swimming ? stepEye(this.eyeH, EYE_SWIM, dt * 0.5) : stepEye(this.eyeH, crouch ? CROUCH_EYE : EYE, dt);
-    let eye = this.py + this.eyeH + (this.swimming ? 0 : Math.sin(this.bob) * 0.018 * Math.min(1, sp / 2));
+    let eye = this.py + this.eyeH;
     const ceil = this.ceilAt(this.px, this.pz, this.py + 0.6);
     eye = Math.min(eye, ceil - 0.1);
     this.camY += (eye - this.camY) * Math.min(1, dt * 16);
@@ -398,6 +400,7 @@ export class Engine {
   render(dt: number) {
     const cam = this.camera, u = this.common;
     cam.position.set(this.px, this.camY, this.pz); cam.rotation.set(this.pitch, this.yaw, 0);
+    this.head.scale = this.swimming ? 0 : 1; this.head.apply(cam, false, 0);
     applyZoom(cam); cam.updateMatrixWorld();
     let mood = null as null | Piece;
     for (const p of this.near(this.px, this.pz, -0.01)) if (!mood || p.node) mood = p;
@@ -468,7 +471,14 @@ export class Engine {
     if (this.paused) return;
     if (e.code === "KeyF") { if (this.torch > 0) this.torchOn = !this.torchOn; }
     if (e.code === "Digit1" && !this.devMode && (this.items.almond ?? 0) > 0) { this.items.almond--; this.sanity = Math.min(1, this.sanity + 0.35); this.stamina = 1; this.sound.drink(); this.say("It tastes faintly of almonds."); }
-    if (!this.devMode) return;
+    if (!this.devMode) {
+      const id = ({ Digit2: "food", Digit3: "flash", Digit4: "battery", Digit5: "bandage", Digit6: "bottle" } as Record<string, string>)[e.code];
+      if (id && (this.items[id] ?? 0) > 0) {
+        if (id === "food") { this.items.food--; this.stamina = 1; this.tired = false; this.say("You eat a ration."); }
+        else this.say("Nothing here needs it.");
+      }
+      return;
+    }
     const n = ROOMS.length + 5;
     if (e.code === "BracketRight") this.devSel = (this.devSel + 1) % n;
     if (e.code === "BracketLeft") this.devSel = (this.devSel + n - 1) % n;

@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { MANILA, buildManila, buildManilaDoor, findDoorWall, wallHolds } from "./manila";
 import { torchClick } from "../../../shared/player/torch-click";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";
@@ -69,6 +70,7 @@ const EYE = 1.62;
 const RADIUS = 0.3;
 
 export class Engine {
+  private head = new HeadMotion();
   container: HTMLElement;
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
@@ -765,10 +767,10 @@ export class Engine {
   }
 
   private updateCamera() {
-    const bob = Math.sin(this.bobPhase) * 0.022 * Math.min(1, Math.hypot(this.vx, this.vz) / 2.2);
-    const sway = Math.sin(this.bobPhase * 0.5) * 0.004;
-    this.camera.position.set(this.px, this.py + bob + this.jump.y, this.pz);
-    this.camera.rotation.set(this.pitch, this.yaw, sway);
+    this.camera.position.set(this.px, this.py + this.jump.y, this.pz);
+    this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.camera.updateMatrixWorld();
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.updateMatrixWorld();
     if (this.surgeShake() > 0) this.camera.position.y += (Math.random() - 0.5) * 0.004 * this.surgeShake();
   }

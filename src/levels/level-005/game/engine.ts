@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune } from "../../../shared/system/quality";
 import { talkReady } from "../../../shared/people/talk";
@@ -31,6 +32,7 @@ interface Entry { key: string; unit: Unit; parts: Part[]; bakers: Baker[]; stage
 interface Local { rects: Rect[]; ramps: Ramp[] }
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false; seed: number;
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
   private sh: Shared = createShared(); private mats = new Map<TexId, THREE.ShaderMaterial>(); private haloMat: THREE.ShaderMaterial; private haloMatBlue: THREE.ShaderMaterial;
@@ -157,7 +159,8 @@ export class Engine {
     if (this.devMode && /^Digit[0-9]$/.test(k)) { this.devGoto(Number(k.slice(5)) || 10); return; }
     if (this.devMode && (k === "Minus" || k === "Equal")) { this.devGoto(k === "Minus" ? 11 : 12); return; }
     if (k === "KeyE") { if (this.gallium?.near) { this.ending = true; this.say("It climbs your fingers, warm as blood.", 3); this.fade.to = 0; this.fade.speed = 0.6; this.fade.then = () => this.cb.onTravel(16); } else if (this.pick) this.take(); else this.interact(); }
-    if (k === "Digit1") this.use("almond"); if (k === "Digit4") this.use("battery");
+    if (k === "Digit1") this.use("almond"); if (k === "Digit4") this.use("battery"); if (k === "Digit2") this.use("food");
+    if (["Digit3", "Digit5", "Digit6"].includes(k)) this.say("Nothing here needs it.", 2.5);
     if (k === "KeyF" && (this.torch > 0.05 || this.torchOn)) { this.torchOn = !this.torchOn; torchClick(this.torchOn); }
     if (k === "Space") e.preventDefault();
   };
@@ -202,8 +205,8 @@ export class Engine {
     if (!this.paused && !this.ending) this.update(dt); else this.slice(dt);
     this.climbStep(dt);
     this.fadeStep(dt); this.sh.uFade.value = this.fade.v; this.sh.uTime.value = t;
-    const bob = Math.sin(this.bob) * 0.02;
-    this.camera.position.set(this.px, this.py + this.eye + this.jump.y + bob, this.pz); this.camera.rotation.set(this.pitch, this.yaw, 0); this.camera.updateMatrixWorld();
+    this.camera.position.set(this.px, this.py + this.eye + this.jump.y, this.pz); this.camera.rotation.set(this.pitch, this.yaw, 0); this.camera.updateMatrixWorld();
+    if (!this.ending) this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.sh.uCam.value.copy(this.camera.position); const dir = new THREE.Vector3(); this.camera.getWorldDirection(dir); this.sh.uTdir.value.copy(dir); this.sh.uTorch.value = this.torchOn ? 1 : 0; this.sh.uSan.value = 1 - this.sanity;
     const f = this.sh.uF.value; for (let g = 0; g < 6; g++) f[g] = 1 + 0.07 * Math.sin(t * (1.3 + g * 0.37) + g * 2.1) + 0.045 * Math.sin(t * (2.9 + g * 0.53) + g * 5.3) + 0.025 * Math.sin(t * (7.1 + g) + g);
     f[6] = Math.sin(t * 0.7 + 1) > 0.96 ? 0.82 + 0.1 * Math.sin(t * 40) : 1 + 0.015 * Math.sin(t * 100); f[7] = 1;
@@ -263,10 +266,11 @@ export class Engine {
     const p = this.pick!; if (Object.values(this.items).reduce((a, n) => a + n, 0) >= 6) { this.say("You can't carry any more.", 3); return; }
     this.items[p.id] = (this.items[p.id] ?? 0) + 1; this.taken.add(p.key); this.pick = null; this.say(`Picked up: ${ITEM_NAMES[p.id]}`, 3);
   }
-  private use(id: "almond" | "battery") {
+  private use(id: "almond" | "battery" | "food") {
     if (!(this.items[id] > 0)) return;
     this.items[id]--; if (!this.items[id]) delete this.items[id];
     if (id === "almond") { this.sanity = Math.min(1, this.sanity + 0.4); this.stamina = 1; this.tired = false; this.say("Almond Water. Your head clears.", 4); }
+    else if (id === "food") { this.stamina = 1; this.tired = false; this.say("You eat a ration.", 3); }
     else { this.torch = 1; this.say("Fresh batteries in the torch.", 4); }
   }
   private slice(dt: number) { const p0 = performance.now(), budget = dt > 0.03 ? 3 : 7; do { if (!this.pump()) break; } while (performance.now() - p0 < budget); }

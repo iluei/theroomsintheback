@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LEVELS, levelInfo } from "../levels/registry";
 import type { LevelId } from "../levels/types";
 import "./menu.css";
@@ -42,9 +42,11 @@ export function LevelSelect({ current, onPick, onClose }: { current: LevelId; on
 
 export default function LevelMenu({ level, onEnter, onDocs, onAlbums, onControls, onMainMenu, onJump }: MenuActions & { level: LevelId; onEnter: () => void }) {
   const [select, setSelect] = useState(false);
+  const pressed = useRef(false);
   const info = levelInfo(level);
   return (
-    <div className="lm" onClick={onEnter} onContextMenu={(e) => e.preventDefault()}>
+    <div className="lm" onClick={onEnter} onPointerDownCapture={() => { pressed.current = true; }}
+      onClickCapture={(e) => { if (e.detail && !pressed.current) { e.stopPropagation(); e.preventDefault(); } pressed.current = false; }} onContextMenu={(e) => e.preventDefault()}>
       <div className="lm-body">
         <div className="lm-eyebrow">THE ROOMS IN THE BACK</div>
         <h1 className="lm-title">LEVEL {info.number}</h1>

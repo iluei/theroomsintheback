@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune } from "../../../shared/system/quality";
 import { trackCamera } from "../../../shared/system/dev-camera";
@@ -26,6 +27,7 @@ const SCREEN_LINES = ["> hello?", "> nothing is saved here.", "> nothing needs t
 const DISTRICT_LINES = ["", "the rooms here have been cut open, and still they hold.", "things finish themselves as you come close.", "the ground ahead is only an idea of ground."];
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false; reduce = false;
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera; private root = new THREE.Group();
   private sh: Shared; private world: World; private matSolid: THREE.ShaderMaterial; private matCursor: THREE.ShaderMaterial; private glassMat: THREE.MeshBasicMaterial;
@@ -224,8 +226,7 @@ export class Engine {
   }
 
   private pose(dt: number) {
-    const bob = Math.sin(this.bob) * 0.02 * (this.reduce ? 0.4 : 1);
-    this.camera.position.set(this.px, this.py + this.eye + bob + this.jump.y, this.pz);
+    this.camera.position.set(this.px, this.py + this.eye + this.jump.y, this.pz);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(this.pitch, this.yaw, 0, "YXZ"));
     const up = this.gravityUp(); this.upV.lerp(up, Math.min(1, dt * 3)).normalize();
     const qt = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), this.upV);
@@ -240,6 +241,8 @@ export class Engine {
     }
     if (this.camera.fov !== fov) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
     this.camera.updateMatrixWorld();
+    this.head.scale = this.reduce ? 0.4 : 1;
+    if (!this.falling && !this.zoom) this.head.apply(this.camera, this.jump.airborne, this.jump.y);
   }
   private zoomScale() { const u = clamp(this.zoom!.t / 3.0, 0, 1), e = u * u * (3 - 2 * u); return Math.pow(MINI.scale, e); }
   private gravityUp(): THREE.Vector3 {

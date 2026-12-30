@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { HeadMotion } from "../../../shared/player/head";
 import { WebGLRenderer as k_, PerspectiveCamera as zi, Vector3 as $, Quaternion as xi, Vector2 as De } from "three";
 import { takenFrom as __taken } from "../../../shared/player/inventory";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";
@@ -127,6 +128,7 @@ const Hd = 6,
   lw = 6e3;
 
 export class Engine {
+  head = new HeadMotion();
   constructor(t, n, a, o = {}) {
     (this.container = t),
       (this.seed = n),
@@ -1227,9 +1229,10 @@ export class Engine {
       this.camera.quaternion.copy(this.tmpQ),
       n.mode === "room")
     ) {
-      const a = Math.sin(n.bob) * 0.02 * (n.speedNow > 0 ? 1 : 0),
-        o = Pu(n.rx, n.floorY() + n.eyeRoomY + a, n.rz);
+      const o = Pu(n.rx, n.floorY() + n.eyeRoomY, n.rz);
       this.camera.position.set(o[0], o[1], o[2]);
+      this.camera.updateMatrixWorld();
+      this.head.apply(this.camera, false, 0);
     }
     const low = this.keys.has("KeyC") && (n.mode === "room" || (n.mode === "ocean" && n.grounded && !n.underwater));
     this.duck = (this.duck || 0) + ((low ? 0.55 : 0) - (this.duck || 0)) * 0.2;

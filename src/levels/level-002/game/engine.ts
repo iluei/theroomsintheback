@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
 import { Gallium } from "../../../shared/objects/gallium";
@@ -44,6 +45,7 @@ interface RoomState {
 }
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false;
   private jump = new Jump();
   private container: HTMLElement;
@@ -599,8 +601,9 @@ export class Engine {
     this.stepFade(dt);
     this.shared.uFade.value = this.fade.v;
     this.shared.uTime.value = now / 1000;
-    this.camera.position.set(this.px, this.eye + Math.sin(this.bob) * 0.022 + this.jump.y, this.pz);
+    this.camera.position.set(this.px, this.eye + this.jump.y, this.pz);
     this.camera.rotation.y = this.yaw; this.camera.rotation.x = this.pitch;
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.updateMatrixWorld();
     if (!this.paused) this.adapt(dt);
     this.cull();

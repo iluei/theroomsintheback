@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { tune, isLow } from "../../../shared/system/quality";
 import { spreadExits } from "./exits";
 import { trackCamera } from "../../../shared/system/dev-camera";
@@ -28,6 +29,7 @@ export interface EngineCallbacks { onHud(h: HudState): void; onLock(l: boolean):
 const LOW_G = 5.65;
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false; forceRun = false;
   world: World;
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
@@ -393,11 +395,12 @@ export class Engine {
     else this.pressed.clear();
     this.streamer.update(this.px, this.pz, playing ? 3.5 : 8);
     this.applyLook(); this.updateUniforms(playing ? dt : 0);
-    const eyeY = this.py + this.eye + this.jump.y + Math.sin(this.bob) * 0.025 * Math.min(1, Math.hypot(this.vx, this.vz) / 3);
+    const eyeY = this.py + this.eye + this.jump.y;
     const sh = this.shake * 0.05;
     if (this.climb) { } else {
       this.camera.position.set(this.px + (Math.random() - 0.5) * sh, eyeY + (Math.random() - 0.5) * sh, this.pz + (Math.random() - 0.5) * sh);
       this.camera.rotation.set(this.pitch, this.yaw, 0, "YXZ");
+      this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     }
     this.camera.updateMatrixWorld();
     if (playing) applyZoom(this.camera);
@@ -484,6 +487,7 @@ export class Engine {
     }
     if (this.pressed.has("KeyE")) this.use();
     if (this.pressed.has("Digit1") && !this.devMode) this.drink();
+    if (!this.devMode) this.useOther();
     if (this.devMode) this.devKeys();
     this.stepExitCheck(dt);
   }
@@ -511,6 +515,13 @@ export class Engine {
     const sup = this.nearestSupply();
     if (sup && sup.d < 2.4) { if (this.full()) { this.say("Hands full. Drink one first.", 3); return; } this.taken.add(sup.s.id); this.inv.almond = (this.inv.almond || 0) + 1; this.say("Almond Water. Whoever left it did not need it any more, or meant you to find it.", 6); this.audio.land("wood", 0.2); this.removeSupply(sup.s.id); return; }
     if (this.canClimb() && !this.shift.on) this.startClimb();
+  }
+  private useOther() {
+    const id = ({ Digit2: "food", Digit3: "flash", Digit4: "battery", Digit5: "bandage", Digit6: "bottle" } as Record<string, string>)[[...this.pressed].find((k) => k.startsWith("Digit")) ?? ""];
+    if (!id || !(this.inv[id] > 0)) return;
+    if (id !== "food") return this.say("Nothing here needs it.", 3);
+    this.inv.food--; this.stamina = 1; this.tired = false; this.health = Math.min(1, this.health + 0.2);
+    this.say("You eat a ration.", 3);
   }
   private drink() {
     if (!(this.inv.almond > 0)) return;

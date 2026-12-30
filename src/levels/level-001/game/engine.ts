@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
 import { smileTexture } from "../../../shared/entities/smiler";
@@ -46,6 +47,7 @@ const SECTORS = ["Aquila", "Gild", "Gothic", "Ouroboros", "Garden", "Fabled"];
 const WALK = 2.5, RUN = 5.2;
 
 export class Engine {
+  private head = new HeadMotion();
   world: World;
   renderer: THREE.WebGLRenderer;
   camera: THREE.PerspectiveCamera;
@@ -511,9 +513,9 @@ export class Engine {
     this.renderer.render(this.scene, this.camera);
   };
   private applyCamera() {
-    const bobY = Math.sin(this.bob) * 0.018 * (this.moving ? 1 : 0);
-    this.camera.position.set(this.px, this.eye + bobY + this.jump.y, this.pz);
+    this.camera.position.set(this.px, this.eye + this.jump.y, this.pz);
     this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.updateMatrixWorld();
     this.tmpM.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.tmpM);

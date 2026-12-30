@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
 import { talkReady } from "../../../shared/people/talk";
@@ -40,6 +41,7 @@ interface Entry {
 interface Spirit { x: number; z: number; sp: SandSpirit; cd: number; dying: number; speed: number; ph: number; rise: number; home?: boolean; turn?: number; claimed?: boolean; hit?: number }
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false;
   private jump = new Jump();
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
@@ -315,8 +317,7 @@ export class Engine {
     this.hudT -= dt; if (this.hudT <= 0) { this.hudT = 0.1; this.cb.onHud(this.hud()); }
   }
   private syncCamera() {
-    const bob = Math.sin(this.bob) * 0.02;
-    this.camera.position.set(this.px, this.py + this.jump.y + this.eye + bob, this.pz);
+    this.camera.position.set(this.px, this.py + this.jump.y + this.eye, this.pz);
     this.camera.rotation.y = this.yaw; this.camera.rotation.x = this.pitch; this.camera.updateMatrixWorld();
   }
   private render(dt: number) {
@@ -346,6 +347,7 @@ export class Engine {
     } else wm.visible = false;
     this.shake = Math.max(0, this.shake - dt / 2.5);
     this.camera.rotation.z = Math.sin(this.t * 37) * Math.sin(this.t * 23) * 0.05 * this.shake * this.shake;
+    if (!this.climb) this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     for (const s of this.spirits) { const gy = this.world.height(s.x, s.z); const up = s.rise * s.rise * (3 - 2 * s.rise); s.sp.object.position.set(s.x, gy - 2.4 * (1 - up), s.z); s.sp.update(this.t + s.ph); s.sp.setScale(this.spiritMeshScale); }
     this.base?.setScale(this.spiritMeshScale);
     let best: { x: number; y: number; z: number; kind: string } | null = null, bd = 80;

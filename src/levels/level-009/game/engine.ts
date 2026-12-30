@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CH, FLOOR, RADIUS, EYE, clamp, lerp, smooth, hash01, blendLook, districtWeights, districtAt, DISTRICTS, type HudState, type Item, type Look } from "./core";
@@ -45,6 +46,7 @@ interface Hunter { gait?: number; patrol?: number; lane?: number; slam?: THREE.V
 interface Wet { m: Swimmer; x: number; y: number; z: number; yaw: number; state: "stir" | "crawl" | "latch" | "flee"; path?: THREE.Vector3[]; t: number; indoorsT: number; site: string }
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false;
   private renderer!: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera!: THREE.PerspectiveCamera;
   private untune: (() => void) | null = null;
@@ -342,6 +344,7 @@ export class Engine {
     if (k === "Space" && this.wets.some((w) => w.state === "latch")) { this.shaken++; this.shake = 0.4; this.sound?.play("splash"); }
     const use: Record<string, string> = { Digit1: "almond", Digit2: "food", Digit4: "battery", Digit5: "bandage" };
     if (use[k]) this.useItem(use[k]);
+    if ((k === "Digit3" && this.items.flash) || (k === "Digit6" && this.items.bottle)) this.say("Nothing here needs it.", 3);
   };
   private onKeyUp = (e: KeyboardEvent) => { this.keys.delete(e.code); };
   private onBlur = () => { this.keys.clear(); this.vx = this.vz = 0; };
@@ -695,11 +698,12 @@ export class Engine {
 
   private placeCamera(dt: number) {
     this.camY = dt ? lerp(this.camY, this.py, Math.min(1, dt * 14)) : this.py;
-    const bob = Math.sin(this.bob * 2) * 0.018 * Math.min(1, Math.hypot(this.vx, this.vz) / 2);
     this.shake = Math.max(0, this.shake - dt * 1.4);
     const sx = (Math.random() - 0.5) * this.shake * 0.05, sy = (Math.random() - 0.5) * this.shake * 0.05;
-    this.camera.position.set(this.px + sx, this.camY + (this.hidden ? 1.5 : this.eye) + bob + this.jump.y + sy, this.pz);
+    this.camera.position.set(this.px + sx, this.camY + (this.hidden ? 1.5 : this.eye) + this.jump.y + sy, this.pz);
     this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.head.scale = this.hidden ? 0 : 1;
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.updateMatrixWorld();
     this.camera.getWorldDirection(U.uTorchDir.value);
     U.uTorchPos.value.copy(this.camera.position);

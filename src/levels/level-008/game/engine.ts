@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import * as THREE from "three";
 import { Cavers } from "./cavers";
 import { Expeditions, populateSociety, PA_IDLE } from "./society";
@@ -49,6 +50,7 @@ const ZONE: Record<string, string> = { entrance: "The entrance lake", breakdown:
 const EDGE: Record<string, string> = { tube: "Phreatic tube", canyon: "Vadose canyon", crawl: "Crawlway", rough: "Passage", lane: "Hyperspace Lane", exit: "The cut tunnel", loop: "Passage", path: "Path" };
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false; private devSel = 0;
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -1408,10 +1410,12 @@ export class Engine {
   private yawHintToFigure() { this.say("Lightning. For a moment the whole forest of arms stands white — and someone among them.", 5); }
 
   private cameraSet() {
-    const bob = Math.sin(this.bob) * 0.025, sh = this.rumbleShake > 0 ? Math.min(1, this.rumbleShake) : 0;
-    this.camera.position.set(this.pos.x, this.pos.y + this.eye - this.dip + bob + this.jump.y, this.pos.z);
+    const sh = this.rumbleShake > 0 ? Math.min(1, this.rumbleShake) : 0;
+    this.camera.position.set(this.pos.x, this.pos.y + this.eye - this.dip + this.jump.y, this.pos.z);
     this.keepCameraInAir();
     this.camera.rotation.set(this.pitch + (Math.random() - 0.5) * sh * 0.012, this.yaw + (Math.random() - 0.5) * sh * 0.008, this.roll);
+    this.head.scale = this.crouched ? 0.35 : 1;
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.updateMatrixWorld();
   }
 

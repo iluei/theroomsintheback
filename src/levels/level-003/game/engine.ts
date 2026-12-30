@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune } from "../../../shared/system/quality";
 import { Gallium } from "../../../shared/objects/gallium";
@@ -41,6 +42,7 @@ interface Entry {
 interface Flash { x: number; y: number; z: number; col: [number, number, number]; I: number; life: number; max: number }
 
 export class Engine {
+  private head = new HeadMotion();
   devMode = false;
   private jump = new Jump();
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
@@ -287,9 +289,10 @@ export class Engine {
     this.stepFade(dt);
     this.shared.uFade.value = this.ready ? this.fade.v : 0;
     this.shared.uTime.value = tsec;
-    const bob = Math.sin(this.bob) * (this.pr < 0.2 ? 0.006 : 0.022);
-    this.camera.position.set(this.px, this.py + this.eye + bob + this.jump.y, this.pz);
+    this.camera.position.set(this.px, this.py + this.eye + this.jump.y, this.pz);
     this.camera.rotation.y = this.yaw; this.camera.rotation.x = this.pitch; this.camera.rotation.z = this.roll;
+    this.head.scale = this.pr < 0.2 ? 0.3 : 1;
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.updateMatrixWorld();
     if (!this.paused) this.adapt(dt);
     this.cull(); this.animateWorld(dt, tsec);

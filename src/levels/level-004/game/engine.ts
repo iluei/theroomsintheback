@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune } from "../../../shared/system/quality";
 import { bag, hudItems, ITEM_NAMES, stockOf, takenFrom } from "../../../shared/player/inventory";
@@ -33,6 +34,7 @@ interface Entry {
 }
 
 export class Engine {
+  private head = new HeadMotion();
   private omega!: Omega;
   devMode = false;
   private jump = new Jump();
@@ -322,9 +324,9 @@ export class Engine {
     if (!this.ready) return;
     if (!this.paused) this.update(dt); else this.stream(dt);
     this.shared.uTime.value = tsec;
-    const bob = Math.sin(this.bob) * (this.crouch ? 0.008 : 0.02);
-    this.camera.position.set(this.px, this.py + this.eye + bob + this.jump.y, this.pz);
+    this.camera.position.set(this.px, this.py + this.eye + this.jump.y, this.pz);
     this.camera.rotation.set(this.pitch, this.yaw, 0);
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     this.camera.fov = 74 - this.e2.focus * 8; this.camera.updateProjectionMatrix();
     applyZoom(this.camera);
     this.camera.updateMatrixWorld();

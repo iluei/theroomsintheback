@@ -68,3 +68,7 @@
 .touch .title-col{min-height:calc(100% / var(--ui,1))}
 
 .touch .tap-prompt{position:relative;z-index:16;display:inline-block;pointer-events:auto;padding:12px 18px;border:1px solid rgba(255,255,255,.35);border-radius:6px}
+.touch .hot>div{transition:opacity .2s,transform .2s}
+.touch .hot>div.tapped{opacity:.25;transform:scale(.92);transition:none}
+.sprint-spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:1px dashed rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font:700 9px var(--f-game);letter-spacing:.08em;pointer-events:none}
+.sprint-spot.on{border-style:solid;background:rgba(255,255,255,.3);color:#fff}

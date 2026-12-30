@@ -1,3 +1,4 @@
+import { HeadMotion } from "../../../shared/player/head";
 import { torchClick } from "../../../shared/player/torch-click";
 import * as THREE from "three";
 import { tune } from "../../../shared/system/quality";
@@ -39,6 +40,7 @@ const atten = (d: number, R: number) => (d >= R ? 0 : Math.pow(1 - d / R, 1.4) /
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 export class Engine {
+  private head = new HeadMotion();
   private untune: (() => void) | null = null;
   devMode = false;
   world: World; sound: Sound | null = null;
@@ -116,7 +118,17 @@ export class Engine {
     if (this.devMode) { if (this.devKey(k)) return; }
     if (k === "KeyE") this.interact();
     if (k === "KeyF") this.toggleTorch();
+    this.useCarried(k);
   };
+  private useCarried(k: string) {
+    const id = ({ Digit1: "almond", Digit2: "food", Digit3: "flash", Digit4: "battery", Digit5: "bandage", Digit6: "bottle" } as Record<string, string>)[k];
+    if (!id || !(this.items[id] > 0)) return;
+    if (id !== "almond" && id !== "food") return this.say("Nothing here needs it.", 2.5);
+    this.items[id]--; if (!this.items[id]) delete this.items[id];
+    this.stamina = 1; this.tired = false;
+    if (id === "almond") this.sanity = Math.min(1, this.sanity + 0.35);
+    this.say(id === "almond" ? "Almond Water. Your head clears." : "You eat a ration.", 3);
+  }
   private onKeyUp = (e: KeyboardEvent) => { this.keys.delete(e.code); };
   private onBlur = () => { this.keys.clear(); this.vx = this.vz = 0; };
   private onResize = () => {
@@ -167,6 +179,7 @@ export class Engine {
     if (!this.paused) { this.t += dt; this.update(dt); }
     this.camera.position.set(this.px, this.eye + this.jump.y, this.pz);
     this.camera.rotation.y = this.yaw; this.camera.rotation.x = this.pitch; this.camera.updateMatrixWorld();
+    this.head.apply(this.camera, this.jump.airborne, this.jump.y);
     applyZoom(this.camera);
     try { this.renderer?.render(this.scene, this.camera); } catch { }
     const touch = this.flash.map((f, i) => Math.max(f, this.hold[i]));
