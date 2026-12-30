@@ -34,7 +34,7 @@ export const SECTIONS: { heading: string; canon: string[]; design?: string[] }[]
   { heading: "Bases, Outposts and Communities", canon: ["No groups or bases are recorded in Level 9 for this entry."] },
   { heading: "Exits \u00B7 Noclipping", canon: ["No canon noclip exit is recorded for this entry."], design: ["With focus mode on, noclipping through a thin patch of street leads to Level 60."] },
   { heading: "Entrances", canon: [
-    "Falling through the floor in Level 8 is the main way in. Other routes: a sewer grate in Level 34, a door in Level 92, the revolving door of Level 40, an arcade cabinet in Level 25, a door in Level 54, the animated houses of Level 94 (rarely), breaking a window in Level 87, and the back yard of Level 104.",
+    "Finding a cave that leads to a street Level 8 is the main way in. Other routes: a sewer grate in Level 34, a door in Level 92, the revolving door of Level 40, an arcade cabinet in Level 25, a door in Level 54, the animated houses of Level 94 (rarely), breaking a window in Level 87, and the back yard of Level 104.",
   ], design: ["In this game you can arrive from Level 8 on the teal lane, or from the doors of Level 5 and Level 7 on a doorstep."] },
   { heading: "Exits", canon: [
     "Following arrow street signs soon leads to Level 11, after one to two hundred miles, only while following the signs. An airport found along the way leads to Level 36.",
@@ -47,9 +47,8 @@ export const SECTIONS: { heading: string; canon: string[]; design?: string[] }[]
     "The power-line corridor you find in this game always delivers.",
     "The door to Level 53 is one particular house, chosen by the seed. Its handle is warm and its doormat is red.",
     "Scratched arrows on the road lead toward the playground and the field walkway.",
-    "Level 9.1 and the airport to Level 36 are not built.",
   ] },
   { heading: "Exits \u00B7 Noclipping", canon: [
-    "Noclipping through the street floor leads to Level 60. The wiki also says that noclipping leads to the first few Negative Levels, in its account of the airport.",
+    "Noclipping through the street floor leads to Level 60.",
   ], design: ["Only the thin, pale-shimmering patches of street can be noclipped."] },
 ];
