@@ -1,5 +1,3 @@
-// Cave-camp and cave-dressing props built from many shaped parts. Needs only three; no textures, no DOM.
-// Origin at floor level, facing +z. Anything that stands on the ground reaches 0.3 m BELOW it, so uneven rock never leaves a gap.
 import * as THREE from "three";
 
 export interface Part { geo: THREE.BufferGeometry; col: [number, number, number]; glow?: number; wet?: number; one?: boolean }

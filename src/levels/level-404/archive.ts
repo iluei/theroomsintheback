@@ -1,6 +1,5 @@
 import type { Archive } from "../types";
 import badge from "./sd-badge.png";
-// All text here is written for this game. The only source is the Level 404 page by etoisle (CC BY-SA 3.0).
 export const archive: Archive = {
   sdImage: badge, title: "Level 404 — “My Dearly Fragmented”",
   danger: ["No hostile entities", "Catatonia", "Staying"],

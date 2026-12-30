@@ -1,6 +1,5 @@
 import * as THREE from "three";
 
-/** The orange gallium patch: a rare way into Level 16 (this game's placement, not canon). One roll per region, fixed by the seed. */
 export class Gallium {
   near = false;
   private spots = new Map<string, [number, number] | null>();

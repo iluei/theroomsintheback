@@ -1,4 +1,3 @@
-// Shaders for Level 16. Both states live in the same programs (the shift is driven by uniforms), so nothing recompiles during a shift.
 import * as THREE from "three";
 
 export interface Uniforms { [k: string]: THREE.IUniform }

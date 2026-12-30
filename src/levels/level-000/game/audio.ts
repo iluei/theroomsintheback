@@ -1,5 +1,3 @@
-// Procedural soundscape for Level 0. No audio files: everything is synthesised, randomised and
-// spatialised so nothing loops audibly.
 import { RNG } from "./core";
 
 export interface NearFixture {

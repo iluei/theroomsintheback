@@ -1,5 +1,3 @@
-// Incremental lightmap baker: ceiling lamps -> floor-plan texture. Light stops at walls (ray march over a rasterised occupancy grid).
-// RGB = light colour (value / 100 * 255 scale, see shader), A = ambient occlusion from distance to walls.
 import { BM } from "./core";
 import type { Built, LightSrc } from "./mesher";
 

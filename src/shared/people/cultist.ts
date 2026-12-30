@@ -1,7 +1,5 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-// Worshippers of The Thing (Fort Surrender). Same build as the main game's person() (level-001/game/people.ts):
-// capsule limbs, ball head and hands, jointed knees, one merged vertex-coloured mesh per joint. Feet at y = 0, faces +z.
 
 export type Rank = "priest" | "guard" | "worshipper";
 export interface CultPose { t: number; phase: number; walk: number; kneel: number; bow: number; raise: number; strike: number; look: number }

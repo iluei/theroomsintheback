@@ -1,4 +1,3 @@
-// The spawn lobby: tight, warm and crowded, after the hotel-lobby reference photos (at night).
 import type { Builder } from "./gfx";
 import type { V3 } from "./core";
 import type { HubSpec } from "./hubs";

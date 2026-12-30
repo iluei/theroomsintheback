@@ -1,5 +1,3 @@
-// Wranglers (Entity 75): serpents as thick as a train with humanoid heads and white eyes. Male: a huge fixed smile. Female: pincers.
-// Wiki: https://backrooms-wiki.wikidot.com/entity-75 (Stretchsterz, CC BY-SA 3.0). Needs only three; give it any material that supports instancing.
 import * as THREE from "three";
 
 type V3 = [number, number, number];

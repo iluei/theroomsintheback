@@ -1,5 +1,4 @@
 import { chipTalk } from "../../../shared/people/chipmunk-voice";
-// Synthesised sound for Level 46: filtered noise, detuned partials, irregular timing. No music, no jingles, no files.
 export interface Src { x: number; y: number; z: number }
 export interface AudioEnv { wind: number; cold: number; storm: number; indoor: number; lowg: number; dist: { water: number; base: number; mirror: number; lowg: number } }
 

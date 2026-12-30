@@ -1,5 +1,3 @@
-// The only thing the player ever sees: red edge glows (touch) and white edge glows (sound).
-// Drawn on a 2D canvas under the HUD. The 3D view itself stays pure black.
 import { clamp, lerp } from "./core";
 
 export interface ArcDraw { theta: number; level: number }

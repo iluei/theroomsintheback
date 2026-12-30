@@ -1,5 +1,3 @@
-// Furniture and decor, built from lathes, tubes and boxes in the builder's local frame.
-// Wall props use b.push(wallPos, along, k) first so that +u points out of the wall into the room.
 import type { Builder } from "./gfx";
 import type { V3 } from "./core";
 

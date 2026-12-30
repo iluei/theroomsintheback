@@ -1,5 +1,3 @@
-// Incremental lightmap baker. Light stops at walls (ray-march over a rasterised occupancy grid).
-// Channels: R = warm tungsten, G = cool fluorescent, B = sodium. A = 255.
 import { CHM, CHN, DISTRICTS, type LightSrc } from "./core";
 import { World } from "./world";
 

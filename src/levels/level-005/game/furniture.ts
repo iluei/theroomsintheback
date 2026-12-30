@@ -1,4 +1,3 @@
-// Larger furniture for bedrooms, halls and the great lobbies. Wall pieces: back at local u=0, facing +u (use b.push first).
 import type { Builder } from "./gfx";
 import type { V3 } from "./core";
 import { C, candle, chair, turned, vary } from "./props";

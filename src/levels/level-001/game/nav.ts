@@ -1,4 +1,3 @@
-// Small A* for the people and hounds at Base Alpha, so they go round walls instead of into them.
 type Collide = (x: number, z: number, r: number) => [number, number];
 const PAD = 14;
 

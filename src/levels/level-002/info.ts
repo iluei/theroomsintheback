@@ -1,4 +1,3 @@
-// Level 2 info for the menus, database and exit list.
 import type { LevelInfo } from "../types";
 import { archive } from "./archive";
 

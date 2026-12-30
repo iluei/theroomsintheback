@@ -1,4 +1,3 @@
-// Level 2 constants, seeded random and shared types.
 export const CELL = 5;
 export const CHN = 6;
 export const CHM = CELL * CHN;

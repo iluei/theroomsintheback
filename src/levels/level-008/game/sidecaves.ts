@@ -1,4 +1,3 @@
-// Dev teleport list for the side caves: you arrive at a way in, looking into the cave.
 import { CROUCH_H, STAND_H, type World } from "./world";
 
 export const SIDE_CAVES: [id: string, name: string][] = [

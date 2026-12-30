@@ -1,4 +1,3 @@
-// Procedural canvas textures. Everything is painted from scratch (no photo is used as a texture).
 import * as THREE from "three";
 import { RNG } from "./core";
 

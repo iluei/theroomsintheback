@@ -1,5 +1,3 @@
-// Entity and item files. A file is recovered once any level in `levels` has a campaign record.
-// Lines starting "In this game:" are not wiki canon. Add a level number when a level gains the thing.
 import type { LevelId } from "../../levels/types";
 
 export interface Entry { id: string; title: string; levels: number[]; tags: [string, string][]; sections: [string, string[]][]; credit?: string }

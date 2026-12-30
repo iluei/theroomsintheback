@@ -1,5 +1,3 @@
-/** Noclipping as a technique: sprint, hit a wall at a slant against its grain, crouch on the wall's pulse, keep holding forward.
- *  No dice: the same inputs always give the same result. Each engine calls step() once a frame before it moves. */
 export interface NoclipFrame {
   x: number; z: number; vx: number; vz: number; yaw: number; keys: Set<string>; to: number;
   solid: (x: number, z: number) => boolean; refuse?: boolean; dev: boolean;

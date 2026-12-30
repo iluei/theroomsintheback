@@ -1,5 +1,3 @@
-// person(): the game's articulated human model (stand-in written for this build: the original file was not available).
-// Origin at the feet, faces +z. Legs use a two-bone solver so standing, walking, crouching and sitting all keep feet on the floor.
 import * as THREE from "three";
 
 export interface PersonOpts { seed: number; blur?: boolean; female?: boolean }

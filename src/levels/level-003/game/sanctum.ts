@@ -1,5 +1,3 @@
-// The Sanctum: a cathedral-scale hall in brown brick with Greco-Roman columns, pointed arches, ribbed groin vaults,
-// a winged angel on a glyph-cut pedestal and a stained-glass window. Hand-authored; seeded variants.
 import { SURF as S, type V3 } from "./core";
 import { GB, norm, cross } from "./gb";
 import * as D from "./decor";

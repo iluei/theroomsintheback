@@ -22,7 +22,7 @@ export default function Level9({ seedText, run, from, onTravel, menu, onLoaded }
     const timer = setTimeout(() => {
       if (cancelled || !host.current) return;
       e = new Engine(host.current, seedFromString(`${seedText}-9-${run}`), { onHud: setHud, onLock: setLocked, onExit: (to) => onTravel(to) }, from);
-      e.devMode = !!menu.onJump;
+      e.devMode = false;
       eng.current = e;
       void e.load(setPct).then(() => { if (!cancelled) setReady(true); });
     }, 60);

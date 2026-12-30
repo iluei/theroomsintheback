@@ -1,4 +1,3 @@
-// Baked light: ambient occlusion, cold "bounce" and every static lamp, traced through the field so nothing leaks through rock.
 import { clamp } from "./core";
 import type { World } from "./world";
 

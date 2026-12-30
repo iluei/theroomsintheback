@@ -1,4 +1,3 @@
-// Automated audit for Level 46 (runs in Node). Every count it prints should be 0.
 import { CH, Cycle, MirrorTalk, TSTEP, type Site } from "./core";
 import { Jump } from "../../../shared/player/move";
 import { World, OPEN_W, OPEN_H, G_NORMAL } from "./world";

@@ -1,4 +1,3 @@
-// Automated audit of the built segment: floating props, coplanar faces, clipping, thin walls, reachability. Runs in Node (npm run audit-style) and in the page.
 import { buildSegment, circleFree, variantsFor } from "./world";
 import type { Bx } from "./mesher";
 

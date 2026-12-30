@@ -1,4 +1,3 @@
-// Window spotlights with real shadow maps. Geometry is static, so each map is rendered once.
 import * as THREE from "three";
 export interface Spot { p: [number, number, number]; d: [number, number, number]; k: number }
 export const SPOTS = 4;

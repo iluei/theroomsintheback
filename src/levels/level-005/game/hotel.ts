@@ -1,4 +1,3 @@
-// Hotel architecture: gallery halls, guest corridors and shared shell helpers (ceiling coffers, wall pieces, arched openings).
 import type { Builder } from "./gfx";
 import { hash01, type V3 } from "./core";
 import { C, candelabra, chair, chandelier, corbel, door, painting, palm, pilaster, sconce, table, vase, goblet } from "./props";

@@ -5,7 +5,6 @@ import { seedFromString } from "../level-001/game/core";
 import { LoadingScreen } from "../../ui/loading";
 import { DevPanel } from "../../ui/DevPanel";
 
-/** this level shows its dev text as base64, and game/illusions.ts freezes the panel into the world (found by its id) */
 const b64 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 import { Hud } from "../../ui/hud";
 import LevelMenu from "../../ui/LevelMenu";

@@ -1,4 +1,3 @@
-// The Harmouth Speleological Society: its members and their expeditions.
 import { Cavers, type Caver, type CaverSpec } from "./cavers";
 import type { World } from "./world";
 

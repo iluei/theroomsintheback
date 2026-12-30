@@ -1,4 +1,3 @@
-// Collision outlines taken from the drawn meshes, so the camera never gets inside a boulder or a trunk.
 import { LANDMARK_TREE, MID_TREE, buildBoulder, buildTree } from "./geometry";
 import type { Circle } from "./world";
 

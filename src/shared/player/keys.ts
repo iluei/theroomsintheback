@@ -1,4 +1,3 @@
-// Rebindable keys. Engines keep listening for the default codes; this translates the player's keys into them.
 export const ACTIONS: [string, string][] = [["Move forward", "KeyW"], ["Move back", "KeyS"], ["Move left", "KeyA"], ["Move right", "KeyD"], ["Run", "ShiftLeft"],
   ["Jump", "Space"], ["Crouch / dive", "KeyC"], ["Use", "KeyE"], ["Torch", "KeyF"], ["Focus mode", "KeyT"], ["Cover ears", "KeyV"], ["Set down", "KeyQ"]];
 const STORE = "backrooms-keys";

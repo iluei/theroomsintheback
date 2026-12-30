@@ -1,4 +1,3 @@
-// Full screen picture viewer: wheel or pinch to zoom, drag to move, double click to toggle, Esc to close.
 import { useEffect, useRef, useState } from "react";
 import "./photo-viewer.css";
 

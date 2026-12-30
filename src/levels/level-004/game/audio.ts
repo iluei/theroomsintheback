@@ -1,8 +1,6 @@
 import shotUrl from "../../../shared/ambience/pistol-shot.mp3";
 import { chipTalk, CHIP_SECS } from "../../../shared/people/chipmunk-voice";
 import { SfxPool, limiter, type Rank, type Handle } from "../../../shared/system/sfx";
-// Synthesised office sound: ballast hum, ventilation hush, vending compressor, buzzing lamps, footsteps (carpet / tile), doors, cooler.
-// Physical sounds are filtered noise and detuned partials with irregular timing. No music, beeps or stingers.
 import { loadBark, houndBark, houndClaws, houndGrowl, houndStep } from "../../../shared/entities/hound/hound-voice";
 export type V3 = [number, number, number];
 

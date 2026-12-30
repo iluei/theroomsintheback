@@ -1,8 +1,3 @@
-// The land of Level 16. Pure data and maths (no three.js) so the audit can run it in Node.
-// One land, two states: A (rainforest) and B (arctic). The ground at any instant is
-//   y = baseH + up * ease(u, delay)
-// u is the shift progress (0 = rainforest, 1 = arctic). The terrain shader evaluates exactly this per vertex and
-// groundY() evaluates it per triangle on the CPU, so what you see and what you stand on are the same thing.
 import { CELL, CH, RNG, clamp, fbm, hash01, hash32, lerp, smooth, vnoise, type Surface } from "./core";
 
 export interface Site {

@@ -1,4 +1,3 @@
-// Special rooms: a 0.4 m heightfield grid (collision, light occlusion, auto-built brick shell) plus hand-authored decor closures.
 import { CHM, RES, RN, SURF as S, RNG, hash32, type LightSrc, type RoomKind, type V3 } from "./core";
 import { GB } from "./gb";
 import * as D from "./decor";

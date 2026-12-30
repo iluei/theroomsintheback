@@ -1,4 +1,3 @@
-// Materials, procedural textures and shaders for Level 588: sunset sky, clay-like ground, tile, water, silk.
 import * as THREE from "three";
 import { RNG, SEA_Y } from "./core";
 import type { World } from "./world";

@@ -1,4 +1,3 @@
-// Level 98 constants, seeded random and shared types.
 export const L = 60;
 export const HALF = L / 2;
 export const SLOTS = [-3, -2, -1, 0, 1, 2, 3];

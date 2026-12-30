@@ -1,4 +1,3 @@
-// Light and sky per state. The main game owns the look of the UI; this level's sun, sky, fog and storm tint live here.
 import { clamp, lerp, smooth, type State } from "./core";
 
 type V = [number, number, number];

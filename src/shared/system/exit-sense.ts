@@ -1,4 +1,3 @@
-/** "The exit is near" lines, shared by every level. Speaks when you cross into a closer ring, never gives a direction. */
 export interface Ring { d: number; lines: string[] }
 
 const QUIET = 25;

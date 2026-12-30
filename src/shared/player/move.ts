@@ -1,4 +1,3 @@
-// Stamina and jumping, shared so every level feels the same.
 const DRAIN = 0.058, REGEN_MOVING = 0.12, REGEN_STILL = 0.2, RECOVER = 0.25;
 
 export const JUMP_COOLDOWN = 1, JUMP_COST = 0.08;

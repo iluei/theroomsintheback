@@ -1,4 +1,3 @@
-// Meshing off the main thread. The worker rebuilds the same world from the same seed.
 import { World } from "./world";
 import { meshChunk } from "./mesher";
 import { makeShader, type Shader } from "./light";

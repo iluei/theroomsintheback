@@ -1,7 +1,5 @@
 import { SfxPool, type Rank, type Handle } from "../../../shared/system/sfx";
 import { clumpThump, clumpWet, mothFlutter } from "../../../shared/entities/clump-moth/creature-voice";
-// Synthesised audio for Level 3. Everything is a physical object in a brick room: layered filtered noise, detuned
-// partials and irregular timing. No music, no tones that read as notes, no beeps, no stingers. The one sample is the hound bark.
 import { loadBark, houndBark, houndClaws, houndGrowl, houndStep } from "../../../shared/entities/hound/hound-voice";
 type P3 = [number, number, number];
 export interface VoiceReq { kind: string; x: number; y: number; z: number; occ: number; dist: number; k: number }

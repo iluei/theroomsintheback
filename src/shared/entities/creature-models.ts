@@ -1,4 +1,3 @@
-// Hound, Clump and Deathmoth models, shared by every level that has them.
 import * as THREE from "three";
 
 export type P = [number, number, number];

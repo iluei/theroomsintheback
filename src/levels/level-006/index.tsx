@@ -18,7 +18,7 @@ export default function Level6({ seedText, run: entry, from, onTravel, menu, onL
     document.documentElement.classList.add("touch-hands");
     return () => document.documentElement.classList.remove("touch-hands");
   }, []);
-  useEffect(() => { if (ready) onLoaded(); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) onLoaded(); }, [ready]);
   useEffect(() => {
     if (!host.current) return;
     let cancelled = false, e: Engine | null = null;
@@ -31,7 +31,7 @@ export default function Level6({ seedText, run: entry, from, onTravel, menu, onL
       void e.load(setPct).then(() => { if (!cancelled) setReady(true); });
     }, 60);
     return () => { cancelled = true; clearTimeout(timer); e?.dispose(); eng.current = null; };
-  }, [entry, seedText]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [entry, seedText]);
   return (
     <>
       <div ref={host} className="absolute inset-0 bg-black" />

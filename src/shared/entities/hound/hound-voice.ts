@@ -1,5 +1,3 @@
-// The hound sounds the same on every level: each level's audio engine supplies a positioned destination.
-// Every function returns the time its last source stops.
 import barkData from "./bark.mp3?inline";
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);

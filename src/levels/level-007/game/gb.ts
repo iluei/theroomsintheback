@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Geometry builder.
+// @ts-nocheck
 import { Vector3 as $, Matrix3 as ue, BufferGeometry as Wn, Float32BufferAttribute as Vn, Uint32BufferAttribute as Xp, Uint16BufferAttribute as kp } from "three";
 
 export class $e {

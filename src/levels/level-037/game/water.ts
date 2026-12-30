@@ -1,6 +1,4 @@
 import { foamUniforms } from "./foam";
-// The one module that owns all water: surface meshes, the shader, reflection, ripples.
-// Rooms only declare water bodies (outline, holes, surface height).
 import * as THREE from "three";
 import type { Common } from "./material";
 import type { WaterBody, Seg } from "./kit";

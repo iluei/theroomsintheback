@@ -4,7 +4,6 @@ import { InstallTip } from "./InstallTip";
 import { useEffect, useState } from "react";
 import "./title.css";
 
-// Every picture dropped into src/level-images joins the slideshow at the next build.
 const IMAGES = Object.values(import.meta.glob("../level-images/*.{webp,png,jpg,jpeg}", { eager: true, import: "default" })) as string[];
 const pick = (not: number) => {
   if (IMAGES.length < 2) return 0;

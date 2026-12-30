@@ -1,4 +1,3 @@
-/** Keeps people out of each other: go straight if it is clear, otherwise weave to a side that has no person and no wall. */
 export interface Body { x: number; z: number }
 type Collide = (x: number, z: number) => [number, number];
 const GAP = 0.6;

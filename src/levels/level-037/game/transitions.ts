@@ -1,4 +1,3 @@
-// Ten kinds of connecting passage, three shapes each. A passage starts and ends with exactly the doorway profile.
 import { DOOR_FLOOR, clamp, lerp, rect, type P2, type V3 } from "./core";
 import { Kit, archHole } from "./kit";
 import { DOORS } from "./room";

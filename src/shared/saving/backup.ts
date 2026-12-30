@@ -1,4 +1,3 @@
-// "Save my data" / "Load data": everything the game keeps in this browser, as one JSON file.
 type Photo = { id: number; level: string; blob: Blob };
 function store<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T> | void): Promise<T> {
   return new Promise((done, fail) => {

@@ -1,4 +1,3 @@
-// Seeded world data for Level 588: island shape, terrain height, struct layout, pools, colliders, supplies.
 import { FLOOR_Y, ISLAND_R, KIND_NAMES, POOL_DEPTH, POOL_WATER_Y, RIM_Y, RNG, SEA_Y, clamp, fbm, hash32, setNoiseSeed, smooth, vnoise } from "./core";
 import type { StructKind } from "./core";
 

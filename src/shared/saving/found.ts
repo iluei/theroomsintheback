@@ -1,4 +1,3 @@
-// Which archive pages the player has unlocked.
 const KEY = "backrooms-archive";
 export function loadFound(): string[] {
   try { const v = JSON.parse(localStorage.getItem(KEY) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; }

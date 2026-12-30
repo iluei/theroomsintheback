@@ -1,4 +1,3 @@
-// Level 5 constants, seeded random and shared types.
 export const P = 64;
 export const HALF = P / 2;
 export type V3 = [number, number, number];

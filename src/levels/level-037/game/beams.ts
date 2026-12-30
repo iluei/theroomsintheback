@@ -1,4 +1,3 @@
-// Sunken windows (the recess is ray traced on a flat quad) and their light beams (soft sheets).
 import * as THREE from "three";
 import type { Kit } from "./kit";
 

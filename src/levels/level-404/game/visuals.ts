@@ -1,4 +1,3 @@
-// Shaders and materials: washed-out world, smeared sky, iridescent orbs, screen-locked static, flowing stripes, the unwritten edge.
 import * as THREE from "three";
 import { EDGE_R0, FOG_END, MOUND, SUN } from "./core";
 import { S } from "./world";

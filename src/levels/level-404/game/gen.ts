@@ -1,4 +1,3 @@
-// Chunk generator for Level 404. Every prop is placed from the surface that holds it (ground, floor slab, desk top, wall face).
 import { CH, MINI, MOUND, RNG, clamp, edgeDist, fdiv, hash01, hash32, hash01 as h01, type V3 } from "./core";
 import { S, type ChunkData, type Deco, type Emitter, type Feat, type Plan, type Solid, type World } from "./world";
 

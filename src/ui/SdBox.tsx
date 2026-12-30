@@ -1,5 +1,3 @@
-// Survival Difficulty box, after the Backrooms Wiki "Level Class Component" (CC BY-SA 3.0).
-// Design: ReyDay. Component: Ambersight. https://backrooms-wiki.wikidot.com/component:level-class
 import "./sd.css";
 import { SD_SYMBOLS } from "./sd-symbols";
 import type { SdArchive, SurvivalClass } from "../levels/types";

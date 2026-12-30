@@ -1,5 +1,3 @@
-// The Sand Spirit: a human-sized swirl of sand with a readable shape (head, shoulders, trailing arms, a skirt of spiralling grains).
-// Drawn as points so it stays visible in thick fog; it is not fogged, it fades only far beyond sight.
 import * as THREE from "three";
 
 export interface SandSpirit { object: THREE.Points; setTone(c: THREE.Color): void; setScale(px: number): void; update(t: number): void; dispose(): void }

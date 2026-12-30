@@ -1,4 +1,3 @@
-// House Keeping's people, the expedition teams and what happens at the camp.
 import * as THREE from "three";
 import { person, type Person } from "../../level-001/game/people";
 import { dodge } from "../../../shared/people/dodge";

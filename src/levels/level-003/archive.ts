@@ -1,4 +1,3 @@
-// Archive entry for Level 3. Canon (from the wiki entry) and game design are labelled separately.
 export interface ArchiveSection { heading: string; canon: string[]; design?: string[] }
 export const CREDIT = "Level 3 \u201CElectrical Station\u201D: original entry by Reddit user u/M654z, rewritten by Natedagreat563. The Backrooms Wiki (backrooms-wiki.wikidot.com/level-3), CC BY-SA 3.0.";
 export const LEVEL3: ArchiveSection[] = [

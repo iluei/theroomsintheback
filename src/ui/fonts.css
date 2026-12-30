@@ -1,4 +1,3 @@
-/* Every face in the game, one per job. They are loaded from Google Fonts in index.html; canvas signs name them directly. */
 :root{
   --f-game:'Oxygen Mono',monospace;
   --f-sign:'Pathway Gothic One',sans-serif;

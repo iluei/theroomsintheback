@@ -1,4 +1,3 @@
-// Windows are placed by measuring the finished room: flat walls, slanted (wedge) faces, then ceilings.
 import * as THREE from "three";
 import type { Kit, V3 } from "./kit";
 

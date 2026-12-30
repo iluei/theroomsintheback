@@ -1,4 +1,3 @@
-// Level 588 info for the menus, database and exit list.
 import type { LevelInfo } from "../types";
 import { archive588, WIKI_CREDIT } from "./archive";
 

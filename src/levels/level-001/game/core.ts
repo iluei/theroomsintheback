@@ -1,4 +1,3 @@
-// Level 1 constants, seeded random and shared types.
 
 export const C = 1.5;
 export const N = 30;
@@ -64,7 +63,6 @@ export class RNG {
   pick<T>(arr: readonly T[]): T { return arr[Math.floor(this.next() * arr.length)]; }
 }
 
-// noise mirrored in GLSL (puddles must match between shader and footstep audio)
 function pcg(v: number): number {
   const s = (Math.imul(v | 0, 747796405) + 2891336453) >>> 0;
   const w = Math.imul(((s >>> ((s >>> 28) + 4)) ^ s) >>> 0, 277803737) >>> 0;

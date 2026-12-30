@@ -1,5 +1,3 @@
-// The Downtown Diner: dining room, kitchen behind a pass hatch, counter, booths, jukebox, back corridor and two bathrooms.
-// Everything is placed from surface heights it stands on (floor 0, counter top, table top, wall faces, ceiling 3.2).
 import { Builder } from "./mesher";
 import { H, mul, wallWithHoles, SIDE_W, type Hole } from "./walls";
 

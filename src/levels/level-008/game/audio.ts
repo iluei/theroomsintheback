@@ -1,5 +1,3 @@
-// All synthesised. Huge stone reverb from generated impulses (long in caverns, close in crawlways), irregular drips and water,
-// footsteps, breath, rock ticks, chittering, far-off screams, talk near people, and the grinding of a wrangler.
 import { SfxPool, limiter } from "../../../shared/system/sfx";
 import { chipTalk, CHIP_SECS } from "../../../shared/people/chipmunk-voice";
 import { mothFlutter } from "../../../shared/entities/clump-moth/creature-voice";

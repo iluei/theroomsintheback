@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Meshes for the entrance room and props.
+// @ts-nocheck
 import { Quaternion as xi, Matrix4 as Be, Vector3 as $, Euler as sa, BufferAttribute as je, CylinderGeometry as cr, BufferGeometry as Wn, BoxGeometry as ra, ConeGeometry as Xl, SphereGeometry as Ia } from "three";
 import { $e } from "./gb";
 import { En, Gn, Hn, Li, Mt, Ua, Ui, Ye, a1, ai, bn, ea, ii, me, ni, ta } from "./world";

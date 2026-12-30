@@ -1,6 +1,4 @@
 import { sign } from "../../../shared/objects/signs";
-// M.E.G. Base Alpha (wiki "base-alpha"): four wings and five citizen sectors, 90 m square.
-// Rare, and can appear more than once. The wiki puts it in Aquila; this placement is the game's own.
 import * as THREE from "three";
 import { C, E, N, SURF, hash01 } from "./core";
 

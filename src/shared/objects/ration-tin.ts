@@ -1,8 +1,6 @@
-// The Royal Ration tin every level uses. Vertex colours only; origin at the base.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-/** pass `stock` for the plain low-detail tin used on shelves */
 export function rationTinGeometry(stock = false): THREE.BufferGeometry {
   const tin = (r: number, y: number, h: number, c: [number, number, number]) => {
     const g = new THREE.CylinderGeometry(r, r, h, stock ? 7 : 18).toNonIndexed().translate(0, y + h / 2, 0);

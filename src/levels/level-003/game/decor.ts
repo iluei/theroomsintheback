@@ -1,5 +1,4 @@
 import { ALMOND_COLORS } from "../../../shared/objects/almond-bottle";
-// Shared hardware kit: lamps, pipes, cables, boxes, bars, crates, columns, hearts, arches.
 import { SURF as S, type V3, RNG } from "./core";
 import { GB, norm, cross } from "./gb";
 

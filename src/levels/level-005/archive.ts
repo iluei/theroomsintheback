@@ -1,4 +1,3 @@
-// MEG Database entry for Level 5. Canon from the Backrooms Wiki, CC BY-SA 3.0.
 export const CREDIT = "Level 5 \u201CTerror Hotel\u201D by Stretchsterz, Discord13 and ratscrapz. The Backrooms Wiki (backrooms-wiki.wikidot.com/level-5), CC BY-SA 3.0.";
 export const LEVEL5: [string, string[]][] = [
   ["Information", ["An endless hotel of halls and rooms. The building dates to the 1930s and its furniture to the 1920s. It stays clean. Jazz plays from old turntables and party chatter is reported behind the walls. Survival difficulty 2."]],

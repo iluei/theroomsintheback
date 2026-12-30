@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { LM_SPAN, LM_W } from "./core";
 
-// canvas textures (tileable)
 function lattice(p: number, seed: number) {
   const a = new Float32Array(p * p);
   let s = seed >>> 0 || 1;

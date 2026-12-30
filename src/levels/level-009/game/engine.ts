@@ -41,7 +41,7 @@ interface DoorState { d: Door; open: number; want: number; pivot: THREE.Group; c
 const ARM = 3.6, RING = 1.6;
 const LASH = 0.5, MISS = 0.4, HOLD = 0.9, LUNGE = 4.2, STARE = 4.5;
 interface Opening { x: number; z: number; cy: number; y: number; nx: number; nz: number; w: number; sx: number; sz: number }
-interface Hunter { gait?: number; patrol?: number; lane?: number; slam?: THREE.Vector3; kind: "strider"; m: Strider; x: number; y: number; z: number; yaw: number; state: "roam" | "alert" | "chase" | "search" | "leave" | "reach"; t: number; see: number; lx: number; lz: number; speed: number; said: boolean; bang: number; win?: Opening; got: number; cool: number; climb: number; stoop: number; miss?: boolean }
+interface Hunter { gait?: number; patrol?: number; lane?: number; slam?: THREE.Vector3; kind: "strider"; m: Strider; x: number; y: number; z: number; yaw: number; state: "roam" | "alert" | "chase" | "search" | "leave" | "reach"; t: number; see: number; lx: number; lz: number; speed: number; said: boolean; bang: number; win?: Opening; got: number; cool: number; climb: number; going?: boolean; stoop: number; miss?: boolean }
 interface Wet { m: Swimmer; x: number; y: number; z: number; yaw: number; state: "stir" | "crawl" | "latch" | "flee"; path?: THREE.Vector3[]; t: number; indoorsT: number; site: string }
 
 export class Engine {
@@ -78,7 +78,6 @@ export class Engine {
   private skin!: Skin;
   private mirror: Mirror | null = null;
   private reflect() {
-    // only pay for the second render when a puddle is actually on screen
     this.camera.updateMatrixWorld();
     const view = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse));
     const ball = new THREE.Sphere();
@@ -812,29 +811,41 @@ export class Engine {
     this.updateCorpses();
     this.near = 1e9; this.watched = false;
     if (this.time > this.nextStrider && !this.hunters.length && !this.watcher && !this.onArrival()) {
-      this.spawnStrider(48, Math.random() < 0.8);
-      this.nextWatcher = Math.max(this.nextWatcher, this.time + 60);
-      if (this.time > 420 && Math.random() < 0.4) this.spawnStrider(60, Math.random() < 0.8);
+      if (this.spawnStrider(70, Math.random() < 0.8)) {
+        this.nextWatcher = Math.max(this.nextWatcher, this.time + 60);
+        if (this.time > 420 && Math.random() < 0.4) this.spawnStrider(85, Math.random() < 0.8);
+      }
     }
-    if (this.time > this.nextWatcher && !this.watcher && !this.hunters.length && !this.onArrival()) { this.spawnWatcher(); this.nextStrider = Math.max(this.nextStrider, this.time + 60); }
+    if (this.time > this.nextWatcher && !this.watcher && !this.hunters.length && !this.onArrival()) { if (this.spawnWatcher()) this.nextStrider = Math.max(this.nextStrider, this.time + 60); }
     this.updateStriders(dt);
     this.updateWatcher(dt);
     this.updateSwimmers(dt);
   }
-  private spawnStrider(dist = 48, patrol = false) {
+  private veil(body: THREE.Object3D, v: number) {
+    if (body.userData.veil === undefined) body.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      o.onBeforeRender = (_r, _s, _c, _g, m) => { U.uVeil.value = body.userData.veil; (m as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
+      o.onAfterRender = (_r, _s, _c, _g, m) => { U.uVeil.value = 0; (m as THREE.ShaderMaterial).uniformsNeedUpdate = true; };
+    });
+    body.userData.veil = v;
+  }
+  private spawnStrider(dist = 70, patrol = false) {
     if (patrol) {
       const lane = Math.round(this.px / 92), ahead = -Math.cos(this.yaw) >= 0 ? 1 : -1;
-      const z = this.pz + ahead * (dist + 14), x = this.world.X(lane, z);
-      const m = makeStrider(this.skin); m.group.position.set(x, 0, z); this.scene.add(m.group);
-      this.hunters.push({ kind: "strider", m, x, y: 0, z, yaw: ahead > 0 ? Math.PI : 0, state: "roam", t: 75, see: 0, lx: x, lz: z - ahead * 12, speed: 0, said: false, bang: 0, got: 0, cool: 0, climb: 0, stoop: 0, patrol: -ahead, lane });
-      return;
+      {
+        const off = dist + 14, side = ahead, z = this.pz + ahead * off, x = this.world.X(lane, z), y = this.roofAt(x, z);
+        const m = makeStrider(this.skin); m.group.position.set(x, y, z); this.scene.add(m.group); this.veil(m.group, 1);
+        this.hunters.push({ kind: "strider", m, x, y, z, yaw: side > 0 ? Math.PI : 0, state: "roam", t: 75, see: 0, lx: x, lz: z - side * 12, speed: 0, said: false, bang: 0, got: 0, cool: 0, climb: 0, stoop: 0, patrol: -side, lane });
+        return true;
+      }
     }
     const walking = Math.hypot(this.vx, this.vz) > 1;
-    const a = this.yaw + (walking ? Math.PI : 0) + (Math.random() - 0.5) * 1.6;
     if (walking) dist += 12;
-    const x = this.px + Math.sin(a) * dist, z = this.pz + Math.cos(a) * dist;
-    const m = makeStrider(this.skin); m.group.position.set(x, 0, z); this.scene.add(m.group);
-    this.hunters.push({ kind: "strider", m, x, y: 0, z, yaw: 0, state: "roam", t: 75, see: 0, lx: x, lz: z, speed: 0, said: false, bang: 0, got: 0, cool: 0, climb: 0, stoop: 0 });
+    const a = this.yaw + Math.PI + (Math.random() - 0.5) * 1.6;
+    const x = this.px + Math.sin(a) * dist, z = this.pz + Math.cos(a) * dist, y = this.roofAt(x, z);
+    const m = makeStrider(this.skin); m.group.position.set(x, y, z); this.scene.add(m.group); this.veil(m.group, 1);
+    this.hunters.push({ kind: "strider", m, x, y, z, yaw: 0, state: "roam", t: 75, see: 0, lx: x, lz: z, speed: 0, said: false, bang: 0, got: 0, cool: 0, climb: 0, stoop: 0 });
+    return true;
   }
   private roofAt(x: number, z: number) {
     for (const c of this.chunks.values()) for (const l of c.lots) {
@@ -990,7 +1001,8 @@ export class Engine {
         else if (h.t <= 0) { h.state = "leave"; h.t = 9; }
       } else {
         goalX = h.x * 2 - this.px; goalZ = h.z * 2 - this.pz; speed = 6;
-        if (h.t <= 0 || d > 90) {
+        if (h.t <= 0 || d > 90) h.going = true;
+        if (h.going && h.m.group.userData.veil >= 1) {
           this.scene.remove(h.m.group); h.m.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
           this.hunters.splice(i, 1); this.nextStrider = this.time + 28 + Math.random() * 40;
           continue;
@@ -1024,23 +1036,30 @@ export class Engine {
       pose.stoop = h.stoop;
       if (cling || h.climb) pose.wall = cling ? 1.5 : 1.1;
       h.m.group.position.set(h.x, h.y, h.z); h.m.group.rotation.y = h.yaw;
+      if (h.state !== "leave") h.going = false;
+      this.veil(h.m.group, clamp(h.m.group.userData.veil + (h.going ? dt / 5 : -dt / 7), 0, 1));
       h.m.update(U.uTime.value, speed, pose);
     }
   }
 
   private spawnWatcher(dist = 95) {
     const lane = Math.round(this.px / 92), ahead = -Math.cos(this.yaw) >= 0 ? 1 : -1;
-    const z = this.pz + ahead * dist, x = this.world.X(lane, z);
-    const m = makeWatcher(this.skin); this.scene.add(m.group);
+    const z = this.pz + ahead * dist;
+    const x = this.world.X(lane, z);
+    const m = makeWatcher(this.skin); this.scene.add(m.group); this.veil(m.group, 1);
     const beam = new WatcherBeam(this.art.glow); this.scene.add(beam.group);
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.art.glow, color: 0xbfe4ff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     glow.scale.setScalar(3.4); this.scene.add(glow);
-    this.watcher = { m, x, z, y: 10, dir: -ahead, t: 140, lock: 0, glow, beam, aim: new THREE.Vector3(0, -1, 0), lane, path: 0 };
+    this.watcher = { m, x, z, y: this.world.height(x, z) + 10, dir: Math.sign(this.pz - z) || 1, t: 140, lock: 0, glow, beam, aim: new THREE.Vector3(0, -1, 0), lane, path: 0 };
+    return true;
   }
   private updateWatcher(dt: number) {
     const w = this.watcher;
     if (!w) { U.uBeam.value = 0; return; }
     w.t -= dt; w.path += dt;
+    const leaving = w.t <= 0 && Math.hypot(this.px - w.x, this.pz - w.z) > 55;
+    this.veil(w.m.group, clamp(w.m.group.userData.veil + (leaving ? dt / 6 : -dt / 9), 0, 1));
+    const shown = 1 - w.m.group.userData.veil;
     const dx = this.px - w.x, dz = this.pz - w.z, flat = Math.hypot(dx, dz);
     this.near = Math.min(this.near, flat);
     const d = w.m.group;
@@ -1071,16 +1090,18 @@ export class Engine {
       } else w.lock = Math.max(0, w.lock - dt * 1.6);
     } else w.aim.lerp(sweep, Math.min(1, dt * 1.8)).normalize();
     if (w.lock <= 0.01) {
-      w.z += w.dir * 1.3 * dt;
+      const done = w.t <= 0;
+      if (done) w.dir = Math.sign(w.z - this.pz) || 1;
+      w.z += w.dir * (done ? 4 : 1.3) * dt;
       w.x = lerp(w.x, this.world.X(w.lane, w.z), Math.min(1, dt));
-      if ((w.z - this.pz) * w.dir > 90) w.dir *= -1;
+      if (!done && (w.z - this.pz) * w.dir > 90) w.dir *= -1;
     }
     w.m.update(U.uTime.value);
     d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), w.aim);
     const pupil = eye.clone().addScaledVector(w.aim, w.m.radius * 1.1);
     w.glow.position.copy(pupil);
     const front = w.aim.dot(this.camera.position.clone().sub(eye).normalize());
-    w.glow.material.opacity = 0.25 + 0.75 * clamp(front, 0, 1); w.glow.scale.setScalar(1.4 + w.lock * 1.6);
+    w.glow.material.opacity = (0.25 + 0.75 * clamp(front, 0, 1)) * shown * shown; w.glow.scale.setScalar(1.4 + w.lock * 1.6);
     const end = pupil.clone();
     let len = 0;
     while (len < 42) {
@@ -1089,9 +1110,10 @@ export class Engine {
       end.copy(next); len += 1.5;
     }
     w.beam.update(pupil, w.aim, Math.max(2, len), half, Math.min(1, w.lock / 1.5), U.uTime.value, len < 42);
-    U.uBeamPos.value.copy(pupil); U.uBeamDir.value.copy(w.aim); U.uBeamCos.value = Math.cos(half); U.uBeam.value = 1.2 + w.lock * 2;
+    U.uBeamPos.value.copy(pupil); U.uBeamDir.value.copy(w.aim); U.uBeamCos.value = Math.cos(half); U.uBeam.value = (1.2 + w.lock * 2) * shown;
+    w.beam.group.visible = shown > 0.6;
     if (flat < 60) this.warn("A pale light is sweeping the walls. Something huge is floating over the street, and it makes no sound.", 5);
-    if (w.t <= 0 && flat > 55) this.removeWatcher();
+    if (leaving && shown <= 0) this.removeWatcher();
   }
   private startStare() {
     const w = this.watcher;
@@ -1198,7 +1220,6 @@ export class Engine {
         const sees = !this.hidden && d < 16 && this.grid.sight(w.x, w.y + 0.35, w.z, this.px, this.py + 0.8, this.pz);
         const home = this.houseOf(w.x, w.z);
         if (home) {
-          // indoors it never attacks: it spots you, then runs out to fetch a Strider
           if (sees && this.house === home) {
             w.yaw = Math.atan2(dx, dz); w.indoorsT += dt;
             if (w.indoorsT > 0.6) {
@@ -1240,7 +1261,6 @@ export class Engine {
     return null;
   }
 
-  /** Walkable route from inside a house, down any stairs, out the front door to the street. Doors count as passable. */
   private wayOut(h: House, x: number, y: number, z: number): THREE.Vector3[] | null {
     const f = h.frame, G = 0.2, R = 0.16, out = -(h.setback + 2);
     const doors = [...this.doors.values()];
@@ -1251,7 +1271,6 @@ export class Engine {
     const key = (p: THREE.Vector3) => Math.round(p.x / G) + "," + Math.round(p.z / G) + "," + Math.round(p.y / 0.6);
     const queue: THREE.Vector3[] = [], from: number[] = [], seen = new Set<string>();
     const add = (p: THREE.Vector3, parent: number) => { const k = key(p); if (!seen.has(k)) { seen.add(k); queue.push(p); from.push(parent); } };
-    // climb out of the tub onto the nearest open floor that is not behind a wall
     for (let r = 0.3; r <= 1.4 && !queue.length; r += 0.2) for (let a = 0; a < 16; a++) {
       const px = x + Math.cos(a * Math.PI / 8) * r, pz = z + Math.sin(a * Math.PI / 8) * r, py = floor(px, pz, y - 0.4);
       if (free(px, pz, py) && this.grid.sight(x, py + 1.4, z, px, py + 1.4, pz)) add(new THREE.Vector3(px, py, pz), -1);

@@ -1,5 +1,3 @@
-// Tunnel types. Each one changes the silhouette: width, height, wall material, structure and pipe placement.
-// Types are assigned per 3x3 cell block (15 m), so the look changes every few modules while walking.
 import { D, fdiv, hash32, mod } from "./core";
 
 export const T = { LAGGED: 0, WHITE: 1, JOIST: 2, RISER: 3, CABLE: 4, DUCT: 5, SQUEEZE: 6, WORKS: 7, HALL: 8 } as const;

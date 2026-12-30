@@ -1,4 +1,3 @@
-// M.E.G. Outpost "House Keeping": research, protection, guidance and support. The layout is game design, not canon.
 import type { Builder } from "./gfx";
 import type { V3 } from "./core";
 import type { HubSpec } from "./hubs";

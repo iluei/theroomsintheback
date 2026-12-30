@@ -1,4 +1,3 @@
-// Palette and wall-building helpers shared by the street and the diner.
 import { Builder, type BoxOpts, type Face, type Mat } from "./mesher";
 import type { RGB } from "./core";
 

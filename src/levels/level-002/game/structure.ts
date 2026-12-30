@@ -1,4 +1,3 @@
-// Per-type architecture: joists, ducts, bulkhead frames, ledges, risers, pillars, painted doors, signs, valve wheels.
 import { CELL, D, DX, DZ, SURF, hash01, hash32 } from "./core";
 import type { V2, V3 } from "./core";
 import type { Cell } from "./world";

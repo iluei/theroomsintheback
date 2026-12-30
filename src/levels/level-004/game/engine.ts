@@ -2,7 +2,6 @@ import { torchClick } from "../../../shared/player/torch-click";
 import { tune } from "../../../shared/system/quality";
 import { bag, hudItems, ITEM_NAMES, stockOf, takenFrom } from "../../../shared/player/inventory";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";
-// Level 4 "Abandoned Office" engine: rendering, input, player, chunk streaming (per-frame time budget), doors, supplies, entities, exits.
 import { trackCamera } from "../../../shared/system/dev-camera";
 import { Jump, stepStamina, CROUCH_EYE, CROUCH_SPEED, stepEye } from "../../../shared/player/move";
 import * as THREE from "three";
@@ -239,7 +238,7 @@ export class Engine {
     }
   }
   private unload(e: Entry) {
-    if (e.group) { this.root.remove(e.group); for (const g of e.geos) g.dispose(); e.mat?.dispose(); e.tex?.dispose(); for (const t of e.traps) this.e2.remove(t); this.world.builts.delete(e.key); } // commit() emptied its geometry buffers, so it must be rebuilt next time
+    if (e.group) { this.root.remove(e.group); for (const g of e.geos) g.dispose(); e.mat?.dispose(); e.tex?.dispose(); for (const t of e.traps) this.e2.remove(t); this.world.builts.delete(e.key); }
     const h = this.hounds.get(e.key); if (h) { this.scene.remove(h.mesh); h.dispose(); this.hounds.delete(e.key); }
     const d = this.dullers.get(e.key); if (d) { this.scene.remove(d.group); d.dispose(); this.dullers.delete(e.key); }
     this.entries.delete(e.key);

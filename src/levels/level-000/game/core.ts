@@ -1,7 +1,3 @@
-// Core constants, seeded RNG and chunk data model for Level 0, "Threshold".
-// World layout: an infinite plane of 1.2 m cells (= two 0.6 m ceiling tiles).
-// Walls live on cell EDGES (thickness T, centred on the grid line); posts fill the
-// vertices, so every wall is built from the same few parts and joins without gaps.
 
 export const C = 1.2;
 export const N = 28;

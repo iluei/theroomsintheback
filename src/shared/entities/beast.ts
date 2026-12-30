@@ -1,4 +1,3 @@
-// mr beast
 import * as THREE from "three";
 
 export function beastTexture(): THREE.CanvasTexture {

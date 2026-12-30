@@ -1,9 +1,3 @@
-// Chunk meshing + lightmap baking.
-// Every wall is assembled from the same primitives: edge slabs (thickness T, centred on the grid
-// line), vertex posts (T x T) that fill the corners, arch/door headers, and ceiling soffits.
-// Slabs stop at the posts and posts only emit faces that are not covered by a slab, so no two
-// surfaces overlap and there is nothing to z-fight. All texturing is world-space (see visuals.ts),
-// so wallpaper keeps a constant scale on every wall and the carpet is one continuous sheet.
 import * as THREE from "three";
 import { C, N, CH, T, E, Z, SURF, FLOOR_MIN, DOOR_H, LM, LM_PAD, LM_W, WATER_Y, HOLE_DEPTH, Chunk, hash01 } from "./core";
 import { World, ARCH_PIER } from "./world";

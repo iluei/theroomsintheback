@@ -1,4 +1,3 @@
-/** Photos kept in this browser (IndexedDB). */
 export interface Photo { id: number; level: string; blob: Blob }
 
 function run<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {

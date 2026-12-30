@@ -1,5 +1,4 @@
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-// Geometry for Level 46: terrain chunks, ruin walls (exact columns, real thickness), props, oasis, mirror, low-gravity slabs.
 import * as THREE from "three";
 import { CH, RNG, TSTEP, clamp, hash32, lerp, smooth, vnoise } from "./core";
 import type { Site } from "./core";

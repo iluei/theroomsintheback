@@ -1,9 +1,3 @@
-// The layout graph. Rooms are nodes (one per 40 m cell), passages are edges. Everything is a pure function
-// of (seed, position): exploration order can never change it.
-//
-// No twins: cells are coloured in 8x8 blocks in four passes. A block only looks at blocks of an earlier pass
-// (and its own earlier cells); blocks of the same pass are at least 8 cells apart. So no two cells within
-// Manhattan distance 5 (which covers 5 doorways and 60 m) can ever be given the same room.
 import { CELL, hash01, hash32 } from "./core";
 import { ROOMS } from "./rooms";
 import { type Door, type RoomDef } from "./room";

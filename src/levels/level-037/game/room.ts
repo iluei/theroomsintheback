@@ -1,4 +1,3 @@
-// What a room is, the doorway contract, and the default rectangular shell.
 import { DOOR_FLOOR, arc, hash32, rect, type P2, type RNG } from "./core";
 import { Kit, archHole, hole, type Opening } from "./kit";
 

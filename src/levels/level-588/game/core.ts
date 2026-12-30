@@ -1,4 +1,3 @@
-// Level 588 constants, seeded random and shared types.
 export const EYE = 1.62;
 export const EYE_CROUCH = 1.1;
 export const PR = 0.3;

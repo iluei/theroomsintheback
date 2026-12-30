@@ -1,5 +1,3 @@
-// Automated bug audit (Node, no WebGL): node dist-audit.mjs [seedCount] [radius]
-// Counts must all be 0: FLOATING, Z-FIGHT, CLIPPING, HOLES, COLLISION, PICKUPS. Also prints the spawn-guarantee metrics.
 import { BM, CEIL, HW, PR, RNG, fdiv } from "./core";
 import { World, stairGeom, type Room } from "./world";
 import { buildBlockSync, type Built } from "./mesher";

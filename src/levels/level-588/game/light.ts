@@ -1,4 +1,3 @@
-// Sunset lighting rig: one low warm sun with long shadows that follows the player on a coarse grid, plus violet sky fill.
 import * as THREE from "three";
 import { sunDir } from "./core";
 

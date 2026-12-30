@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { CH, C, LM, LM_W, SURF, RNG } from "./core";
 
-// procedural textures
 function canvasTex(size: number, draw: (g: CanvasRenderingContext2D, s: number) => void, aniso: number): THREE.CanvasTexture {
   const cv = document.createElement("canvas");
   cv.width = cv.height = size;

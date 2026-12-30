@@ -1,4 +1,3 @@
-// Incremental shadow baker: long, low-sun shadows into a per-chunk texture. Texels sit on a global 0.5 m lattice, so chunk borders match exactly.
 import { CH, MOUND, SUN, moundProfile } from "./core";
 import type { World } from "./world";
 

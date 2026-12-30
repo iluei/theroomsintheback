@@ -1,4 +1,3 @@
-// Level 0 database page. "In this game:" lines are ours, not from the wiki.
 import type { Archive } from "../types";
 
 export const archive: Archive = {

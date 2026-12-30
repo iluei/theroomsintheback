@@ -14,7 +14,7 @@ export default function Level8({ run, onTravel, menu, onLoaded }: LevelProps) {
   const [locked, setLocked] = useState(false);
   const [ready, setReady] = useState(false);
   const [pct, setPct] = useState(0);
-  useEffect(() => { if (ready) onLoaded(); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) onLoaded(); }, [ready]);
   useEffect(() => {
     if (!host.current) return;
     let cancelled = false, e: Engine | null = null;
@@ -27,7 +27,7 @@ export default function Level8({ run, onTravel, menu, onLoaded }: LevelProps) {
       void e.load(setPct).then(() => { if (!cancelled) setReady(true); });
     }, 60);
     return () => { cancelled = true; clearTimeout(timer); e?.dispose(); eng.current = null; delete (window as unknown as { __l8?: Engine }).__l8; };
-  }, [run]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [run]);
   return (
     <>
       <div ref={host} className="absolute inset-0" />

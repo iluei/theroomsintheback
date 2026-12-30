@@ -1,4 +1,3 @@
-// The Almond Water bottle every level uses (original design). Vertex colours only; origin at the base.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 

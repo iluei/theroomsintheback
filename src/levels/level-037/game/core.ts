@@ -1,4 +1,3 @@
-// Level 37 core: constants, seeded hashing, small types.
 export const CELL = 40;
 export const TILE = 0.2;
 export const EYE = 1.62;

@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Player movement: room, falling, swimming.
+// @ts-nocheck
 import { Vector3 as $, Quaternion as xi } from "three";
 import { AA, dx, hx, mx, px, s1, wA, zl } from "./mesher";
 import { Bu, Es, Nn, Oa, Pu, dn, ia, po, za } from "./core";

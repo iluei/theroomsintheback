@@ -1,5 +1,3 @@
-// Synthesised audio for Level 98: a half-remembered radio tune, kitchen clanks with nobody there, sizzle, fridge hum, wind,
-// footsteps on brick, creaking metal door, murmured and garbled voices. Filtered noise and detuned partials, irregular timing, no jingles.
 import { RNG } from "./core";
 
 type V3 = [number, number, number];

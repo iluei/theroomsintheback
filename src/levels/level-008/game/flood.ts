@@ -1,4 +1,3 @@
-// The Sump flood: water pours down the walls, then a churning, silty surface climbs the chamber.
 import * as THREE from "three";
 import { COMMON, type Shared } from "./visuals";
 import type { World, Node } from "./world";

@@ -1,8 +1,6 @@
-// Procedural textures. Nothing here comes from the reference images.
 import * as THREE from "three";
 import { RNG } from "./core";
 
-/** Tileable 256x256 RGBA data: R = fbm, G = cell border distance (cracks), B = cell distance (plates), A = fine grain */
 export function makeNoiseTexture(seed = 1): THREE.DataTexture {
   const S = 256, data = new Uint8Array(S * S * 4), rng = new RNG(seed * 7919 + 13);
   const lat = (p: number) => { const a = new Float32Array(p * p); for (let i = 0; i < a.length; i++) a[i] = rng.next(); return a; };

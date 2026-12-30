@@ -1,6 +1,5 @@
 import { tune } from "../../../shared/system/quality";
 import { bakeSpots } from "./spots";
-// Level 37 engine: streaming, player, water interaction, breath, supplies, exits, dev keys, teardown.
 import * as THREE from "three";
 import { bag, hudItems } from "../../../shared/player/inventory";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";

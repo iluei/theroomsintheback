@@ -70,6 +70,7 @@ export default function Archives({ found, onClose }: { found: (id: string) => bo
   const has = (t: Tab, d: Entry) => (t === "Phenomena" || (t === "Levels" || t === "Outposts" ? found(d.id) : unlocked(d, records)));
   return (
     <div className="files">
+      {!open && <button className="files-x" aria-label="Close" onClick={onClose}>✕</button>}
       <img className="logo" src={logo} alt="M.E.G. logo" />
       <h2>MEG DATABASE</h2>
       <div className="tabs" role="tablist">
@@ -84,11 +85,10 @@ export default function Archives({ found, onClose }: { found: (id: string) => bo
           {has(tab, d) ? d.title : `File ${i}: not yet recovered`}
         </button>
       ))}
-      <button className="back" onClick={onClose}>Back</button>
       {open && (
         <div className="shade" onClick={() => setOpen(null)}>
           <article className={open.id === "l404" ? "paper glitched" : "paper"} key={open.id} role="dialog" aria-label={open.title} onClick={(e) => e.stopPropagation()}>
-            <button className="close" onClick={() => setOpen(null)}>Close [Esc]</button>
+            <button className="close" onClick={() => setOpen(null)} aria-label="Close">✕</button>
             <img className="logo ink-logo" src={logo} alt="" />
             <div className="warn">CONTAINMENT BREACH FILE. AUTHORIZED PERSONNEL ONLY.</div>
             <h3>Item: {open.title}</h3>

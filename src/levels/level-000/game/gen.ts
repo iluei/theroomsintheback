@@ -1,13 +1,3 @@
-// Seeded chunk generator.
-//
-// Composition pipeline per chunk (all driven by hash(seed, cx, cz)):
-//   1. border contracts  - both neighbours derive identical openings, so chunks always join.
-//   2. BSP partition     - leaves are rooms / corridors of varied size (weighted, not uniform).
-//   3. shape modules     - rectangles, L / notch / stepped / Z / cross rooms, corridor modules
-//                          (taper, jog, alcoves, L / T / 4-way blocks), ceiling variants.
-//   4. links             - spanning tree + weighted loops; doors, arches, wide openings, soffits.
-//   5. furnish           - arch halls, pillar halls, hole fields, partial walls, cross walls.
-//   6. guarantees        - cell-level connectivity, exit, red complex, fixtures.
 import {
   C, N, H0, E, Z, RNG, hash32, hash01, Chunk, Leaf, Link, Feature,
 } from "./core";

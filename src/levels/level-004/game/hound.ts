@@ -1,4 +1,3 @@
-// Level 4 hound behaviour: very rare, far from the base, warns before it charges. Model and voice are the main game's.
 import * as THREE from "three";
 import { HOUND_BITE, HOUND_BITE_HOLD, makeHound, lamp } from "../../../shared/entities/creature-models";
 import type { Sound } from "./audio";

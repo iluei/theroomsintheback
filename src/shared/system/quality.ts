@@ -1,4 +1,3 @@
-// Low detail for every level. The main game owns it; Level 4 is the yardstick, and this goes a little below it.
 import type { WebGLRenderer } from "three";
 const KEY = "detail-low", CAP = 0.75;
 const read = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };

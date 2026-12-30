@@ -1,4 +1,3 @@
-// Exit models. Local frame: u is out from the wall, v runs along it.
 import type { Builder } from "./gfx";
 import type { V3 } from "./core";
 const DARK: V3 = [0.03, 0.03, 0.035];

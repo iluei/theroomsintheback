@@ -1,4 +1,3 @@
-// Constants, hashing, RNG and small shared types for Level 6 "Lights Out".
 export const S = 11;
 export const CN = 8;
 export const CH = S * CN;

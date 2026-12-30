@@ -1,5 +1,3 @@
-// One repeating street segment (60 m): brick road, pavements, facades with real depth, the diner, the metal door, the alley.
-// Fully determined by the session seed. The segment is built once and drawn several times along z, so the street loops without a seam.
 import * as THREE from "three";
 import { Builder, type Col, type Mat } from "./mesher";
 import { L, RNG, hash01, hash32 } from "./core";

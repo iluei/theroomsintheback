@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { devCamera } from "../shared/system/dev-camera";
 
-/** the one dev-mode overlay: the same layout in every level. A level supplies only its keys, sector and any extra state */
 export function DevPanel({ keys, sector, extra, id, code }: { keys: string; sector?: string; extra?: string; id?: string; code?: (line: string) => string }) {
   const [live, setLive] = useState({ x: 0, y: 0, z: 0, fps: 0 });
   useEffect(() => {

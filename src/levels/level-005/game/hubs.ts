@@ -1,5 +1,4 @@
 import { exitDoor } from "./exits";
-// Hubs: Grand Lobby, Main Hall bays, outposts and the Beverly Room.
 import type { Builder } from "./gfx";
 import { hash01, type V3 } from "./core";
 import { C, armchair, candelabra, chair, chandelier, column, corbel, door, goblet, gramophone, painting, palm, pilaster, sconce, table, vase } from "./props";

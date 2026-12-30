@@ -1,5 +1,3 @@
-// Scenery built from the reference pictures: a thick lavender meadow, pink clouds,
-// the great arch at the border zone, and a bed left on the shore.
 import * as THREE from "three";
 import { RNG, hash01 } from "./core";
 import type { World } from "./world";

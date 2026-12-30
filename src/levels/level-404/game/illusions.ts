@@ -1,4 +1,3 @@
-// The frozen dev panel (forced perspective): the dev overlay turns into an object in the world once you stand still.
 import * as THREE from "three";
 
 const VERT = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";

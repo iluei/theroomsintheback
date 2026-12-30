@@ -1,6 +1,5 @@
 import { tune, isLow } from "../../../shared/system/quality";
 import { spreadExits } from "./exits";
-// Level 16 "Altered Topography": the engine. One land, two states, one long shift between them.
 import { trackCamera } from "../../../shared/system/dev-camera";
 import * as THREE from "three";
 import { EYE, PR, RNG, SHIFT_SECONDS, SLOPE_MAX, clamp, hash32, lerp, smooth, type Surface } from "./core";

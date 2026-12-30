@@ -1,4 +1,3 @@
-// Surface shader (procedural brick, concrete, metals, stone, glass), baked-lightmap lighting, lamp halos and dust motes.
 import * as THREE from "three";
 
 export const FAR = 46;

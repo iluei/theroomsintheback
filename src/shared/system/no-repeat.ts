@@ -1,4 +1,3 @@
-/** Stops a creature or danger line from coming back while the player still remembers it. */
 export class NoRepeat {
   private seen = new Map<string, number>();
   ok(line: string, now: number) {

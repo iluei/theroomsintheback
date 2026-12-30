@@ -5,7 +5,7 @@ const v3 = () => new THREE.Vector3();
 export const U = {
   uLampPos: { value: Array.from({ length: LAMPS }, v3) },
   uLampCol: { value: Array.from({ length: LAMPS }, v3) },
-  uFogCol: { value: v3() }, uDens: { value: 0.016 }, uScatter: { value: 0.5 },
+  uFogCol: { value: v3() }, uDens: { value: 0.016 }, uVeil: { value: 0 }, uScatter: { value: 0.5 },
   uAmb: { value: v3() }, uSide: { value: v3() }, uSky: { value: v3() },
   uTorchPos: { value: v3() }, uTorchDir: { value: new THREE.Vector3(0, 0, -1) }, uTorch: { value: 0 },
   uBeamPos: { value: v3() }, uBeamDir: { value: new THREE.Vector3(0, -1, 0) }, uBeam: { value: 0 }, uBeamCos: { value: 0.94 },
@@ -22,7 +22,7 @@ float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
 
 const SCATTER =  `
 uniform vec3 uLampPos[${LAMPS}]; uniform vec3 uLampCol[${LAMPS}];
-uniform float uDens, uScatter, uInside;
+uniform float uDens, uScatter, uInside, uVeil;
 vec3 scatter(vec3 ro, vec3 rd, float t){
   vec3 sum = vec3(0.0);
   for (int i=0;i<${LAMPS};i++){
@@ -238,6 +238,10 @@ void main(){
   #endif
   if (indoor > 0.5 && uInside > 0.5) { gl_FragColor = finish(col); return; }
   float f = exp(-pow(uDens*dist, 2.0));
+  if (uVeil > 0.0) {
+    if (fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) < smoothstep(0.35, 1.0, uVeil)) discard;
+    f *= 1.0 - smoothstep(0.0, 0.8, uVeil);
+  }
   col = mix(uFogCol, col, f) + scatter(cameraPosition, -V, dist);
   #ifdef WATER
     if (uReflOn > 0.5) {

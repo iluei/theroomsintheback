@@ -1,8 +1,6 @@
 import { almondBottleGeometry } from "../../../shared/objects/almond-bottle";
 import { batteryPackGeometry } from "../../../shared/objects/battery-pack";
 import { rationTinGeometry } from "../../../shared/objects/ration-tin";
-// Furnishing: props are placed from the surface that holds them (floor, wall face plane, desk top, ceiling) and never inside reserved
-// door zones, columns or each other. Each prop records its bounds and support so the audit can verify it.
 import { BM, CEIL, HW, S, SIGN, hash01, type V3 } from "./core";
 import { Frame, GB } from "./gb";
 import type { Ctx, PropRec } from "./mesher";

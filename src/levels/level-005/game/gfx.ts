@@ -1,4 +1,3 @@
-// Geometry builder (with a dry mode that only collects layout), vertex-light baker and the shared shader material.
 import * as THREE from "three";
 import { type Layout, type Light, type Rect, type V3, type ExitSpec, type NpcSpec, type Emitter, type Marker } from "./core";
 import { getTex, TEX_SIZE, type TexId } from "./tex";

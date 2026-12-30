@@ -1,4 +1,4 @@
-import "./shared/player/keys"; // first, so it hears keys before the game
+import "./shared/player/keys";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";

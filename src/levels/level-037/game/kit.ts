@@ -1,7 +1,5 @@
 import type { Win } from "./windows";
 import type { Spot } from "./spots";
-// The room kit. Every primitive emits its mesh AND its collision / floor / ceiling from the same points,
-// so what is seen and what is solid cannot disagree.
 import * as THREE from "three";
 import { CLIMB, TILE, inPoly, arc, rect, type P2, type V3 } from "./core";
 

@@ -1,4 +1,3 @@
-// Water on the eyes after surfacing, as in Level 7: each bead bends the picture behind it.
 import * as THREE from "three";
 
 export class Droplets {

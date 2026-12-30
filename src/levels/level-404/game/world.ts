@@ -1,8 +1,6 @@
-// Seeded world for Level 404: terrain, chunk plans, solids, collision queries. Everything is a pure function of the seed.
 import { CH, EDGE_R0, MOUND, MINI, STEP, VOID_Y, RNG, clamp, districtAt, edgeDist, edgeParams, edgeR, fbm2, fdiv, hash01, hash32, lerp, moundProfile, noise2, smooth, type V3 } from "./core";
 import { generate } from "./gen";
 
-// surface kinds shared with the shader
 export const S = { GROUND: 0, PALE: 1, STRIPE: 2, TILE: 3, PAPER: 4, CHECK: 5, WOOD: 6, STATIC: 7, CUT: 8, PAINT: 9, GLASS: 10, FALSE: 11, SHARD: 13, MINI: 14, FIGURE: 15, ORB: 20, PLATE: 21, PRINT: 22, SPECKLE: 24, PSY: 25 } as const;
 
 export interface Solid {

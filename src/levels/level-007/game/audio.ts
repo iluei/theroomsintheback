@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Sound.
+// @ts-nocheck
 import __s0 from "../../../shared/entities/thing/thing-distant.mp3";
 import __s1 from "../../../shared/entities/thing/thing-deep.mp3";
 import __s2 from "../../../shared/entities/thing/thing-colossal.mp3";

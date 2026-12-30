@@ -1,4 +1,3 @@
-// Canvas textures and the surface shader for Level 2 tunnels (chalky concrete, brick, lagging, paint, steel, doors...).
 import * as THREE from "three";
 
 function lattice(p: number, seed: number) {

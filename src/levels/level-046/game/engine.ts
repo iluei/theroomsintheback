@@ -5,7 +5,6 @@ import { trackCamera } from "../../../shared/system/dev-camera";
 import { discover } from "../../../shared/outposts/outposts";
 import { OPEN_W } from "./world";
 import { step as noclip, focused } from "../../../shared/player/noclip";
-// Level 46 engine: rendering, input, player, chunk streaming, cycle of states, sandstorms, spirits, exits, audio feed, teardown.
 import * as THREE from "three";
 import { bag, hudItems, ITEM_NAMES, stockOf, takenFrom } from "../../../shared/player/inventory";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";
@@ -162,7 +161,6 @@ export class Engine {
     const w = Math.max(1, this.container.clientWidth), h = Math.max(1, this.container.clientHeight);
     this.renderer.setSize(w, h); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.rt.samples = isLow() ? 0 : 4; this.rt.dispose(); this.rt.setSize(w * this.renderer.getPixelRatio(), h * this.renderer.getPixelRatio());
   };
-  // "free" = playing without pointer lock (sandboxed frames, or the browser's short re-lock cooldown): drag to look
   private free = false;
   private get locked() { return document.pointerLockElement === this.renderer.domElement; }
   private tryLock() { try { const r = this.renderer.domElement.requestPointerLock() as unknown as Promise<void> | undefined; r?.catch(() => {}); } catch { } }

@@ -1,4 +1,3 @@
-// Variety for the Main Halls, and the great lobbies (48 x 48 m).
 import type { Builder } from "./gfx";
 import { hash01, type V3 } from "./core";
 import { C, armchair, candelabra, chair, chandelier, column, palm, table, vase, gramophone } from "./props";

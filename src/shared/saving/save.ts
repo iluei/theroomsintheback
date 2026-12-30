@@ -1,4 +1,3 @@
-// Campaign progress: which level the player was in, and the seed that rebuilds the same world.
 import type { LevelId } from "../../levels/types";
 export type Bag = Record<string, number>;
 export interface Save { level: LevelId; seed: string; run: number; from?: number; items?: Bag; used?: Record<string, unknown>; torch?: number }
@@ -15,7 +14,6 @@ export function writeSave(s: Save) {
   const same = old && old.level === s.level && old.run === s.run && old.seed === s.seed;
   put({ ...s, items: old?.items ?? {}, used: same ? old.used : {}, torch: old?.torch });
 }
-/** carried items in the campaign save; older saves have none */
 export function loadItems(): Bag {
   return Object.fromEntries(Object.entries(loadSave()?.items ?? {}).filter(([, n]) => Number.isInteger(n) && n > 0));
 }

@@ -1,7 +1,6 @@
 import { pointHole } from "./kit";
 import { shell, type RoomDef } from "./room";
 
-// The one place that repeats on purpose: tall pointed arches on slender piers, on and on into haze.
 const hall: RoomDef = {
   id: "pillarhall", name: "Pillar-arch hall", kind: "arches", w: 72, d: 72, scale: 2, depth: 2, light: "dark", ceil: "vault",
   build(k, c) {

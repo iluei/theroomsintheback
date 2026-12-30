@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Shaders, textures, materials and post-processing.
+// @ts-nocheck
 import { DataTexture as Kx, RGBAFormat as Pi, RepeatWrapping as Fu, LinearFilter as vi, LinearMipmapLinearFilter as bs, CanvasTexture as U3, Vector4 as Je, Vector3 as $, BufferGeometry as Wn, BufferAttribute as je, Sphere as Ga, ShaderMaterial as Tn, Vector2 as De, DoubleSide as Oi, BackSide as qn, Mesh as Oe, SphereGeometry as Ia, FrontSide as Fa, Points as Qx, Scene as Zx, OrthographicCamera as Xx, Matrix4 as Be, PlaneGeometry as Yl, WebGLRenderTarget as Cs, HalfFloatType as wo, DepthTexture as Wp, UnsignedIntType as Rs } from "three";
 import { L3, ys } from "./core";
 

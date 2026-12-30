@@ -1,4 +1,3 @@
-// what am i doing
 import * as THREE from "three";
 
 const vertexShader = "varying vec3 p, n, v; void main(){ p = position; vec4 w = modelViewMatrix*vec4(position,1.0); v = -w.xyz; n = normalMatrix * normal; gl_Position = projectionMatrix*w; }";

@@ -1,4 +1,3 @@
-// Seeded hashing, random numbers and noise. Nothing here may use Math.random(): the seed alone decides the world.
 export function hash32(...vals: number[]): number {
   let h = 0x9e3779b9 | 0;
   for (let i = 0; i < vals.length; i++) {

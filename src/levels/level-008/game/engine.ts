@@ -1,4 +1,3 @@
-// Runs Level 8: streams the cave, moves the player, and everything that lives or falls in it.
 import * as THREE from "three";
 import { Cavers } from "./cavers";
 import { Expeditions, populateSociety, PA_IDLE } from "./society";
@@ -274,7 +273,6 @@ export class Engine {
     while (this.results.length) {
       const r = this.results.shift()!, c = this.chunks.get(r.key);
       if (c && (r.lod === c.lod || c.have < 0)) { this.commit(c, r.key, r.lod, r.data); if (r.lod !== c.lod) this.lastPlan.set(1e9, 0, 0); }
-      // a result we no longer want must not leave its chunk marked "on the way", or it is never asked for again
       else if (c && c.pending === r.lod) { c.pending = -1; this.lastPlan.set(1e9, 0, 0); }
       if (performance.now() - t0 > ms) break;
     }

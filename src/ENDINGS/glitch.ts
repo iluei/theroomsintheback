@@ -1,5 +1,3 @@
-// Reality coming apart, by strength k (0..1): warps `target`, lays torn bars over `parent`, raises a drone.
-// No full-screen strobing; `calm` turns the motion down.
 export function makeGlitch(target: HTMLElement, parent: HTMLElement) {
   const layer = document.createElement("div");
   layer.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:45";

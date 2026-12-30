@@ -1,4 +1,3 @@
-// Seeded tunnel graph, districts, room placement, collision and path queries for Level 3.
 import { CELL, CHN, CHM, DX, DZ, ET, DISTRICTS, RNG, clamp, fdiv, hash01, hash32, mod, type RoomKind } from "./core";
 import { RoomPlan, planRoom, type RoomSpec, ROOM_SPAN } from "./rooms";
 

@@ -1,8 +1,4 @@
-// Dullers (wiki "Entity 6", read for this level): tall dark-grey humanoids with no face, frail but strong, noclip through the floor when
-// approached, dislike Almond Water, and hunt by pushing an arm through the wall to grab someone standing on the other side.
-// Has its own model, behaviour and voice. Never lethal here: at worst one carried object is taken, after a clear warning.
 import * as THREE from "three";
-/** the part of a level's audio engine this entity needs */
 export interface Sound { ctx: AudioContext; noise: AudioBuffer; dry: AudioNode; wet: AudioNode; panner(): PannerNode }
 
 export interface DullerCtx {

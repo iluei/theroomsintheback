@@ -13,7 +13,6 @@ import { almondBottleGeometry } from "../../../shared/objects/almond-bottle";
 import { batteryPackGeometry } from "../../../shared/objects/battery-pack";
 import { rationTinGeometry } from "../../../shared/objects/ration-tin";
 import { breathe, type Report, warmUp } from "../../../shared/system/load-step";
-// Level 3 engine: rendering, input, player, chunk streaming, hazards, items, entities, audio feed, teardown.
 import * as THREE from "three";
 import { CELL, CHM, DISTRICTS, EYE, EYE_CROUCH, NEAR, PR, PR_SQ, ROOM_NAMES, SURF as S, clamp, hash32, type HudState, type EngineCallbacks, type EngineOpts, type RoomKind } from "./core";
 import { World } from "./world";

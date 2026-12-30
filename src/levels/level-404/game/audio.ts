@@ -1,4 +1,3 @@
-// Synthesised audio for Level 404: warm air, distant wind, soft drive clicks and grinding, whispers as texture, late footsteps. No music, no stingers.
 type Pos = [number, number, number];
 
 export class Sound {

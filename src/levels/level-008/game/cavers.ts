@@ -1,4 +1,3 @@
-// Jointed people: the Harmouth cavers and the Lost. Each one walks, sits, works, chats or looks about.
 import * as THREE from "three";
 import { Kit } from "../../../shared/objects/cave-props";
 import { PALETTE } from "./light";

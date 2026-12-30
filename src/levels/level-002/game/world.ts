@@ -1,5 +1,3 @@
-// Seeded Level 2 world: tunnel graph, districts, per-cell parameters,
-// service lanes, doors, equipment, fixtures, blackout patches and collision.
 import { CELL, CHN, D, DX, DZ, RNG, fdiv, hash01, hash32, mod, zoneAt } from "./core";
 import type { V2 } from "./core";
 import { FORM, LAMP, TYPES, blockOf, typeAt } from "./styles";

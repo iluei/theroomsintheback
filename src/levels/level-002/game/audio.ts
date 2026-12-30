@@ -1,7 +1,6 @@
 import { SfxPool, limiter, type Rank } from "../../../shared/system/sfx";
 import { clumpThump, clumpWet, mothFlutter } from "../../../shared/entities/clump-moth/creature-voice";
 import { loadBark, houndBark, houndClaws, houndGrowl, houndStep } from "../../../shared/entities/hound/hound-voice";
-// All sound is generated in code. Keep it quiet and sparse.
 type P3 = [number, number, number];
 export class Sound {
   ctx: AudioContext;

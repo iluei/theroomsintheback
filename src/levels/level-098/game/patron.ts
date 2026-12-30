@@ -1,4 +1,3 @@
-// Diner patrons: the game's default human model, wrapped in the pose interface this level drives.
 import * as THREE from "three";
 import { person as human } from "../../level-001/game/people";
 import type { Person } from "../../../shared/people/diner-people";

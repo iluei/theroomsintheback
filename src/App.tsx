@@ -109,7 +109,7 @@ export default function App() {
   }, [stage, run]);
   const [flash, setFlash] = useState(0);
   const jump = (to: LevelId, via?: number) => { setEnding(null); setFrom(via); setStage(to); setRun((r) => r + 1); };
-  const toMenu = () => { setEnding(null); setFree(false); setNotice(null); setLoaded(""); setStage("menu"); setRun((r) => r + 1); };
+  const toMenu = () => { setEnding(null); setFree(false); setRevealed(false); setNotice(null); setLoaded(""); setStage("menu"); setRun((r) => r + 1); };
   const newGame = () => { setCarrying(true); resetCarried(); setFree(false); setSeed(SEED_STR); jump("l0"); };
   const freeplay = () => { setCarrying(false); freeTold.current = false; setSeed(SEED_STR); setFree(true); setRevealed(true); jump("l0"); };
   const resume = () => {

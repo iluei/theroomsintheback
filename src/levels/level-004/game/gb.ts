@@ -1,4 +1,3 @@
-// Small geometry builder. Attributes: position, normal, color, aux(surface id, parameter), uv.
 import * as THREE from "three";
 import type { V3 } from "./core";
 

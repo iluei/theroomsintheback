@@ -1,4 +1,3 @@
-// Level 46 constants, seeded random and shared types.
 export const CH = 64;
 export const TSTEP = 2;
 export const EYE = 1.62;

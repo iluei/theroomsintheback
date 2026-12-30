@@ -1,4 +1,3 @@
-// The Smiler: white eyes and a wide toothy grin in deep darkness, with a soft broken silhouette behind them.
 import * as THREE from "three";
 import { smileTexture } from "../../../shared/entities/smiler";
 

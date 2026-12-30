@@ -1,4 +1,3 @@
-// Lavender ground plants (instanced 3D shapes, streamed one chunk per frame) and pink-violet trees.
 import * as THREE from "three";
 import { RNG, hash32, hash01, vnoise } from "./core";
 import { Geo, M, rgb } from "./props";

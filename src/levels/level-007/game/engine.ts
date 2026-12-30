@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: The game loop: controls, interaction, The Thing, HUD.
+// @ts-nocheck
 import { WebGLRenderer as k_, PerspectiveCamera as zi, Vector3 as $, Quaternion as xi, Vector2 as De } from "three";
 import { takenFrom as __taken } from "../../../shared/player/inventory";
 import { loadCharge, keepCharge } from "../../../shared/player/inventory";
@@ -10,7 +9,6 @@ import { Z3, go, ow } from "./scene";
 import { Bu, Es, K_, Nn, O3, Oa, Pu, ia, si, za } from "./core";
 import { __HAUNT, __WHISPERS, _x } from "./audio";
 
-// lines that play as the player gets close to a way out
 const Gd = {
   nearExit: {
     9: [

@@ -1,6 +1,5 @@
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune } from "../../../shared/system/quality";
-// Level 404 engine: rendering, input, player, streaming, illusions, audio feed, teardown.
 import { trackCamera } from "../../../shared/system/dev-camera";
 import * as THREE from "three";
 import { step as noclip } from "../../../shared/player/noclip";

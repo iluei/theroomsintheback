@@ -1,5 +1,3 @@
-// The cave: a seeded graph of chambers and passages turned into ONE signed field. field(p) > 0 is air, < 0 is rock.
-// Meshing, collision, formations, water, spawns, lighting and the audit all ask this file.
 import { RNG, hash32, hash01, clamp, lerp, smooth, makeNoise, type Noise3 } from "./core";
 
 export type PassKind = "tube" | "canyon" | "crawl" | "rough" | "lane" | "exit" | "loop" | "path";

@@ -1,5 +1,3 @@
-// Outpost files for the MEG Database. Campaign: a file opens once the player has been inside that outpost.
-// Lines starting "In this game:" are not wiki canon. A new outpost needs an entry here and a discover() call in its level.
 import type { Entry } from "../system/catalog";
 
 const last: Record<string, number> = {};

@@ -1,5 +1,4 @@
 import { exitHatch, ironDoor } from "./exits";
-// The Boiler Room: wide low basements with tank boilers alternate with 1.2 m engine-room aisles. No candles, no hotel materials.
 import type { Builder } from "./gfx";
 import { hash01, type V3 } from "./core";
 import { refBoilerRoom } from "./refboiler";

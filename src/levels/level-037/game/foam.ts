@@ -1,4 +1,3 @@
-// Sea foam, as in Level 7: short-lived stamps the water shader breaks up with noise.
 import * as THREE from "three";
 export const FOAM = 32;
 interface Stamp { x: number; z: number; r: number; r1: number; a: number; life: number; age: number }

@@ -1,5 +1,3 @@
-// Level 16 audio: everything is synthesised (no samples, no music). Noise beds are crossfaded at their seams so nothing audibly loops,
-// one-shots go through SfxPool, and every envelope has an attack so nothing clicks.
 import { SfxPool, limiter } from "../../../shared/system/sfx";
 import type { LightGuides } from "../../../shared/entities/light-guides";
 import type { Surface } from "./core";

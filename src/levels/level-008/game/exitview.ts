@@ -1,5 +1,3 @@
-// The way out of Level 8: a real night street (Level 9) rendered through the mouth of the cut tunnel,
-// and a tunnel floor that turns from rock into wet asphalt on the way to it.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { World } from "./world";

@@ -1,4 +1,3 @@
-// Turns a chunk's solids, decorations and terrain into plain typed arrays (no GL objects here, so the audit can run it in node).
 import { CH, VOID_Y } from "./core";
 import { S, topAt, type ChunkData, type Deco, type Solid, type World } from "./world";
 

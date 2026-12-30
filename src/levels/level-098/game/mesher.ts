@@ -1,4 +1,3 @@
-// Geometry builder: boxes, lathes and plates collected per (group, material), with a record of every face and box for the audit.
 import * as THREE from "three";
 import { ATLAS, ATLAS_SIZE, type RGB } from "./core";
 

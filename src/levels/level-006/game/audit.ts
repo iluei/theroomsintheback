@@ -1,5 +1,3 @@
-// Offline audit of the generator and collision (not part of the game bundle).
-// Run:  npx esbuild src/levels/level-006/game/audit.ts --bundle --platform=node --outfile=/tmp/audit.cjs && node /tmp/audit.cjs [seeds]
 import { CH, CN, HW, PR, REG, S, fdiv, hash32, nI, nJ, nk } from "./core";
 import { World } from "./world";
 

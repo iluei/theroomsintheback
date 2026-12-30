@@ -1,5 +1,3 @@
-// Soft bounced light baked into vertices, with occlusion by walls and contact shading. Runs as a generator
-// so streaming can stop after a time budget.
 import type { Kit, Seg } from "./kit";
 
 export class Grid {

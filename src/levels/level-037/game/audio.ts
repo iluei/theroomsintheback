@@ -2,7 +2,6 @@ import { SfxPool, limiter, type Rank } from "../../../shared/system/sfx";
 import stepTile from "./assets/step-tile.mp3?inline";
 import wade1 from "./assets/wade-1.mp3?inline";
 import wade2 from "./assets/wade-2.mp3?inline";
-// Footsteps and wading are recordings; everything else is filtered noise. No music, no beeps.
 export class Sound {
   ctx: AudioContext | null = null;
   private pool: SfxPool | null = null;

@@ -1,4 +1,3 @@
-// Bedrooms and other rooms behind the doors. Each door opens onto its own small world, seeded by where the door stands.
 import { Part, Builder } from "./gfx";
 import { RNG, emptyLayout, type V3 } from "./core";
 import { World, type Unit } from "./world";

@@ -1,7 +1,6 @@
 import { ringHole } from "../kit";
 import { has, recess, shell, type RoomDef } from "../room";
 
-// Huge round portals one behind another, side-lit by tall sunken slots, ending in a black bore.
 const room: RoomDef = {
   id: "ringtunnel", name: "Ring tunnel", kind: "tunnel", w: 14, d: 32, scale: 0, depth: 1, light: "dark", ceil: "curve",
   build(k, c) {

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as PE } from "react";
 import "./touch.css";
 
-// Touch play. The engines only know keyboard, mouse and pointer lock, so this imitates all three.
 let locked: Element | null = null;
 const changed = () => document.dispatchEvent(new Event("pointerlockchange"));
 export function installTouch() {
@@ -13,7 +12,6 @@ export function installTouch() {
   fit(); addEventListener("resize", fit);
   const settle = () => [100, 400, 1000].forEach((ms) => setTimeout(() => dispatchEvent(new Event("resize")), ms));
   settle(); addEventListener("orientationchange", settle); document.addEventListener("fullscreenchange", settle); document.addEventListener("pointerlockchange", settle);
-  // browsers only allow fullscreen from a tap, so every tap asks again until it holds. iPhone Safari has none (see the manifest)
   document.addEventListener("click", () => {
     if (document.fullscreenElement) return;
     document.documentElement.requestFullscreen?.({ navigationUI: "hide" })

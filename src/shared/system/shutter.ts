@@ -1,4 +1,3 @@
-/** Two short filtered noise bursts: a camera shutter opening and closing. */
 let ctx: AudioContext | null = null;
 export function shutterSound() {
   ctx ??= new AudioContext();

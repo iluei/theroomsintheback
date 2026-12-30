@@ -1,4 +1,3 @@
-// Archive text for Level 16 (paraphrased from the wiki pages; see CREDIT for sources and licence).
 export const CREDIT =
   "Level 16 “Altered Topography” by DrBobtail, CC BY-SA 3.0 — https://backrooms-wiki.wikidot.com/level-16 · " +
   "Adapted for this game; this adaptation is shared under the same licence. " +

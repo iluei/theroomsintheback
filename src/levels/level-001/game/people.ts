@@ -1,7 +1,5 @@
 import { talkReady } from "../../../shared/people/talk";
 import { crowded, dodge } from "../../../shared/people/dodge";
-// Residents and background sound for Base Alpha. People keep to their own business;
-// they only look at you for a moment when you speak to them.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { C, hash01 } from "./core";

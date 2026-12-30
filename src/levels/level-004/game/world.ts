@@ -1,7 +1,3 @@
-// Seeded office layout. The world is a grid of 24 m blocks (= streaming chunks). Each block is partitioned by a BSP on even
-// 0.6 m grid lines into rooms; every room owns its own four wall faces (12 cm walls are the gap between faces), so no wall face is ever shared.
-// Connectivity is guaranteed by construction: every north/south block border has a door, row 0 is a highway, and inside a block the
-// adjacency graph of rooms is joined by a random spanning tree.
 import { BM, BN, C, DOOR_H, DOOR_W, HW, RNG, fdiv, hash01, hash32, type RoomKind, type V3 } from "./core";
 import type { Built } from "./mesher";
 

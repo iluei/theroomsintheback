@@ -1,9 +1,4 @@
-// Entity 2 "The Windows" (model, textures, behaviour, voice).
-// Immobile. A window that is not blacked out shows a blurred landscape that feels familiar. Whispers. Within 1-2 m an arm pulls you in.
-// Variants: 0 Newborn (vacant, compels you), 1 Occupied (dark silhouette that slowly fades), 2 Dying (unstable within 5-8 m).
-// Counter: leave the area while affirming that you are here and accept it.
 import * as THREE from "three";
-/** the part of a level's audio engine this entity needs */
 export interface Sound { ctx: AudioContext; noise: AudioBuffer; dry: AudioNode; wet: AudioNode; panner(): PannerNode }
 export interface TrapSlot { id: string; x: number; z: number; y: number; nx: number; nz: number; tx: number; tz: number; w: number; h: number; variant: 0 | 1 | 2; seed: number }
 

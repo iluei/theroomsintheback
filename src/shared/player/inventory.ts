@@ -1,4 +1,3 @@
-// What the player carries. Campaign: one bag for every level, kept in the save. Freeplay: an empty bag per level, never saved. No level hands out starting items.
 import { loadItems, loadTorch, loadUsed, storeItems, storeTorch, storeUsed, type Bag } from "../saving/save";
 
 export const ITEM_NAMES: Record<string, string> = { almond: "Almond Water", food: "Royal Ration", flash: "Flash Device", battery: "Battery Pack", bandage: "Bandages", lockpick: "Lockpick", bottle: "Empty Bottle" };

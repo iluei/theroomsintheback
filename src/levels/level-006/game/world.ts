@@ -1,5 +1,3 @@
-// Seeded tunnel graph for Level 6, tunnel centre lines ("polys"), collision, routing and features.
-// Nothing here is ever drawn: the level is geometry for collision and path queries only.
 import { CH, CN, HW, REG, S, clamp, fdiv, hash01, hash32, mod, nI, nJ, nk, type Feature } from "./core";
 
 export interface Poly {

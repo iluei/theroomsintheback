@@ -4,8 +4,6 @@ import { dodge } from "../../../shared/people/dodge";
 import crowdUrl from "../../../shared/ambience/crowd-talk.mp3";
 import { sign } from "../../../shared/objects/signs";
 import { outskirts } from "../../../shared/outposts/outskirts";
-// M.E.G. Base Omega: the people in it, its PA, the lookouts and the rare break-in.
-// It is an office settlement, so movement goes door to door through the rooms, with a short A* inside each one.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { BM } from "./core";

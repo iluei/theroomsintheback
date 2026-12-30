@@ -1,4 +1,3 @@
-// Level 404 constants, seeded random and shared types.
 export const CH = 32;
 export const EYE = 1.62;
 export const PR = 0.27;
@@ -20,7 +19,6 @@ export function hash32(...vals: number[]): number {
   return h >>> 0;
 }
 export const hash01 = (...v: number[]) => hash32(...v) / 4294967296;
-// hash01 for exactly three values, unrolled: noise is hot and must not allocate
 const mix1 = (h: number, v: number, i: number) => {
   h ^= Math.imul((v | 0) + 0x7f4a7c15 + i * 0x165667b1, 0x85ebca6b);
   h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);

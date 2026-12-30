@@ -1,5 +1,3 @@
-// Entities. Hounds hide, bark and herd; Clumps are large and quick and cannot fit slots; Smilers drift closer when unseen and are
-// repelled by flashing light; Deathmoth swarms go for light. All keep out of Sanctums. No gore: the screen simply goes out.
 import * as THREE from "three";
 import { smileTexture } from "../../../shared/entities/smiler";
 import { HOUND_BITE, HOUND_BITE_HOLD, makeHound, makeClump, makeMoth, lamp } from "../../../shared/entities/creature-models";

@@ -12,7 +12,7 @@ export default function Level7({ seedText, run: entry, onTravel, menu, onLoaded 
   const host = useRef<HTMLDivElement>(null), eng = useRef<any>(null);
   const [hud, setHud] = useState<HudState | null>(null), [locked, setLocked] = useState(false), [ready, setReady] = useState(false), [pct, setPct] = useState(0);
   const [why, setWhy] = useState(""), [again, setAgain] = useState(0);
-  useEffect(() => { if (ready) onLoaded(); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) onLoaded(); }, [ready]);
   useEffect(() => {
     let cancelled = false, e: any = null;
     setReady(false); setPct(0); setLocked(false); setWhy("");
@@ -26,7 +26,7 @@ export default function Level7({ seedText, run: entry, onTravel, menu, onLoaded 
       void e.load(setPct).then(() => { if (!cancelled) setReady(true); });
     }, 60);
     return () => { cancelled = true; clearTimeout(timer); e?.dispose(); eng.current = null; };
-  }, [entry, seedText, again]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [entry, seedText, again]);
   return (
     <>
       <div ref={host} className="absolute inset-0 bg-black" />

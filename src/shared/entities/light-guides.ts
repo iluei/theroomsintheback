@@ -1,7 +1,3 @@
-// Light Guides (Entity 35): orbs of pure light, 5-15 cm, docile. They dance, change colour, pass through walls, appear and vanish,
-// lead people to supplies and away from danger, and work together when several meet. Has its own needs only three and (optionally) WebAudio.
-// Wiki: https://backrooms-wiki.wikidot.com/entity-35  (DrBobtail, CC BY-SA 3.0)
-// Rules kept here: they never block the player, never attack, never collide with anything.
 import * as THREE from "three";
 import type { SfxPool } from "../system/sfx";
 

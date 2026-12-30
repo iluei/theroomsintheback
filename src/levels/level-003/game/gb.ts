@@ -1,4 +1,3 @@
-// Geometry builder: merged quads with per-vertex surface info, plus lathes, sweeps, extrusions and height grids.
 import * as THREE from "three";
 import type { V3 } from "./core";
 

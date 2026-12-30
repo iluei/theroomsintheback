@@ -9,7 +9,6 @@ import { applyZoom } from "../../../shared/player/zoom";
 import { ExitSense } from "../../../shared/system/exit-sense";
 import info from "../info";
 import { breathe, type Report } from "../../../shared/system/load-step";
-// Level 588 "Obsession": engine. Renderer, input, player physics, swimming, supplies, streaming and disposal.
 import * as THREE from "three";
 import { EYE, PLAYER_H, PR, SEA_Y, clamp, lerp, smooth, sunDir } from "./core";
 import { Plants, buildPlantProtos, buildTree } from "./flora";

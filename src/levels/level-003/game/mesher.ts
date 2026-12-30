@@ -1,4 +1,3 @@
-// Tunnel cell builder (hubs, arms, arches, bars, gates, hardware, landmarks, pockets) and the time-sliced chunk job.
 import * as THREE from "three";
 import { CELL, CHN, CHM, DX, DZ, ET, DISTRICTS, SURF as S, RNG, hash01, hash32, type V3 } from "./core";
 import { GB } from "./gb";

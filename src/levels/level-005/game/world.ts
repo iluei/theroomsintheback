@@ -1,4 +1,3 @@
-// Endless seeded node graph. Units = hubs (one per node) and arms (one per edge). Every node connects to the origin, so every exit is reachable.
 import { Builder, Part } from "./gfx";
 import { DX, DZ, P, emptyLayout, hash32, hash01, type Layout, type V3 } from "./core";
 import { armParts, ARM_NAMES, WIDE, NARROW, type ArmKind, type ArmSpec, type PartFn } from "./hotel";

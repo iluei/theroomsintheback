@@ -5,7 +5,8 @@
 .files>p{margin:6px 0 20px;font-size:13px;color:#999}
 .folder{display:block;width:min(440px,100%);margin:10px auto;padding:14px 16px;text-align:left;font-size:15px;font-weight:700;background:#c9ad77;color:#1c160c;border-left:10px solid #8d7040;cursor:pointer}
 .folder:disabled{background:#2a2a2a;color:#888;border-color:#444;cursor:default}
-.back{margin-top:20px;border:1px solid #666;padding:6px 20px;font-size:13px;cursor:pointer}
+.files-x{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;width:40px;height:40px;border:1px solid #888;background:#0c0c0c;font-size:18px;color:#e5e5e5;cursor:pointer}
+.files-x:hover,.files-x:focus-visible{background:#e5e5e5;color:#111}
 .shade{position:fixed;inset:0;z-index:20;overflow-y:auto;background:rgba(0,0,0,.8);padding:30px 12px;text-align:left}
 .paper{position:relative;max-width:620px;margin:0 auto;padding:44px clamp(20px,6vw,56px);background:#ece7d8;color:#161412;font-size:16px;line-height:1.65;user-select:text;box-shadow:0 12px 40px #000;animation:drop .25s ease-out}
 .paper p{margin-top:10px}
@@ -14,7 +15,7 @@
 .warn{border:3px solid #161412;padding:8px;text-align:center;font-weight:700;font-size:14px}
 .ink{background:#161412;color:transparent;user-select:none}
 .stamp{display:inline-block;margin-top:14px;padding:2px 12px;border:4px double #9c1f17;color:#9c1f17;font-weight:700;font-size:20px;transform:rotate(-4deg)}
-.close{position:absolute;top:10px;right:14px;font-size:13px;font-weight:700;cursor:pointer}
+.close{position:sticky;top:8px;z-index:2;float:right;width:36px;height:36px;margin:-34px -14px 0 8px;border:1px solid #161412;background:#ece7d8;font-size:16px;font-weight:700;cursor:pointer}
 .end{text-align:center;margin-top:30px!important}
 @keyframes drop{from{opacity:0;transform:translateY(-24px) rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){.paper{animation:none}}

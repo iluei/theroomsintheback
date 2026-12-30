@@ -1,5 +1,4 @@
 import { placeWindows } from "./windows";
-// Turns a room or passage into meshes, a little at a time.
 import * as THREE from "three";
 import { CELL, RNG, hash32, type V3 } from "./core";
 import { Kit } from "./kit";

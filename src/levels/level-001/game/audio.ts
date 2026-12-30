@@ -1,7 +1,6 @@
 import { chipTalk, CHIP_SECS } from "../../../shared/people/chipmunk-voice";
 import { SfxPool, limiter, type Rank } from "../../../shared/system/sfx";
 import { loadBark, houndBark, houndClaws, houndGrowl, houndStep } from "../../../shared/entities/hound/hound-voice";
-// All sound is generated in code. Keep it quiet and sparse.
 
 import sirenUrl from "../../../shared/ambience/siren.mp3";
 import shotUrl from "../../../shared/ambience/pistol-shot.mp3";

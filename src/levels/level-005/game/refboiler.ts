@@ -1,5 +1,4 @@
 // @ts-nocheck
-// Boiler room ported from the reference build: same layout and machines, drawn through this project's Builder.
 import { hash01, hash32 } from "./core";
 const T = 27, BH = 5.2, PROUD = 0.016, O = 13.5, BULB = [1, 0.8, 0.56], FURN = [1, 0.45, 0.15];
 const M = {}; "BRICK CONCRETE PAINT_GREEN STEEL LAGGING RUSTPIPE COPPER FIRE HAZARD LAMP CABLE FAB_RED WET HOTPIPE GRATE BRASS SIGN".split(" ").forEach((k) => (M[k] = k));

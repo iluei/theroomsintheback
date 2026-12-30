@@ -1,6 +1,5 @@
 import { torchClick } from "../../../shared/player/torch-click";
 import { tune, isLow } from "../../../shared/system/quality";
-// Level 98 engine: the looping street, the diner, the metal door, copies of you, familiar people, residents, exits.
 import { trackCamera } from "../../../shared/system/dev-camera";
 import { talkReady } from "../../../shared/people/talk";
 import * as THREE from "three";

@@ -1,6 +1,3 @@
-// M.E.G. Base "Desert Rose": nomad-dressed staff and guards, the spring and its pumps, supplies, the roofed research room,
-// the PA, the expedition team, and the bucket line that keeps Sand Spirits out during storms.
-// Everything is laid out in the temple's local frame, so it follows the temple's rotation and mirroring.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import logoUrl from "../../../ui/meg-logo.png";

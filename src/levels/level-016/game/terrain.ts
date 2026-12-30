@@ -1,5 +1,3 @@
-// Chunk streaming: near terrain (64 m chunks, 2 m cells), instanced vegetation with LODs, and far ground tiles with canopy impostors.
-// All work is generator-based and run inside a per-frame time budget.
 import * as THREE from "three";
 import { CELL, CH, NV, smooth } from "./core";
 import { World, type Circle, type Obj } from "./world";

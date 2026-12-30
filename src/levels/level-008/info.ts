@@ -1,4 +1,3 @@
-// Level 8 info for the menus, database and exit list.
 import type { LevelInfo } from "../types";
 import type { Ring } from "../../shared/system/exit-sense";
 import { CREDIT, SECTIONS } from "./archive";

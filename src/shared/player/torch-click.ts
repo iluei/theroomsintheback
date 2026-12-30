@@ -1,4 +1,3 @@
-// The flashlight switch, the same in every level: a thumb button that snaps down and springs back.
 let ctx: AudioContext | null = null;
 
 function snap(c: AudioContext, at: number, freq: number, q: number, gain: number, len: number) {

@@ -1,5 +1,4 @@
 import logoUrl from "../../../ui/meg-logo.png";
-// Materials, canvas textures, baked props, water, glow colonies and atmosphere particles.
 import * as THREE from "three";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { RNG, hash32, clamp } from "./core";

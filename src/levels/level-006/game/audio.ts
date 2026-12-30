@@ -1,7 +1,5 @@
 import { SCUTTLES } from "./scuttle-clips";
 import { WHISPERS } from "./whisper-clips";
-// Synthesised Web Audio for Level 6: filtered noise with a short tunnel tail, no music.
-// Every sound carries the envelope it was rendered with, so the white arcs can pulse with exactly what is heard.
 export interface SB { buf: AudioBuffer; env: (t: number) => number; dur: number }
 export interface Voice { g: GainNode; p: StereoPannerNode; f: BiquadFilterNode; cur: AudioBufferSourceNode | null; loop: AudioBufferSourceNode | null }
 

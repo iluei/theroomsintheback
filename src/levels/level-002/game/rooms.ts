@@ -1,4 +1,3 @@
-// Rooms behind unlocked doors. Each room lives in its own local space (0..64) and is swapped in by the engine.
 import * as THREE from "three";
 import { RNG, SURF } from "./core";
 import type { V3 } from "./core";

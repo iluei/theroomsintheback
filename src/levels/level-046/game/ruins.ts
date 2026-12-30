@@ -1,4 +1,3 @@
-// Ruin plans for Level 46: rammed-earth walls as exact column data (shared by the mesher and by collision), rooms, props, pickups.
 import { RNG, clamp, hash32, vnoise, type RuinKind, type Site } from "./core";
 
 export const SPRING: [number, number] = [30, 1];

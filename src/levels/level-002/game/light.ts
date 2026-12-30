@@ -1,5 +1,3 @@
-// Incremental lightmap baker. Light stops at walls (ray-march over a rasterised occupancy grid).
-// Channels: R = warm tubes/bulbs, G = cool tubes, B = emergency (unused), A = 255.
 import { CHM, CHN } from "./core";
 import { World } from "./world";
 import type { LightSrc } from "./rooms";

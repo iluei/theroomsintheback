@@ -1,4 +1,3 @@
-// Canvas textures, materials, sky with moon, environment reflections, light-reactive particles. No image files.
 import * as THREE from "three";
 import { ATLAS, ATLAS_SIZE, hash01 } from "./core";
 import type { Mat } from "./mesher";

@@ -1,4 +1,3 @@
-// Seeded world: dunes, biomes, sites (ruins, oases, mirrors, low-gravity fields), collision and shelter queries.
 import { CH, RNG, clamp, fbm, fdiv, hash01, hash32, lerp, smooth, vnoise, type RuinKind, type Site } from "./core";
 import { moundsFor, planRuin, wallBlocks, wallRect, type Rect, type RuinPlan } from "./ruins";
 

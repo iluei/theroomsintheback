@@ -1,4 +1,3 @@
-/** The one loading screen for every level. */
 export function LoadingScreen({ pct }: { pct: number }) {
   return (
     <div className="loading absolute inset-0 z-20 flex items-center justify-center bg-black text-sm tracking-[0.3em] text-neutral-500">

@@ -1,4 +1,3 @@
-// Deathmoths (drawn to the torch), the distant Beast of Level 5, and the outpost people.
 import * as THREE from "three";
 import { beastTexture, makeBeast } from "../../../shared/entities/beast";
 import { lamp, makeMoth } from "../../../shared/entities/creature-models";

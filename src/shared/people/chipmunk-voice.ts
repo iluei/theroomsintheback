@@ -1,5 +1,3 @@
-// Squeaky gibberish speech for people in the bases: one quick pitched syllable after another, synthesised, no recordings.
-// Each speaker keeps their own pitch; a spoken line sets the length, the vowels, the pauses and the lift of a question.
 const VOWELS: Record<string, [number, number]> = { a: [1050, 1700], e: [700, 2500], i: [450, 3100], o: [750, 1250], u: [480, 1100] };
 const KEYS = Object.keys(VOWELS), STEP = 0.075, MAX = 26;
 const pitches = new WeakMap<object, number>();

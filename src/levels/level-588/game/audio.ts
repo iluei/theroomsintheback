@@ -1,6 +1,4 @@
 import { SfxPool, limiter } from "../../../shared/system/sfx";
-// Synthesised audio for Level 588. The level is completely silent: nothing here ever plays on its own.
-// Every sound is triggered by something the player does (steps, splashes, picking up, using, setting down).
 export class Sound {
   ctx: AudioContext;
   private bus: GainNode;

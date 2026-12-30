@@ -1,4 +1,3 @@
-// Chunk meshing (surface nets) and the formations grown on it. Pure data: runs in the worker and in Node.
 import { RNG, hash32, clamp, smooth } from "./core";
 import { ambientOcclusion, PALETTE, type Shader } from "./light";
 import type { Collider, Edge, Node, World } from "./world";
@@ -464,7 +463,6 @@ export function meshChunk(w: World, shade: Shader, cx: number, cy: number, cz: n
     const f = flat[blk(i - 1) + B * (blk(j - 1) + B * blk(k - 1))];
     F[i + M * (j + M * k)] = f === 1 ? 4 : f === 2 ? -4 : w.field(x0 + (i - 1) * cell, y0 + (j - 1) * cell, z0 + (k - 1) * cell);
   }
-  // columns must be read in x,z order for the field's memo to help, but values are identical either way
   const buf = new Buf();
   const vid = new Int32Array((n + 1) ** 3).fill(-1), V = n + 1;
   const cellVertex = (i: number, j: number, k: number) => {

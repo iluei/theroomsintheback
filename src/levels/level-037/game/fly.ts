@@ -1,4 +1,3 @@
-// Stand-in free flight for dev mode.
 export class NoClip {
   on = false;
   step(p: { px: number; py: number; pz: number; yaw: number; pitch: number }, keys: Set<string>, dt: number) {

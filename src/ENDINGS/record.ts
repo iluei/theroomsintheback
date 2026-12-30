@@ -1,4 +1,3 @@
-// A campaign ending finishes the run. The dead save stays, so CONTINUE is still there to fail once.
 import { loadSave } from "../shared/saving/save";
 const KEY = "backrooms-save";
 export function endRun(id: string) {

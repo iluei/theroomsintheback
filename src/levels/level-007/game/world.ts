@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: World generation: the trench, islands, mountain, pipes, props, items and exits.
+// @ts-nocheck
 import { Matrix4 as Be, Vector3 as $, Quaternion as xi } from "three";
 import { $_, Il, J_, Jx, Ms, Na, Nn, Ru, an, dn, lo, lr, si, tx } from "./core";
 import { $e } from "./gb";

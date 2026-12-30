@@ -1,4 +1,3 @@
-// Clump and deathmoth sounds, shared by every level that has them. Each returns when its last source stops.
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 function hit(ctx: AudioContext, dest: AudioNode, noise: AudioBuffer, t: number, dur: number, type: BiquadFilterType, freq: number, q: number, peak: number, attack: number) {

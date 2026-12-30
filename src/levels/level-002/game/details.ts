@@ -1,4 +1,3 @@
-// Detail builders: equipment bays, doors (frame, reveal, vestibule, leaf), clutter props, crawlspace wires.
 import * as THREE from "three";
 import { D, RNG, SURF, hash01, hash32 } from "./core";
 import type { V3 } from "./core";

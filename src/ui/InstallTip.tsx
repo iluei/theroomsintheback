@@ -2,7 +2,6 @@ import { useState } from "react";
 
 const SEEN = "backrooms-install-tip";
 
-/** the steps for this phone and browser. Brave looks like Chrome (or Safari) in its user agent, but sets navigator.brave */
 function guide() {
   const ua = navigator.userAgent, apple = /iPhone|iPad|iPod|Macintosh/.test(ua);
   const name = "brave" in navigator ? "Brave" : /CriOS/.test(ua) ? "Chrome" : /FxiOS|Firefox/.test(ua) ? "Firefox" : /EdgiOS|EdgA/.test(ua) ? "Edge"

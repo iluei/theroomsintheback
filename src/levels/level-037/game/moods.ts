@@ -1,5 +1,4 @@
 import type { Mood } from "./kit";
-/** the six lighting families */
 export const sky = (): Mood => ({ amb: [0.46, 0.49, 0.46], fog: [0.33, 0.43, 0.4], dens: 0.011, caustic: 1, sun: [1, 0.84, 0.6] });
 export const green = (): Mood => ({ amb: [0.23, 0.34, 0.28], fog: [0.1, 0.2, 0.16], dens: 0.016, caustic: 1, sun: [1, 0.84, 0.6] });
 export const shafty = (): Mood => ({ amb: [0.24, 0.29, 0.27], fog: [0.13, 0.2, 0.18], dens: 0.012, caustic: 1, sun: [1, 0.84, 0.6] });

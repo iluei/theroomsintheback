@@ -2,7 +2,6 @@ import { arc, type P2 } from "../core";
 import { archHole } from "../kit";
 import { niche, roundShell, skylight, type RoomDef } from "../room";
 
-// A round pool under a dome. Light does not come from the room but from the ring of arches around it.
 const room: RoomDef = {
   id: "rotunda", name: "Domed rotunda", kind: "dome", w: 30, d: 30, scale: 1, depth: 3, light: "sky", ceil: "dome",
   build(k, c) {

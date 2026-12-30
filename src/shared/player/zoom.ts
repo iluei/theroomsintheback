@@ -1,4 +1,3 @@
-/** A slight scroll-wheel zoom, shared by every level. */
 const MAX = 1.6;
 let target = 1;
 export const resetZoom = () => { target = 1; };

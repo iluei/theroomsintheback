@@ -1,4 +1,3 @@
-// One tile material for every surface. Grout lines are drawn here, anti-aliased with fwidth and flattened far away.
 import * as THREE from "three";
 import type { Shaft, Mood } from "./kit";
 import { spotUniforms } from "./spots";

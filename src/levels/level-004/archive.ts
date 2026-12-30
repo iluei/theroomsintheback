@@ -1,4 +1,3 @@
-// Archive entry and wiki credit for Level 4.
 export const CREDIT = "Level 4 \u201CAbandoned Office\u201D by u/M654zy; Entity 2 \u201CThe Windows\u201D rewritten by DrAkimoto; Entity 6 \u201CDullers\u201D rewritten by Stretchsterz. The Backrooms Wiki (backrooms-wiki.wikidot.com/level-4), CC BY-SA 3.0.";
 export const LEVEL4: Record<string, string> = {
     Information: "An empty office building, almost completely without furniture. Some rooms have windows; most are blacked out, and any window that has not been is a trap. The level where Almond Water is found most often (water coolers, vending machines, fountains). Mostly free of entities: only Hounds and Dullers have been observed. Many wanderers live here, but this version of the level is quiet.",

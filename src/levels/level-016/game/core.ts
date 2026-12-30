@@ -1,4 +1,3 @@
-// Core helpers for Level 16 "Altered Topography": hashing, RNG, noise, constants.
 export function hash32(...vals: number[]): number {
   let h = 0x9e3779b9 | 0;
   for (let i = 0; i < vals.length; i++) {

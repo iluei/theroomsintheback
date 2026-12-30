@@ -1,4 +1,3 @@
-// Level 5 info for the menus, database and exit list.
 import type { LevelInfo } from "../types";
 import { CREDIT, LEVEL5 } from "./archive";
 

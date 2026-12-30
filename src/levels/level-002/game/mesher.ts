@@ -1,4 +1,3 @@
-// Geometry builder: primitives, tunnel shell, service lanes (pipes / trays / conduit), fixtures.
 import * as THREE from "three";
 import { CELL, CHN, DX, DZ, SURF, clamp, hash01, hash32 } from "./core";
 import type { V2, V3 } from "./core";

@@ -1,5 +1,4 @@
 import { RNG } from "./core";
-// Materials, sky, post-processing and particles for Level 46.
 import * as THREE from "three";
 
 export interface Shared {

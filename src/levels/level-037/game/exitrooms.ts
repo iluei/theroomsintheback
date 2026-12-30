@@ -1,4 +1,3 @@
-// The exits, and the plain crossing used if no room may go somewhere.
 import { rect } from "./core";
 import { archHole } from "./kit";
 import { landings, shell, doorOps, type RoomDef } from "./room";

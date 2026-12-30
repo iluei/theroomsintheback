@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Scene setup, chunk streaming and drawing.
+// @ts-nocheck
 import { Scene as Zx, Group as ho, Mesh as Oe, BoxGeometry as ra, MeshBasicMaterial as Vp, ShaderMaterial as Tn, Vector2 as De, Matrix4 as Be, Quaternion as xi, Vector3 as $, InstancedMesh as C3, Texture as zn } from "three";
 import { cultist as __cultist } from "../../../shared/people/cultist";
 import { FA, Fd, HA, QA, WA, ZA, gx, iw, qA, rw, tw, vx } from "./visuals";

@@ -1,4 +1,3 @@
-// Builds one block (= chunk): shells, door/window liners, stairs, elevator cars, ceiling and lamps, colliders, then furnishing.
 import { BM, C, CEIL, DOOR_H, DOOR_W, HW, PIT, RNG, S, hash01, hash32, type Box, type V3 } from "./core";
 import { F_ALL, F_NX, F_NY, F_NZ, F_PX, F_PY, F_PZ, GB } from "./gb";
 import { World, stairGeom, STEPS, RUN, RISE, type Door, type Opening, type Plan, type Room } from "./world";

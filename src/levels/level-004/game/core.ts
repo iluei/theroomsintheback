@@ -1,4 +1,3 @@
-// Level 4 constants, seeded random and shared types.
 export const C = 0.6;
 export const BN = 40;
 export const BM = BN * C;

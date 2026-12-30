@@ -1,4 +1,3 @@
-// Struct kit: thick walls pierced by holes, roofs with skylights, tiled pools, curtains, furniture and supplies spots.
 import * as THREE from "three";
 import { FLOOR_Y, POOL_DEPTH, POOL_WATER_Y, RIM_Y, RNG, hash32 } from "./core";
 import { Geo, M, PAL, WHITE, bed, bench, cradle, carpetRect, carpetRound, chest, column, deckChair, pouf, shelf, table } from "./props";

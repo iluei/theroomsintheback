@@ -1,4 +1,3 @@
-// Archive entry for Level 588. Anything marked [game] is an invention of this build, not canon.
 import type { SdArchive } from "../types";
 export interface ArchiveEntry extends SdArchive { id: string; title: string; danger: string[]; sections: [string, string[]][] }
 

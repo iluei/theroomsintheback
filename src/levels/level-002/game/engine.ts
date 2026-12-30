@@ -11,7 +11,6 @@ import { ExitSense } from "../../../shared/system/exit-sense";
 import info from "../info";
 import { breathe, type Report, warmUp } from "../../../shared/system/load-step";
 import { Creatures } from "./creatures";
-// Engine for Level 2 "Abandoned Utility Halls": streaming, player, doors/rooms, survival, entity director, dev tools.
 import * as THREE from "three";
 import { buildItemGeo } from "../../level-588/game/props";
 import { CELL, CHM, CHN, DIST_NAMES, DX, DZ, EYE, EYE_CROUCH, NEAR, PR, clamp, hash01, smooth } from "./core";

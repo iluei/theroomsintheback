@@ -1,4 +1,3 @@
-// A blister card of four AA cells lying flat on its back. Life size, vertex colours only, origin at the base.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 

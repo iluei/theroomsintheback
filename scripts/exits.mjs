@@ -1,4 +1,3 @@
-// npm run exits : what every exit leads to, and what is still missing.
 import { readFileSync, readdirSync } from "node:fs";
 const dir = new URL("../src/levels/", import.meta.url);
 const folders = readdirSync(dir).filter((f) => /^level-\d+$/.test(f)).sort();

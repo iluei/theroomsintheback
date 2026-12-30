@@ -1,4 +1,3 @@
-// Finds every levels/level-*/info.ts by itself. Adding a level needs no edit here.
 import type { LevelId, LevelInfo } from "./types";
 
 const found = import.meta.glob<LevelInfo>("./level-*/info.ts", { eager: true, import: "default" });

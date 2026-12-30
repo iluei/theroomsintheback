@@ -3,8 +3,8 @@ import { LEVELS, levelInfo } from "../levels/registry";
 import type { LevelId } from "../levels/types";
 import "./menu.css";
 import { DetailButton } from "./LowDetail";
+import { isMobile } from "./Guard";
 
-/** what App supplies to every level's menu */
 export interface MenuActions {
   onDocs: () => void;
   onAlbums: () => void;
@@ -25,8 +25,8 @@ export function LevelSelect({ current, onPick, onClose }: { current: LevelId; on
   return (
     <div className="lm-shade" onClick={(e) => { e.stopPropagation(); onClose(); }}>
       <div className="lm-panel" role="dialog" aria-label="Level select" onClick={(e) => e.stopPropagation()}>
-        <div className="lm-panel-head"><span>LEVEL SELECT</span><button className="lm-btn" onClick={onClose}>CLOSE</button></div>
-        <input className="lm-search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search number or name" aria-label="Search levels" />
+        <div className="lm-panel-head"><span>LEVEL SELECT</span><button className="lm-btn lm-x" aria-label="Close" onClick={onClose}>✕</button></div>
+        <input className="lm-search" autoFocus={!isMobile()} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search number or name" aria-label="Search levels" />
         <div className="lm-list">
           {list.map((l) => (
             <button key={l.id} className="lm-row" disabled={l.id === current} onClick={() => onPick(l.id)}>

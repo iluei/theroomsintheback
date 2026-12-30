@@ -1,4 +1,3 @@
-// Procedural materials (one shader, surfaces chosen by id), baked-light sampling, sign atlas.
 import * as THREE from "three";
 import { SIGN } from "./core";
 

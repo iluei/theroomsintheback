@@ -1,7 +1,6 @@
 import { makeHound, lamp } from "../../../shared/entities/creature-models";
 import * as THREE from "three";
 
-/** Smooth lofted tube along a Catmull-Rom path with an elliptical, varying cross-section. */
 export function loft(points: [number, number, number][], radius: (t: number) => number, ring = 10, steps = 18, flat = 1): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, "centripetal");
   const pos: number[] = [], nor: number[] = [], idx: number[] = [];

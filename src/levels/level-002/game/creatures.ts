@@ -1,4 +1,3 @@
-// Hound, Clump, Deathmoths and burst steam pipes with their shut-off valves.
 import * as THREE from "three";
 import { CELL, hash01 } from "./core";
 import type { World } from "./world";

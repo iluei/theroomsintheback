@@ -1,4 +1,3 @@
-// The way into Level 404: no input at all for five minutes of play. Time with the pointer free (paused, menus) does not count.
 import { makeGlitch } from "../../ENDINGS/glitch";
 const WARN = 240, ENTER = 300;
 export function watchCatatonia(target: () => HTMLElement | null, enter: () => void) {

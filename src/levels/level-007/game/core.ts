@@ -1,5 +1,4 @@
-// @ts-nocheck (came from the old trench build, hence the short untyped names)
-// Level 7: Constants, hashing, RNG, the water height function, zones and room mapping.
+// @ts-nocheck
 
 export const Nn = (r, t, n) => Math.min(n, Math.max(t, r)),
   si = (r, t, n) => {

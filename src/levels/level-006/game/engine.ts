@@ -1,5 +1,4 @@
 import { torchClick } from "../../../shared/player/torch-click";
-// Level 6 engine: input, player, touch, hearing (arcs + audio from one source of truth), events, exits, dev tools.
 import * as THREE from "three";
 import { tune } from "../../../shared/system/quality";
 import { trackCamera } from "../../../shared/system/dev-camera";
@@ -143,7 +142,6 @@ export class Engine {
   lock() {
     this.ensureSound();
     try { void (this.overlay.requestPointerLock() as unknown as Promise<void> | undefined)?.catch(() => { }); } catch { }
-    // some embedded previews refuse pointer lock: play anyway, dragging to look
     setTimeout(() => {
       if (this.disposed || document.pointerLockElement === this.overlay) return;
       this.drag = true; this.paused = false; this.keys.clear(); window.focus(); this.cb.onLock(true);

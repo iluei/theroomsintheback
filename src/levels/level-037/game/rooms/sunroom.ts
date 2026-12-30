@@ -1,5 +1,3 @@
-// The well known poolrooms picture: a wide rectangular window over a tiled ledge, a ladder, a low corner
-// sofa, a spiral stair on the right, seen from a raised deck with its own ladder.
 import { arc, rect, type P2 } from "../core";
 import type { V3 } from "../kit";
 import { doorPos, shell, type RoomDef } from "../room";

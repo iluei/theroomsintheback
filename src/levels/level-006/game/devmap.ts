@@ -1,4 +1,3 @@
-// Dev mode: a top-down map of the walls, the player, every sound source with the path its sound walks, the exits and the Quietest Room.
 import { CH, fdiv, HW } from "./core";
 import type { Engine } from "./engine";
 

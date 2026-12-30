@@ -1,5 +1,3 @@
-// Procedural geometry for plants, trees, rocks and logs. All vertex data: position, normal, uv and aV = (tint rgb, kind).
-// kind: 0 bark, 1 broad leaf, 2 fern frond, 3 compound leaf spray, 4 vine, 5 rock
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RNG, hash01 } from "./core";

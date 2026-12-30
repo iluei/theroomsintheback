@@ -1,6 +1,3 @@
-// Keeps one-shot sounds from swamping the audio thread. When it cannot render in time, everything goes silent until it catches up.
-// Priority: "always" (the player and entities) is never refused. "near" sounds rank by distance, closest first.
-// "ambient" (whispers, drips, other atmosphere) ranks below all of them.
 export type Rank = "always" | "near" | "ambient";
 const MAX = 24, CEILING = 48;
 
@@ -12,7 +9,6 @@ export class SfxPool {
   private ear = [0, 0];
   constructor(private ctx: AudioContext) {}
   listen(x: number, z: number) { this.ear = [x, z]; }
-  /** May this sound play? Returns null if not, and then it must not be connected to anything. */
   admit(pos: readonly number[] | null | undefined, secs: number, rank: Rank): Handle | null {
     if (this.ctx.state !== "running") return null;
     const d = pos ? Math.hypot(pos[0] - this.ear[0], pos[2] - this.ear[1]) : 0;
