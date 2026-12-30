@@ -14,6 +14,16 @@ const item = (id: string, title: string, levels: number[], abundance: string, lo
 });
 
 export const ENTITIES: Entry[] = [
+  entity("neighborhood-watch", "The Neighborhood Watch", [9], "Aggressive", "High",
+    "Eye-like beings: huge floating Watchers, Striders on long limbs of nerve and vein, and dog-sized Swimmers with eight optic nerves.",
+    "Keen sight and touch, no hearing. Watchers kill with a beam, Striders reach into buildings, and Swimmers drown prey from puddles.",
+    "Break line of sight, go deep indoors or into a wardrobe, and keep your torch off.",
+    "Striders mostly patrol the streets. See one coming and hide before it rears up."),
+  entity("mangled", "The Mangled", [9], "Aggressive", "Extreme",
+    "A house-sized mass hidden in a cloud so large it makes its own weather.",
+    "Lifts people into the sky with a tendril.",
+    "Get indoors when the air turns cold and stay there until the fog lifts.",
+    "it does not come in the first eight minutes."),
   entity("hound", "Hound", [1, 2, 3, 4], "Aggressive", "High",
     "A naked, human-shaped thing that moves on all fours, with long black hair and a wide mouth of sharp teeth.",
     "Hunts wanderers. Running or turning away invites a chase.",
@@ -82,6 +92,8 @@ export const ENTITIES: Entry[] = [
 
 const wiki = (title: string, by: string, page: number) => `${title} ${by}. The Backrooms Wiki (backrooms-wiki.wikidot.com/entity-${page}), CC BY-SA 3.0.`;
 const BY: Record<string, string> = {
+  "neighborhood-watch": wiki("Entity 96 \u201CThe Neighborhood Watch\u201D", "by Ruebekit, original by yummer_1", 96),
+  mangled: wiki("Entity 63 \u201CThe Mangled\u201D", "by Spectre48 and Nikuchan", 63),
   hound: wiki("Entity 8 \u201CHound\u201D", "by Palico22, rewritten by 1000dumplings", 8),
   smiler: wiki("Entity 3 \u201CSmilers\u201D", "by Palico22, rewritten by Stretchsterz", 3),
   clump: wiki("Entity 5 \u201CClump\u201D", "by Kekcroc, rewritten by TrailmixNCocoa", 5),
@@ -125,10 +137,12 @@ export const ITEMS: Entry[] = [
 
 export const unlocked = (e: Entry, found: string[]) => e.levels.some((n) => found.includes(`l${n}` as LevelId));
 
-const WHERE: Record<string, string> = {"hound": "Common in dim corridors and office floors, for example Level 1 and Level 4.", "smiler": "Waits in unlit patches, for example during a Level 1 flickering.", "clump": "Uncommon. Tight junctions, for example in Level 2.", "deathmoth": "Common near nests, for example in the Level 3 tunnels.", "duller": "Uncommon. Quiet offices, for example in Level 4.", "window": "Scattered along office walls, for example in Level 4.", "sand-spirit": "Level 46, during sandstorms.", "worker": "Rare. Around Ouroboros in Level 1.", "almond": "Plentiful. Crates, barrels, water coolers and vending machines.", "ration": "Now and then in crates, structs and vending machines.", "battery": "Now and then in crates and on shelves.", "bandage": "Now and then in supply crates and shelves.", "flash": "Scarce. M.E.G. stores, for example in Level 3.", "lockpick": "Scarce. Riskier rooms, for example in Level 3.", "bottle": "Now and then around offices, for example near Level 4 water coolers."};
+const WHERE: Record<string, string> = {"neighborhood-watch": "Level 9: the streets, and puddles and drains.", "mangled": "Level 9, out of the fog.", "hound": "Common in dim corridors and office floors, for example Level 1 and Level 4.", "smiler": "Waits in unlit patches, for example during a Level 1 flickering.", "clump": "Uncommon. Tight junctions, for example in Level 2.", "deathmoth": "Common near nests, for example in the Level 3 tunnels.", "duller": "Uncommon. Quiet offices, for example in Level 4.", "window": "Scattered along office walls, for example in Level 4.", "sand-spirit": "Level 46, during sandstorms.", "worker": "Rare. Around Ouroboros in Level 1.", "almond": "Plentiful. Crates, barrels, water coolers and vending machines.", "ration": "Now and then in crates, structs and vending machines.", "battery": "Now and then in crates and on shelves.", "bandage": "Now and then in supply crates and shelves.", "flash": "Scarce. M.E.G. stores, for example in Level 3.", "lockpick": "Scarce. Riskier rooms, for example in Level 3.", "bottle": "Now and then around offices, for example near Level 4 water coolers."};
 for (const e of [...ENTITIES, ...ITEMS]) e.sections.push(["Where to find", [WHERE[e.id]]]);
 
 const RULES: Record<string, [string, string]> = {
+  "neighborhood-watch": ["Hide out of sight and keep the torch off.", "Don\u2019t try to outrun a Strider."],
+  mangled: ["Get indoors and wait for the fog to lift.", "Don\u2019t stay on the street when the crickets stop."],
   hound: ["Face it, hold its gaze and stand your ground. Keep your torch on it in the dark tunnels.", "Don\u2019t turn your back or run while it is watching you. Don\u2019t ignore its warning."],
   smiler: ["Get into the light. In the unlit tunnels, point your torch straight at it, or look away and keep your distance in Level 3.", "Don\u2019t stand in the dark and let it close in."],
   clump: ["Back away early and use gaps it cannot fit through.", "Don\u2019t walk close to junctions or tight corners without looking."],

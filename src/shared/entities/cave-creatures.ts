@@ -1,5 +1,4 @@
-// Small and mid-sized cave life: spiders, scorpions, the four-armed blind camo crawler, hands of tar, rats, eyeless fish.
-// Needs only three. Every builder returns geometry or a group; the caller supplies materials.
+// i hate spiders fuck them
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 

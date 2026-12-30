@@ -1,4 +1,4 @@
-// The Beast of Level 5: a tall horned shape, only ever seen far away. It makes no sound.
+// mr beast
 import * as THREE from "three";
 
 export function beastTexture(): THREE.CanvasTexture {
