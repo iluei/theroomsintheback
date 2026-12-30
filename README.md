@@ -90,17 +90,15 @@ you have to learn the difference of vibecoded and ai assisted development
 
 i still manage most of the designs, decisions, or yada yada so i can truly get close to the atmosphere or vibes or the looks of the level, u cant just prompt ai and tell to make a level without it looking shit or just outright completely different from the actual level its making
 
-i dont see the changes and hope for the best, i playtest it by running `npm run dev`, then it pops up at my local browser so i could find bugs, and etc
-
 **what the AI does:**
 
 but yeah theres still AI involved here, this game is not made with some game engine, its fully made at VS CODE, meaning its fully by code
 
-im not a deranged guy where i do modeling purely by writing code, ill have ai to help that, but that DOESNT mean ai will be completely in charge of how the model looks or whatever
+im not a deranged guy where i do modeling purely by writing code, ill have ai to help that, but that DOESNT mean ai will be completely in charge of how the model looks or whatever 
 
 **most importantly:**
 
-i dont even have the money to pay for any subscriptions on ai, i just run it on claude at free plan, so this is the reason why my project is CURRENTLY being hosted at vercel
+i dont even have the money to pay for any subscriptions on ai, i just run it on claude at free plan, so this is also the reason why my project is CURRENTLY being hosted at vercel
 
 so yeah if u really hate ai that much that even a mention of it is enough to make your skin crawl, im sowwry
 
