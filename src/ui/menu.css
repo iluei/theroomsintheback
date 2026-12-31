@@ -28,3 +28,5 @@
 .hot>div{display:flex;gap:8px;align-items:center;background:rgba(240,238,232,.92);color:#111;padding:3px 8px 3px 3px;border-radius:2px}
 .hot kbd{display:inline-block;min-width:17px;padding:1px 2px;text-align:center;font:inherit;background:#111;color:#f0eee8;border-radius:2px}
 .hot>.hot-note{padding-left:8px;font-size:12px}
+
+/* FIXME -- Fix inventory/torch hotbar ui and prevent it from selecting the text */
