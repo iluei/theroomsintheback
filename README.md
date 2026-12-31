@@ -77,31 +77,3 @@ just contact me in discord, my username is **"iluei"**, yes its short, its not a
 the backrooms stuff here comes from the [backrooms wikidot](http://backrooms-wiki.wikidot.com/) and its authors, and its under CC BY-SA 3.0, so this game is too
 
 authors are credited inside the game, check [LICENSE.md](LICENSE.md) for the full thing
-
----
-
-## "AI" 🫩
-
-now before one runs their flappers talking about some "vibecoded" or whatever
-
-you have to learn the difference of vibecoded and ai assisted development
-
-**what i do:**
-
-i still manage most of the designs, decisions, or yada yada so i can truly get close to the atmosphere or vibes or the looks of the level, u cant just prompt ai and tell to make a level without it looking shit or just outright completely different from the actual level its making
-
-**what the AI does:**
-
-but yeah theres still AI involved here, this game is not made with some game engine, its fully made at VS CODE, meaning its fully by code
-
-im not a deranged guy where i do modeling purely by writing code, ill have ai to help that, but that DOESNT mean ai will be completely in charge of how the model looks or whatever 
-
-**most importantly:**
-
-i dont even have the money to pay for any subscriptions on ai, i just run it on claude at free plan, so this is also the reason why my project is CURRENTLY being hosted at vercel
-
-so yeah if u really hate ai that much that even a mention of it is enough to make your skin crawl, im sowwry
-
----
-
-so yeah gusy hope u have fun on the game, or whatever your doing inspecting the source
