@@ -13,6 +13,7 @@
 .stick{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);pointer-events:none}
 .stick i{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.3)}
 .touch .hot{left:50%;bottom:auto;top:8px;transform:translateX(-50%);flex-direction:row;z-index:16;pointer-events:auto;font-size:10px;white-space:nowrap}
+@media (orientation:portrait){.touch .hot{display:none}}
 .touch .hot kbd,.touch .hot-note{display:none}
 .touch .hot>div{padding:7px 8px;opacity:.75}
 .touch .narr{left:16%!important;right:28%!important;bottom:34px!important;font-size:11px!important}
